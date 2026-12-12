@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noai, noimageai">
+<title>오늘의 술 — 주종별 역사·산지·가격과 양조장 안내 · Derek's Platform</title>
+<meta name="description" content="기분·예산·안주로 고르는 오늘의 술 추천. 소주·막걸리·위스키·와인 등 13개 주종의 역사와 나라별 산지, 국내 가격대, 교동법주 같은 국내 양조장과 구매처까지.">
+<meta name="keywords" content="오늘의 술,술 추천,전통주,막걸리,위스키,와인,소주,양조장,교동법주,하이볼">
+<link rel="canonical" href="https://derekhub.kr/trends/drink/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Derek's Platform">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="오늘의 술 — 주종별 역사·산지·가격과 양조장 안내">
+<meta property="og:description" content="기분·예산·안주로 고르는 오늘의 술 추천. 소주·막걸리·위스키·와인 등 13개 주종의 역사와 나라별 산지, 국내 가격대, 교동법주 같은 국내 양조장과 구매처까지.">
+<meta property="og:url" content="https://derekhub.kr/trends/drink/">
+<meta name="twitter:card" content="summary">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3485743771802527" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 병 라벨처럼 생긴 '오늘의 술' 카드가 첫 화면, 그 아래 주종 도감(탭) → 나라별 산지 → 구매 가이드 순의 단일 칼럼 */
+:root{
+  --bg:#EEF2EF; --surface:#FFFFFF; --ink:#18241F; --muted:#56665F; --line:#CBD6D0;
+  --accent:#2C7A68; --accent-soft:#DCEBE5; --amber:#A65A17; --amber-soft:#F5E6D6;
+  --f-display:"Nanum Myeongjo","Batang",serif;
+  --f-body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1513; --surface:#16211E; --ink:#E5EDE9; --muted:#93A69F; --line:#2B3A35;
+  --accent:#6DC3AE; --accent-soft:#1D3530; --amber:#E3A45E; --amber-soft:#34271A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1513; --surface:#16211E; --ink:#E5EDE9; --muted:#93A69F; --line:#2B3A35;
+  --accent:#6DC3AE; --accent-soft:#1D3530; --amber:#E3A45E; --amber-soft:#34271A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.25}
+h2{font-size:1.75rem}
+h3{font-size:1.2rem}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.sec-head p{color:var(--muted);max-width:62ch}
+
+/* 상단 */
+header.top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px}
+header.top h1{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:800}
+header.top .date{font-family:var(--f-mono);color:var(--muted)}
+
+/* 추천 영역 */
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:start}
+@media (max-width:820px){.pick{grid-template-columns:1fr}}
+.filters{display:flex;flex-direction:column;gap:18px}
+.fgroup{display:flex;flex-direction:column;gap:8px}
+.fgroup .label{font-weight:700;font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.88rem;border:1px solid var(--line);background:transparent;color:var(--ink);
+  padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;padding:10px 18px;border-radius:8px;border:1px solid var(--accent);cursor:pointer;background:var(--accent);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.count{font-size:.85rem;color:var(--muted)}
+
+/* 라벨 카드 */
+.label-card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.label-inner{border:3px double var(--line);padding:26px 24px;display:flex;flex-direction:column;gap:16px;text-align:center}
+.label-inner .cat{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.16em;color:var(--amber)}
+.label-inner h3{font-size:clamp(1.6rem,4.5vw,2.2rem);font-weight:800}
+.label-inner .en{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);margin-top:-8px}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs div{padding:10px 4px;display:flex;flex-direction:column;gap:2px}
+.specs div+div{border-left:1px solid var(--line)}
+.specs .k{font-size:.72rem;color:var(--muted)}
+.specs .v{font-family:var(--f-mono);font-weight:500;font-size:.95rem}
+.note{text-align:left;display:flex;flex-direction:column;gap:8px}
+.note b{color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.links a{font-size:.85rem;text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:6px;color:var(--ink)}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+.empty{padding:40px 10px;color:var(--muted)}
+
+/* 숫자 */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fact{border-top:2px solid var(--ink);padding-top:10px;display:flex;flex-direction:column;gap:4px}
+.fact .n{font-family:var(--f-mono);font-size:1.45rem;color:var(--amber)}
+.fact .d{font-size:.86rem;color:var(--muted)}
+.fact a{font-size:.75rem}
+
+/* 도감 */
+.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.tab{font:inherit;font-size:.92rem;white-space:nowrap;background:transparent;border:0;border-bottom:3px solid transparent;
+  color:var(--muted);padding:8px 12px;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+.dex{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;padding-top:24px}
+@media (max-width:820px){.dex{grid-template-columns:1fr}}
+.dex-intro{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.dex-intro .meta{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:.78rem;background:var(--accent-soft);color:var(--ink);padding:3px 9px;border-radius:4px}
+.timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.timeline li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px dashed var(--line)}
+.timeline .yr{font-family:var(--f-mono);color:var(--amber);font-size:.88rem}
+.side{display:flex;flex-direction:column;gap:22px}
+.side h4{margin:0 0 8px;font-size:.95rem}
+.side ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
+.price-box{background:var(--amber-soft);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.price-row{display:flex;justify-content:space-between;gap:10px;font-size:.9rem}
+.price-row .mono{white-space:nowrap}
+
+/* 나라별 */
+.countries{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.country{background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:6px}
+.country .nm{font-weight:700}
+.country .best{font-family:var(--f-display);font-weight:700;color:var(--accent)}
+.country p{font-size:.86rem;color:var(--muted)}
+
+/* 양조장 */
+.brews{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.brew{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.brew .rg{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;color:var(--amber)}
+.brew h3{font-size:1.15rem}
+.brew .sig{font-weight:700;color:var(--accent);font-size:.92rem}
+.brew p{font-size:.88rem;color:var(--muted)}
+.brew .badges{display:flex;flex-wrap:wrap;gap:6px}
+.brew .links{justify-content:flex-start;margin-top:auto}
+.badge{font-size:.74rem;padding:2px 8px;border-radius:4px;border:1px solid var(--line)}
+.badge.on{background:var(--accent-soft);border-color:transparent}
+
+/* 구매 */
+.buy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:820px){.buy{grid-template-columns:1fr}}
+.buy > div{display:flex;flex-direction:column;gap:8px}
+.buy p{font-size:.9rem;color:var(--muted)}
+footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:6px}
+@media (prefers-reduced-motion:no-preference){.label-inner.swap{animation:fade .35s ease}}
+@keyframes fade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+</style>
+<link rel="alternate" type="application/rss+xml" title="Derek's Platform" href="/rss.xml">
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <div class="eyebrow">Today's Bottle · 주종 도감과 추천</div>
+    <h1>오늘의 술</h1>
+  </div>
+  <div class="date" id="today"></div>
+</header>
+<div data-purpose></div>
+
+<section aria-labelledby="pick-h">
+  <div class="sec-head">
+    <h2 id="pick-h">오늘 뭐 마시지?</h2>
+    <p>기분, 예산, 곁들일 음식을 고르면 조건에 맞는 술 중에서 오늘의 한 병을 골라 드립니다. 아무것도 고르지 않으면 날짜에 따라 매일 다른 술이 나옵니다.</p>
+  </div>
+  <div class="pick">
+    <div class="filters">
+      <div class="fgroup"><span class="label">기분</span><div class="chips" data-key="mood"></div></div>
+      <div class="fgroup"><span class="label">예산 (한 병 기준)</span><div class="chips" data-key="budget"></div></div>
+      <div class="fgroup"><span class="label">곁들일 음식</span><div class="chips" data-key="food"></div></div>
+      <div class="fgroup"><span class="label">주종</span><div class="chips" data-key="cat"></div></div>
+      <div class="actions">
+        <button class="btn" id="reroll" type="button">다른 술 추천</button>
+        <button class="btn ghost" id="reset" type="button">조건 초기화</button>
+      </div>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="label-card"><div class="label-inner" id="card"></div></div>
+  </div>
+</section>
+
+<section aria-labelledby="fact-h">
+  <div class="sec-head">
+    <span class="eyebrow">2025년 시장 숫자</span>
+    <h2 id="fact-h">지금 잘 팔리는 술</h2>
+  </div>
+  <div class="facts">
+    <div class="fact"><span class="n">9,450만 상자</span><span class="d">진로(소주)의 2025년 세계 판매량. 25년 연속 세계 판매 1위 증류주 브랜드.</span><a href="https://www.koreajoongangdaily.com/business/hite-jinros-jinro-brand-named-worlds-topselling-spirit-for-25th-straight-year-new-chamisul-fresh-soju-leads-domestic-spirit-trends/12753780" target="_blank" rel="noopener">출처: 코리아중앙데일리</a></div>
+    <div class="fact"><span class="n">+91.6%</span><span class="d">대만 위스키 카발란의 2025년 국내 판매량 증가율. 일본·대만 위스키가 스카치 빈자리를 채우는 중.</span><a href="https://www.hankyung.com/article/202603051726i" target="_blank" rel="noopener">출처: 한국경제</a></div>
+    <div class="fact"><span class="n">$3,117만</span><span class="d">2025년 사케 수입액. 통계 작성 이래 최대.</span><a href="https://www.hankyung.com/article/202603051726i" target="_blank" rel="noopener">출처: 한국경제</a></div>
+    <div class="fact"><span class="n">$2억 2,682만</span><span class="d">2025년 위스키 수입액. 정점보다는 줄었지만 하이볼은 핵심 카테고리로 자리 잡았다는 평가.</span><a href="https://magazine.hankyung.com/money/article/202512028516c" target="_blank" rel="noopener">출처: 한경 머니</a></div>
+  </div>
+</section>
+
+<section aria-labelledby="dex-h">
+  <div class="sec-head">
+    <span class="eyebrow">주종 도감</span>
+    <h2 id="dex-h">주종별 역사와 고르는 법</h2>
+    <p>주종을 고르면 짧은 역사, 어느 나라 것이 좋은지, 대표 브랜드와 국내 소매 가격대를 볼 수 있습니다.</p>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="dex" id="dex"></div>
+</section>
+
+<section aria-labelledby="country-h">
+  <div class="sec-head">
+    <span class="eyebrow">산지 지도</span>
+    <h2 id="country-h">나라별로 무엇이 좋은가</h2>
+  </div>
+  <div class="countries" id="countries"></div>
+</section>
+
+<section aria-labelledby="brew-h">
+  <div class="sec-head">
+    <span class="eyebrow">술 빚는 집</span>
+    <h2 id="brew-h">국내 양조장과 명가의 술</h2>
+    <p>집안 대대로 빚어 온 가양주와 지역 양조장의 술입니다. 전통주는 대부분 양조장 직영몰이나 전통주 전문몰에서 택배로 받을 수 있고, 일부는 직접 찾아가 견학·시음할 수 있습니다. 농림축산식품부가 지정한 '찾아가는 양조장'은 체험 프로그램을 운영합니다.</p>
+  </div>
+  <div class="chips" id="brew-filter" style="margin-bottom:16px"></div>
+  <div class="brews" id="brews"></div>
+  <p class="count" style="margin-top:12px">방문·체험은 대부분 예약제이고 운영 여부가 바뀔 수 있으니, 가기 전에 양조장에 꼭 확인하세요.</p>
+</section>
+
+<section aria-labelledby="buy-h">
+  <div class="sec-head">
+    <span class="eyebrow">사는 법</span>
+    <h2 id="buy-h">한국에서 술 사는 법</h2>
+  </div>
+  <div class="buy">
+    <div><h3>전통주는 택배 가능</h3><p>국내법상 온라인 주류 택배는 전통주(막걸리, 약주, 증류식 소주 일부)만 허용됩니다. 양조장 직영몰이나 전통주 전문몰에서 바로 주문할 수 있습니다.</p><a href="https://thesool.com" target="_blank" rel="noopener">더술닷컴(전통주 포털)</a></div>
+    <div><h3>위스키·와인은 스마트오더</h3><p>앱에서 결제하고 가까운 매장에서 받는 방식입니다. 가격 비교에도 편합니다.</p><a href="https://dailyshot.co" target="_blank" rel="noopener">데일리샷</a></div>
+    <div><h3>해외 시세 확인</h3><p>병 이름으로 전 세계 소매가를 비교할 수 있어 국내가가 적정한지 가늠하기 좋습니다. 마트 할인 행사(특히 연말·명절)에 정가보다 20~40% 싸게 나오기도 합니다.</p><a href="https://www.wine-searcher.com" target="_blank" rel="noopener">Wine-Searcher</a></div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <p>가격은 2026년 말 기준 국내 대형마트·주류 전문점 소매가의 대략적인 범위이며, 매장·행사·환율에 따라 크게 달라집니다. 식당·바 가격은 보통 소매가의 2~3배입니다.</p>
+  <p>지나친 음주는 건강을 해칩니다. 만 19세 미만에게는 판매가 금지되어 있습니다. 음주 후에는 운전하지 마세요.</p>
+  <p>© 2026 Derek's Platform. All rights reserved.</p>
+  <nav class="site-legal" aria-label="사이트 정보" style="max-width:760px;margin:12px 0 0;padding:0;font-size:12px;line-height:1.8;opacity:.75;"><a href="/about/" style="color:inherit">사이트 소개</a> · <a href="/privacy/" style="color:inherit"><b>개인정보처리방침</b></a> · <a href="/contact/" style="color:inherit">문의하기</a></nav>
+</footer>
+</div>
+
+<script>
+const MOODS={light:"가볍고 산뜻하게",deep:"진하고 묵직하게",celebrate:"축하·기념일",solo:"혼술·홈술",mix:"하이볼·칵테일"};
+const BUDGETS={b1:"2만원 이하",b2:"2~5만원",b3:"5~10만원",b4:"10만원 이상"};
+const FOODS={meat:"고기·구이",sea:"해산물·회",korean:"한식·전·찌개",dessert:"디저트·치즈",none:"안주 없이"};
+const CATS={soju:"소주",trad:"막걸리·약주",whisky:"위스키",wine:"와인",beer:"맥주",sake:"사케",gin:"진",vodka:"보드카",rum:"럼",tequila:"테킬라",brandy:"브랜디",baijiu:"바이주",liqueur:"리큐어"};
+
+// price: [최소, 최대] 원 (표기 용량 기준 대략치)
+const D=[
+ {n:"참이슬 프레시 / 진로",en:"Jinro Chamisul Fresh",c:"soju",co:"한국",abv:"16%",vol:"360ml",p:[1500,2000],m:["light","solo"],f:["korean","meat","sea"],
+  t:"깔끔하고 달큰한 희석식 소주. 세계에서 가장 많이 팔리는 증류주 브랜드입니다.",pr:"삼겹살, 회, 김치찌개. 어디에나 맞습니다.",tip:"식당 가격은 보통 5,000~7,000원."},
+ {n:"화요 25",en:"Hwayo 25",c:"soju",co:"한국",abv:"25%",vol:"375ml",p:[11000,15000],m:["deep","solo"],f:["korean","meat","sea"],
+  t:"100% 국내산 쌀로 빚은 증류식 소주. 쌀 향이 은은하고 뒷맛이 깨끗합니다.",pr:"육회, 수육, 생선구이.",tip:"얼음에 온더록으로 마시면 단맛이 살아납니다."},
+ {n:"일품진로",en:"Ilpoom Jinro",c:"soju",co:"한국",abv:"25%",vol:"375ml",p:[12000,20000],m:["deep","solo"],f:["korean","meat"],
+  t:"오크통에서 숙성한 쌀 증류식 소주. 부드러운 바닐라 향이 살짝 납니다.",pr:"갈비, 보쌈, 전.",tip:""},
+ {n:"민속주 안동소주",en:"Andong Soju",c:"soju",co:"한국 경북 안동",abv:"45%",vol:"400ml",p:[20000,30000],m:["deep"],f:["korean","meat"],
+  t:"고려 때 몽골군 주둔지에서 이어졌다는 전통 증류주. 누룩 향이 진하고 독합니다.",pr:"안동찜닭, 간고등어, 수육.",tip:"작은 잔으로 천천히."},
+ {n:"복순도가 손막걸리",en:"Boksoondoga Makgeolli",c:"trad",co:"한국 울산",abv:"6.5%",vol:"935ml",p:[12000,15000],m:["celebrate","light"],f:["korean","sea"],
+  t:"병 안에서 자연 발효한 탄산이 샴페인처럼 올라오는 스파클링 막걸리.",pr:"해물파전, 굴전, 회무침.",tip:"뚜껑을 천천히 여세요. 넘칩니다. 전통주라 온라인 주문 가능."},
+ {n:"느린마을 막걸리",en:"Neurinmaeul Makgeolli",c:"trad",co:"한국",abv:"6%",vol:"750ml",p:[3000,4000],m:["light","solo"],f:["korean"],
+  t:"아스파탐 없이 쌀과 누룩만으로 빚은 생막걸리. 날짜에 따라 단맛에서 산미로 맛이 변합니다.",pr:"김치전, 두부김치, 도토리묵.",tip:""},
+ {n:"해창 막걸리 9도",en:"Haechang Makgeolli 9",c:"trad",co:"한국 전남 해남",abv:"9%",vol:"900ml",p:[9000,13000],m:["deep"],f:["korean","meat"],
+  t:"걸쭉하고 묵직한 프리미엄 막걸리. 단맛과 바디감이 진합니다.",pr:"홍어삼합, 족발, 수육.",tip:"상위 제품(12·18도)은 훨씬 비쌉니다."},
+ {n:"한산소곡주",en:"Hansan Sogokju",c:"trad",co:"한국 충남 서천",abv:"18%",vol:"700ml",p:[12000,25000],m:["solo","deep"],f:["korean","dessert"],
+  t:"백제 때부터 이어졌다는 약주. 달고 향긋해서 '앉은뱅이술'이라는 별명이 있습니다.",pr:"한과, 약과, 전.",tip:"단맛에 속아 많이 마시기 쉽습니다."},
+ {n:"경주 교동법주",en:"Gyeongju Gyodong Beopju",c:"trad",co:"한국 경북 경주",abv:"16%",vol:"900ml",p:[30000,50000],m:["celebrate","solo"],f:["korean","dessert"],
+  t:"경주 최부자댁에서 대대로 빚어 온 국가무형문화재 찹쌀 청주. 맑고 부드러운 단맛.",pr:"한정식, 떡, 한과.",tip:"경주 교동마을 양조장에서 직접 삽니다. 시중의 '경주법주'와는 다른 술입니다."},
+ {n:"조니워커 블랙 라벨 12년",en:"Johnnie Walker Black Label 12",c:"whisky",co:"스코틀랜드",abv:"40%",vol:"700ml",p:[45000,60000],m:["deep","mix"],f:["meat","none"],
+  t:"세계에서 가장 많이 팔리는 스카치 브랜드의 대표작. 은은한 스모키와 과일 향의 균형.",pr:"스테이크, 육포.",tip:"블렌디드 입문용으로 가장 무난합니다."},
+ {n:"글렌피딕 12년",en:"Glenfiddich 12",c:"whisky",co:"스코틀랜드 스페이사이드",abv:"40%",vol:"700ml",p:[65000,85000],m:["deep","solo"],f:["none","dessert"],
+  t:"싱글몰트 대중화를 이끈 병. 서양배, 사과 같은 산뜻한 과일 향.",pr:"치즈, 다크초콜릿.",tip:"싱글몰트 첫 병으로 추천."},
+ {n:"라프로익 10년",en:"Laphroaig 10",c:"whisky",co:"스코틀랜드 아일라",abv:"40%",vol:"700ml",p:[75000,95000],m:["deep"],f:["sea","none"],
+  t:"소독약, 바다, 훈연 향이 강한 피트 위스키의 대명사. 호불호가 확실합니다.",pr:"생굴, 훈제 연어.",tip:"작은 병이나 바에서 먼저 맛보세요."},
+ {n:"산토리 가쿠빈",en:"Suntory Kakubin",c:"whisky",co:"일본",abv:"40%",vol:"700ml",p:[30000,40000],m:["mix","light"],f:["meat","korean"],
+  t:"일본 하이볼 열풍의 주인공. 가볍고 달큰해서 탄산수와 잘 섞입니다.",pr:"꼬치구이, 치킨, 가라아게.",tip:"위스키 1 : 탄산수 3~4, 얼음 가득, 레몬 한 조각."},
+ {n:"카발란 클래식",en:"Kavalan Classic",c:"whisky",co:"대만",abv:"40%",vol:"700ml",p:[100000,130000],m:["celebrate","deep"],f:["dessert","none"],
+  t:"더운 기후에서 빠르게 숙성되어 망고, 바닐라 같은 열대 과일 향이 풍성합니다.",pr:"과일 타르트, 치즈.",tip:"2025년 국내 판매가 크게 늘어난 화제의 병."},
+ {n:"버팔로 트레이스",en:"Buffalo Trace",c:"whisky",co:"미국 켄터키",abv:"45%",vol:"750ml",p:[50000,70000],m:["deep","mix"],f:["meat"],
+  t:"새 오크통에서 숙성한 버번. 캐러멜, 바닐라, 시나몬 향.",pr:"바비큐, 립.",tip:"올드패션드 칵테일 베이스로도 좋습니다."},
+ {n:"제임슨",en:"Jameson",c:"whisky",co:"아일랜드",abv:"40%",vol:"700ml",p:[30000,40000],m:["mix","light"],f:["meat","none"],
+  t:"세 번 증류해 아주 부드러운 아이리시 위스키.",pr:"버거, 감자튀김.",tip:"진저에일과 섞으면 가성비 하이볼."},
+ {n:"몬테스 알파 카베르네 소비뇽",en:"Montes Alpha Cabernet Sauvignon",c:"wine",co:"칠레",abv:"14.5%",vol:"750ml",p:[30000,40000],m:["deep"],f:["meat"],
+  t:"한국에서 오래 사랑받은 칠레 레드. 블랙커런트와 오크 향이 진합니다.",pr:"소갈비, 스테이크.",tip:"마트 행사가에 자주 나옵니다."},
+ {n:"1865 셀렉티드 빈야드 카베르네",en:"1865 Selected Vineyards Cabernet",c:"wine",co:"칠레",abv:"14%",vol:"750ml",p:[28000,40000],m:["deep","celebrate"],f:["meat"],
+  t:"골프장 18홀 65타 의미로 선물용으로 유명해진 칠레 와인. 묵직하고 부드럽습니다.",pr:"불고기, 양념갈비.",tip:""},
+ {n:"클라우디 베이 소비뇽 블랑",en:"Cloudy Bay Sauvignon Blanc",c:"wine",co:"뉴질랜드 말버러",abv:"13.5%",vol:"750ml",p:[50000,70000],m:["light","celebrate"],f:["sea"],
+  t:"자몽, 패션프루트, 풀 향. 뉴질랜드 소비뇽 블랑을 세계에 알린 병.",pr:"회, 굴, 샐러드.",tip:"차갑게(8~10도)."},
+ {n:"모엣 & 샹동 임페리얼 브뤼",en:"Moet & Chandon Imperial Brut",c:"wine",co:"프랑스 샹파뉴",abv:"12%",vol:"750ml",p:[75000,100000],m:["celebrate"],f:["sea","dessert"],
+  t:"가장 많이 팔리는 샴페인 중 하나. 사과, 브리오슈 향과 섬세한 기포.",pr:"굴, 튀김, 케이크.",tip:"기념일 정석."},
+ {n:"모스카토 다스티",en:"Moscato d'Asti",c:"wine",co:"이탈리아 피에몬테",abv:"5.5%",vol:"750ml",p:[18000,30000],m:["light","celebrate"],f:["dessert"],
+  t:"달콤하고 살짝 톡 쏘는 저도수 화이트. 술이 약한 사람도 편하게 마십니다.",pr:"과일, 케이크, 마카롱.",tip:""},
+ {n:"키안티 클라시코",en:"Chianti Classico",c:"wine",co:"이탈리아 토스카나",abv:"13.5%",vol:"750ml",p:[30000,50000],m:["deep"],f:["meat"],
+  t:"산지오베제 품종의 체리 향과 산미. 병목의 검은 수탉 마크가 표시입니다.",pr:"토마토 파스타, 피자, 라자냐.",tip:""},
+ {n:"기네스 드래프트",en:"Guinness Draught",c:"beer",co:"아일랜드",abv:"4.2%",vol:"440ml 캔",p:[3500,4500],m:["deep","solo"],f:["meat"],
+  t:"크리미한 거품과 볶은 보리의 커피 향. 보기보다 가볍습니다.",pr:"스튜, 굴, 초콜릿.",tip:"캔 안 위젯 덕에 집에서도 거품이 납니다."},
+ {n:"필스너 우르켈",en:"Pilsner Urquell",c:"beer",co:"체코",abv:"4.4%",vol:"500ml 캔",p:[3500,4500],m:["light"],f:["meat","sea","korean"],
+  t:"1842년 세계 최초의 황금빛 필스너. 쌉쌀한 홉과 고소한 맥아.",pr:"치킨, 소시지, 전.",tip:"편의점 4캔 묶음 할인이 가장 쌉니다."},
+ {n:"바이엔슈테판 헤페바이스",en:"Weihenstephaner Hefeweissbier",c:"beer",co:"독일 바이에른",abv:"5.4%",vol:"500ml",p:[4000,5500],m:["light"],f:["sea","korean"],
+  t:"1040년부터 이어진다는 양조장의 밀맥주. 바나나, 정향 향.",pr:"흰살생선, 소시지.",tip:"병 바닥 효모를 마지막에 흔들어 따르세요."},
+ {n:"아사히 슈퍼드라이",en:"Asahi Super Dry",c:"beer",co:"일본",abv:"5%",vol:"500ml 캔",p:[3000,4500],m:["light","solo"],f:["sea","korean"],
+  t:"쌉쌀하고 드라이한 라거. 기름진 음식과 잘 맞습니다.",pr:"초밥, 튀김, 치킨.",tip:""},
+ {n:"닷사이 45",en:"Dassai 45",c:"sake",co:"일본 야마구치",abv:"16%",vol:"720ml",p:[40000,60000],m:["celebrate","light"],f:["sea"],
+  t:"쌀을 45%까지 깎은 준마이 다이긴조. 멜론, 배 같은 과일 향.",pr:"회, 초밥.",tip:"차갑게, 와인잔에."},
+ {n:"쿠보타 센쥬",en:"Kubota Senju",c:"sake",co:"일본 니가타",abv:"15%",vol:"720ml",p:[30000,40000],m:["light","solo"],f:["sea","korean"],
+  t:"깔끔하고 드라이한 '탄레이 카라쿠치' 스타일의 대표.",pr:"생선구이, 어묵탕, 두부.",tip:"미지근하게 데워도 좋습니다."},
+ {n:"봄베이 사파이어",en:"Bombay Sapphire",c:"gin",co:"영국",abv:"40%",vol:"750ml",p:[30000,40000],m:["mix","light"],f:["sea","none"],
+  t:"10가지 보태니컬을 증기로 우려낸 런던 드라이 진.",pr:"감바스, 나초.",tip:"진토닉: 진 1 : 토닉 3, 라임."},
+ {n:"헨드릭스",en:"Hendrick's Gin",c:"gin",co:"스코틀랜드",abv:"41.4%",vol:"700ml",p:[50000,60000],m:["mix","celebrate"],f:["sea"],
+  t:"오이와 장미 향을 더한 독특한 진.",pr:"훈제연어 카나페.",tip:"진토닉에 레몬 대신 오이 슬라이스."},
+ {n:"앱솔루트 보드카",en:"Absolut Vodka",c:"vodka",co:"스웨덴",abv:"40%",vol:"700ml",p:[20000,30000],m:["mix"],f:["none"],
+  t:"겨울 밀로 만든 깨끗한 보드카. 칵테일 베이스의 기본.",pr:"",tip:"보드카 토닉, 모스코뮬, 스크루드라이버."},
+ {n:"호세 쿠엘보 에스페샬",en:"Jose Cuervo Especial",c:"tequila",co:"멕시코",abv:"38%",vol:"750ml",p:[28000,38000],m:["mix","celebrate"],f:["meat"],
+  t:"세계에서 가장 많이 팔리는 테킬라 브랜드. 파티 샷의 상징.",pr:"타코, 나초.",tip:"마르가리타 베이스로 무난."},
+ {n:"돈 훌리오 블랑코",en:"Don Julio Blanco",c:"tequila",co:"멕시코 할리스코",abv:"38%",vol:"750ml",p:[70000,90000],m:["celebrate","mix"],f:["sea"],
+  t:"100% 블루 아가베 테킬라. 시트러스와 후추 향이 깔끔합니다.",pr:"세비체, 새우구이.",tip:"샷보다 천천히 홀짝이는 편이 좋습니다."},
+ {n:"론 자카파 23",en:"Ron Zacapa 23",c:"rum",co:"과테말라",abv:"40%",vol:"750ml",p:[70000,90000],m:["deep","solo"],f:["dessert"],
+  t:"고산지대에서 솔레라 방식으로 숙성한 프리미엄 럼. 꿀, 건포도, 캐러멜.",pr:"다크초콜릿, 시가.",tip:"니트로 디저트 술처럼."},
+ {n:"헤네시 VSOP",en:"Hennessy VSOP",c:"brandy",co:"프랑스 코냑",abv:"40%",vol:"700ml",p:[90000,120000],m:["celebrate","deep"],f:["dessert","none"],
+  t:"세계 최대 코냑 하우스의 중심 라인. 말린 과일, 바닐라, 오크.",pr:"치즈, 견과류.",tip:"VSOP는 최소 4년 숙성 원액."},
+ {n:"구이저우 마오타이 페이톈",en:"Kweichow Moutai Feitian",c:"baijiu",co:"중국 구이저우",abv:"53%",vol:"500ml",p:[300000,500000],m:["celebrate"],f:["meat"],
+  t:"중국 국주로 불리는 장향형 바이주. 간장, 발효 향이 강렬합니다.",pr:"중식 요리, 오리구이.",tip:"가격 변동과 가품이 많으니 정식 수입품 확인."},
+ {n:"예거마이스터",en:"Jagermeister",c:"liqueur",co:"독일",abv:"35%",vol:"700ml",p:[28000,38000],m:["mix"],f:["none"],
+  t:"56가지 허브로 만든 약초 리큐어. 아주 차갑게 마십니다.",pr:"",tip:"에너지드링크와 섞는 '예거밤'은 과음 주의."}
+];
+
+const DEX={
+ soju:{name:"소주",wiki:"소주",abv:"16~45%",base:"쌀·고구마·타피오카 등",tags:["증류주","한국"],
+  sum:"한국을 대표하는 증류주. 마트의 초록병은 주정에 물을 섞은 희석식, 전통 방식은 단식 증류한 증류식입니다.",
+  hist:[["13세기","원나라(몽골)를 통해 증류 기술이 전해져 개성, 안동, 제주에서 '아락주'로 빚어짐"],["1924","진로 창업(평남 용강). 이후 한국 대표 소주 브랜드로 성장"],["1965","양곡관리법으로 쌀 증류가 금지되며 값싼 주정을 희석한 희석식 소주가 주류로"],["1990년대","쌀 사용 제한이 풀리며 안동소주 등 증류식 소주 부활"],["2006~현재","도수가 25도에서 20도, 지금은 16도대로 내려감. 진로는 25년 연속 세계 판매 1위"]],
+  places:[["한국","희석식은 참이슬·처음처럼, 증류식은 화요·일품진로·안동소주"],["해외","동남아·미국에서 과일소주 인기"]],
+  brands:["참이슬 / 진로","처음처럼","새로","화요","일품진로","안동소주"],
+  price:[["희석식 360ml","1,500~2,000원"],["증류식 375ml","1~2만원"],["고도수 전통 증류주","2~5만원"]]},
+ trad:{name:"막걸리·약주",wiki:"막걸리",abv:"6~18%",base:"쌀·누룩",tags:["발효주","한국","온라인 구매 가능"],
+  sum:"쌀과 누룩으로 빚은 발효주. 맑게 거른 윗부분이 약주(청주), 걸러 탁하게 만든 것이 막걸리입니다.",
+  hist:[["삼국시대","백제인 수수보리가 일본에 술 빚는 법을 전했다는 기록"],["고려·조선","이화주, 소곡주 등 집집마다 가양주 문화"],["1916","일제 주세령으로 가양주 면허제가 시작되며 집 술 문화가 사라짐"],["1965~1990","쌀 막걸리 금지 기간. 밀가루 막걸리 시대"],["2009~현재","막걸리 붐, 2017년 전통주 온라인 판매 허용, 프리미엄 양조장 증가"]],
+  places:[["한국","지역 양조장마다 맛이 다름: 해남 해창, 울산 복순도가, 서천 소곡주, 포천 이동"]],
+  brands:["장수 생막걸리","느린마을","복순도가","해창","지평","한산소곡주"],
+  price:[["일반 생막걸리 750ml","1,500~4,000원"],["프리미엄 막걸리","1~3만원"],["약주 700ml","1~3만원"]]},
+ whisky:{name:"위스키",wiki:"위스키",abv:"40~60%",base:"보리 맥아·옥수수·호밀",tags:["증류주","오크통 숙성"],
+  sum:"곡물을 발효·증류한 뒤 나무통에서 숙성한 술. 맥아만 쓰고 한 증류소에서 만들면 싱글몰트, 여러 원액을 섞으면 블렌디드입니다.",
+  hist:[["1494","스코틀랜드 재무 기록에 위스키 제조용 맥아 지급 기록이 처음 등장"],["1823","소비세법 개정으로 밀주가 합법 증류소로 전환"],["1830","연속식 증류기 발명 → 값싼 그레인 위스키와 블렌디드 위스키 탄생"],["1920~1933","미국 금주법. 스카치와 캐나다 위스키가 반사 이익"],["1923","일본 최초 몰트 증류소 야마자키 건설"],["2010년대~","일본·대만 위스키가 국제 품평회 석권. 한국은 하이볼 붐과 K-위스키 등장(기원, 2025 SFWSC 베스트 오브 클래스)"]],
+  places:[["스코틀랜드","싱글몰트의 본고장. 아일라는 피트, 스페이사이드는 과일 향"],["미국","버번(옥수수 51% 이상, 새 오크통)"],["일본","섬세한 블렌딩, 하이볼"],["아일랜드","3회 증류로 부드러움"],["대만","카발란. 빠른 숙성의 열대 과일 향"]],
+  brands:["조니워커","발렌타인","글렌피딕","맥캘란","산토리 가쿠빈","카발란","버팔로 트레이스"],
+  price:[["블렌디드 입문","3~6만원"],["싱글몰트 12년","6~10만원"],["18년 이상·한정판","20만원~수백만원"]]},
+ wine:{name:"와인",wiki:"포도주",abv:"5.5~15%",base:"포도",tags:["발효주"],
+  sum:"포도를 발효한 술. 품종, 산지 기후, 양조 방식에 따라 맛이 크게 달라집니다.",
+  hist:[["기원전 6000년경","조지아에서 크베브리 항아리로 와인을 빚은 흔적"],["고대","그리스·로마를 거쳐 지중해 전역으로 확산"],["중세","수도원이 부르고뉴 등에서 포도밭을 관리하며 품질 체계화"],["1855","보르도 메독 그랑 크뤼 등급 제정"],["1976","파리의 심판. 블라인드 시음에서 캘리포니아 와인이 프랑스를 이김"],["2004","한-칠레 FTA로 칠레 와인이 한국 대중 와인으로"]],
+  places:[["프랑스","보르도(묵직한 레드), 부르고뉴(피노 누아·샤르도네), 샹파뉴(샴페인)"],["이탈리아","토스카나 키안티, 피에몬테 바롤로·모스카토"],["칠레","가성비 카베르네 소비뇽"],["뉴질랜드","소비뇽 블랑"],["미국","캘리포니아 나파밸리 카베르네"]],
+  brands:["몬테스","1865","클라우디 베이","모엣 & 샹동","까시제로 디아블로"],
+  price:[["데일리 와인","1~3만원"],["좋은 날 와인","3~10만원"],["샴페인·그랑 크뤼","8만원~수백만원"]]},
+ beer:{name:"맥주",wiki:"맥주",abv:"3~12%",base:"보리 맥아·홉·효모",tags:["발효주"],
+  sum:"인류 최초의 술 중 하나. 효모가 아래에서 발효하면 라거, 위에서 발효하면 에일입니다.",
+  hist:[["기원전 4000년경","메소포타미아 수메르에서 맥주 양조. 맥주의 여신 닌카시 찬가"],["1516","바이에른 맥주순수령: 보리·홉·물만 사용"],["1842","체코 플젠에서 황금빛 필스너 탄생, 라거의 세계화"],["1933","한국 최초 맥주 공장(조선맥주, 소화기린)"],["1980년대~","미국 크래프트 맥주 혁명, IPA 붐"]],
+  places:[["독일","밀맥주, 라거"],["체코","필스너"],["벨기에","수도원 맥주, 람빅"],["아일랜드","스타우트"],["미국","IPA 등 크래프트"]],
+  brands:["카스","테라","기네스","필스너 우르켈","하이네켄","아사히"],
+  price:[["국산 500ml 캔","2,000~3,000원"],["수입 500ml 캔","3,000~5,000원"],["크래프트 한 캔","5,000~9,000원"]]},
+ sake:{name:"사케(니혼슈)",wiki:"사케",abv:"14~17%",base:"쌀·누룩(고지)·물",tags:["발효주","일본"],
+  sum:"쌀을 깎은 정도(정미율)가 등급을 가릅니다. 많이 깎을수록 향이 화사하고 깔끔합니다.",
+  hist:[["야요이 시대","벼농사와 함께 쌀 술 시작"],["나라·헤이안","조정에서 술을 관리하며 양조 기술 발달"],["에도 시대","효고 나다 지역이 대량 생산 중심지로"],["1904","국립 양조 시험소 설립, 과학적 양조"],["2025","한국 사케 수입액 역대 최대(약 3,117만 달러)"]],
+  places:[["니가타","깔끔하고 드라이"],["야마구치","닷사이"],["효고 나다","힘 있는 '남자 술'"],["교토 후시미","부드러운 '여자 술'"]],
+  brands:["닷사이","쿠보타","하쿠쓰루","쥬욘다이","핫카이산"],
+  price:[["준마이 720ml","2~4만원"],["다이긴조 720ml","4~10만원"],["희소 브랜드","10만원 이상"]]},
+ gin:{name:"진",wiki:"진_(술)",abv:"37.5~47%",base:"곡물 주정 + 주니퍼베리",tags:["증류주","칵테일"],
+  sum:"주니퍼베리(노간주 열매)를 비롯한 식물로 향을 낸 증류주. 진토닉의 주인공.",
+  hist:[["17세기","네덜란드 약용 증류주 '제네버'"],["18세기 초","런던 '진 광풍'. 싸고 독한 진이 사회 문제로"],["19세기","연속식 증류기로 깔끔한 런던 드라이 진 등장. 인도 주둔 영국군이 말라리아약 퀴닌 토닉과 섞어 마심"],["2010년대~","크래프트 진 붐. 지역 식물을 쓴 진이 전 세계에서 출시"]],
+  places:[["영국","런던 드라이 진"],["네덜란드","제네버"],["한국","제주 감귤 등 지역 재료 크래프트 진"]],
+  brands:["봄베이 사파이어","탱커레이","헨드릭스","몽키 47","고든스"],
+  price:[["기본 진","2~4만원"],["프리미엄 진","5~10만원"]]},
+ vodka:{name:"보드카",wiki:"보드카",abv:"40%",base:"밀·호밀·감자",tags:["증류주","칵테일"],
+  sum:"여러 번 증류하고 숯으로 걸러 맛과 향을 최소화한 술. 그래서 칵테일 베이스로 쓰기 좋습니다.",
+  hist:[["14~15세기","폴란드와 러시아에서 기록 등장(원조 논쟁 중)"],["1894","러시아 정부가 보드카 생산·판매 국가 독점"],["1940~50년대","스미노프가 미국에서 모스코뮬 칵테일로 대중화"],["1979","스웨덴 앱솔루트 출시, 광고로 세계 브랜드화"]],
+  places:[["러시아·폴란드","전통 산지, 호밀·감자 보드카"],["스웨덴","앱솔루트"],["프랑스","그레이 구스(밀)"]],
+  brands:["스미노프","앱솔루트","그레이 구스","벨베디어"],
+  price:[["기본","2~3만원"],["프리미엄","5~8만원"]]},
+ rum:{name:"럼",wiki:"럼",abv:"37.5~45%",base:"사탕수수 당밀·즙",tags:["증류주","칵테일"],
+  sum:"사탕수수로 만든 증류주. 화이트는 칵테일용, 숙성한 다크 럼은 위스키처럼 마십니다.",
+  hist:[["17세기","카리브해 사탕수수 농장에서 설탕 찌꺼기(당밀)로 만들기 시작"],["1703","바베이도스 마운트 게이 증류소 기록"],["18세기~1970","영국 해군이 수병에게 럼을 매일 배급"],["1862","쿠바에서 바카디 창업"]],
+  places:[["카리브해","쿠바, 자메이카, 바베이도스"],["중남미","과테말라 자카파, 베네수엘라"],["프랑스령","마르티니크 사탕수수즙 럼(아그리콜)"]],
+  brands:["바카디","캡틴 모건","론 자카파","디플로마티코"],
+  price:[["화이트 럼","2~3만원"],["숙성 럼","5~10만원"]]},
+ tequila:{name:"테킬라",wiki:"테킬라",abv:"35~55%",base:"블루 아가베",tags:["증류주","멕시코"],
+  sum:"멕시코 할리스코주 등 지정 지역에서 블루 아가베로 만든 술. '100% 아가베' 표기가 좋은 테킬라의 기준입니다.",
+  hist:[["아즈텍 시대","아가베 발효주 '풀케'"],["16세기","스페인이 증류법을 들여오며 메스칼 탄생"],["1795","쿠엘보 가문이 최초 테킬라 생산 면허 취득"],["1974","원산지 명칭 보호(할리스코 등 5개 주)"],["2010년대~","프리미엄 테킬라 붐. 미국에서 위스키를 추격"]],
+  places:[["멕시코","할리스코 저지대(허브·후추), 고지대(과일·단맛)"]],
+  brands:["호세 쿠엘보","패트론","돈 훌리오","1800"],
+  price:[["믹스토","2~4만원"],["100% 아가베 블랑코","5~9만원"],["아녜호 이상","10만원~"]]},
+ brandy:{name:"브랜디·코냑",wiki:"브랜디",abv:"40%",base:"포도(과일) 와인",tags:["증류주","오크통 숙성"],
+  sum:"와인을 증류해 숙성한 술. 프랑스 코냑 지역에서 만든 것만 코냑이라 부릅니다.",
+  hist:[["16~17세기","네덜란드 상인들이 와인을 '태운 와인(brandewijn)'으로 증류해 운송"],["1765","헤네시 창업"],["1909","코냑 생산 지역 법적 지정"],["현재","등급: VS 최소 2년, VSOP 4년, XO 10년 숙성"]],
+  places:[["프랑스","코냑(우아함), 아르마냑(진하고 투박함), 칼바도스(사과)"]],
+  brands:["헤네시","레미 마르탱","마텔","까뮤"],
+  price:[["VS","5~7만원"],["VSOP","8~12만원"],["XO","25만원~"]]},
+ baijiu:{name:"바이주(백주)",wiki:"백주",abv:"38~60%",base:"수수·밀 누룩",tags:["증류주","중국"],
+  sum:"중국의 고체 발효 증류주. 세계에서 가장 많이 소비되는 증류주 범주 중 하나입니다.",
+  hist:[["원나라 무렵","증류 기록 본격 등장"],["1915","마오타이가 파나마 만국박람회에서 수상"],["1972","닉슨-저우언라이 만찬주로 마오타이가 외교 무대에"],["현재","향형으로 분류: 장향(마오타이), 농향(우량예), 청향(펀주)"]],
+  places:[["중국","구이저우(장향), 쓰촨(농향), 산시(청향)"]],
+  brands:["마오타이","우량예","수정방","연태고량주"],
+  price:[["연태고량주 등","1~3만원"],["수정방","10만원대"],["마오타이 페이톈","30만원 이상"]]},
+ liqueur:{name:"리큐어",wiki:"리큐어",abv:"15~40%",base:"증류주 + 과일·허브·설탕",tags:["혼성주","칵테일"],
+  sum:"증류주에 과일, 허브, 크림 등을 우리고 단맛을 더한 술. 칵테일의 맛을 결정합니다.",
+  hist:[["중세","수도원에서 약초를 담근 약술(샤르트뢰즈, 베네딕틴)"],["19세기","칵테일 문화와 함께 다양한 리큐어 상업화"],["1935","독일 예거마이스터 출시"]],
+  places:[["이탈리아","아마로, 리몬첼로"],["프랑스","코앵트로, 샤르트뢰즈"],["독일","예거마이스터"],["한국","매실주, 복분자주"]],
+  brands:["깔루아","베일리스","예거마이스터","코앵트로"],
+  price:[["대부분","2~5만원"]]}
+};
+
+const COUNTRIES=[
+ ["한국","증류식 소주, 막걸리","희석식 소주는 세계 판매 1위. 지역 양조장 막걸리와 쌀 증류 소주가 요즘 강세."],
+ ["스코틀랜드","싱글몰트 위스키","아일라(피트), 스페이사이드(과일), 하이랜드(균형). 위스키 공부의 출발점."],
+ ["일본","위스키, 사케","하이볼용 가쿠빈부터 야마자키까지. 사케는 니가타·야마구치."],
+ ["대만","카발란 위스키","더운 기후로 숙성이 빨라 열대 과일 향. 최근 국내 판매 급증."],
+ ["프랑스","와인, 샴페인, 코냑","보르도·부르고뉴 와인, 샹파뉴 샴페인, 코냑 브랜디. 술 산지의 기준이 되는 나라."],
+ ["이탈리아","와인, 아마로","키안티, 바롤로, 모스카토 다스티. 식사와 어울리는 산미."],
+ ["칠레","가성비 레드 와인","카베르네 소비뇽. 3만원대에서 가장 실패 없는 선택."],
+ ["뉴질랜드","소비뇽 블랑","말버러 지역의 상큼한 화이트. 회와 잘 맞음."],
+ ["미국","버번, 캘리포니아 와인, IPA","켄터키 버번, 나파밸리 카베르네, 크래프트 맥주."],
+ ["아일랜드","스타우트, 아이리시 위스키","기네스와 제임슨. 부드러움이 특징."],
+ ["독일·체코","밀맥주, 필스너","순수령 전통의 독일 밀맥주, 필스너의 원조 체코."],
+ ["벨기에","수도원 맥주","트라피스트 에일, 람빅. 도수 높고 복합적."],
+ ["멕시코","테킬라, 메스칼","100% 블루 아가베 표기를 확인."],
+ ["러시아·폴란드","보드카","호밀·감자 보드카의 전통 산지."],
+ ["중국","바이주","마오타이, 우량예. 강한 발효 향."],
+ ["카리브해·중남미","럼","쿠바·자메이카·과테말라. 숙성 럼은 디저트 술로."]
+];
+
+const DS="https://dailyshot.co/m/search/result?q=";
+const DSI="https://dailyshot.co/m/item/";
+const GYODONG="https://www.gyeongju.go.kr/webzine/GJstory/vol160/html/post/3425.html";
+// 추천 카드의 데일리샷 검색어 (기본값은 술 이름)
+const DSQ={"참이슬 프레시 / 진로":"참이슬","민속주 안동소주":"민속주 안동소주","한산소곡주":"소곡주","해창 막걸리 9도":"해창","느린마을 막걸리":"느린마을",
+ "조니워커 블랙 라벨 12년":"조니워커 블랙","글렌피딕 12년":"글렌피딕 12","라프로익 10년":"라프로익 10","산토리 가쿠빈":"가쿠빈",
+ "몬테스 알파 카베르네 소비뇽":"몬테스 알파 카베르네","1865 셀렉티드 빈야드 카베르네":"1865","클라우디 베이 소비뇽 블랑":"클라우디 베이",
+ "모엣 & 샹동 임페리얼 브뤼":"모엣","기네스 드래프트":"기네스","바이엔슈테판 헤페바이스":"바이엔슈테판","아사히 슈퍼드라이":"아사히",
+ "앱솔루트 보드카":"앱솔루트","호세 쿠엘보 에스페샬":"호세 쿠엘보","돈 훌리오 블랑코":"돈 훌리오","론 자카파 23":"자카파 23",
+ "구이저우 마오타이 페이톈":"마오타이"};
+// 상품 페이지로 바로 가는 술
+const BUY={"복순도가 손막걸리":["복순도가 공식몰","https://boksoon.com"],"해창 막걸리 9도":["데일리샷에서 구매",DSI+"7035"],
+ "경주 교동법주":["교동 양조장 현지 구매 안내",GYODONG]};
+
+// [이름, 지역(도), 지역 상세, 대표 술, 설명, 방문/체험, 구매 링크들 [라벨, URL], 온라인 구매 여부]
+const BREWS=[
+ ["경주 교동법주","경북","경주 교동 (최부자댁)","교동법주 (찹쌀 약주)","경주 최부자댁에서 대대로 빚어 온 가양주. 조선 숙종 때 궁중 음식을 맡던 사옹원 참봉 최국선이 낙향해 빚기 시작했다고 전합니다. 국가무형문화재로 지정된 찹쌀 청주로, 맑고 은은한 단맛이 특징입니다. 경주 교동마을 집에서 직접 사는 방식이라 일반 온라인몰에서는 찾기 어렵습니다.",true,[["현지 구매 안내 (경주시)",GYODONG]],false],
+ ["민속주 안동소주","경북","안동","안동소주 45도","조옥화 명인의 맥을 잇는 안동소주. 누룩 향이 진한 고도수 증류식 소주입니다. 안동소주 전통음식박물관과 함께 둘러볼 수 있습니다.",true,[["데일리샷에서 구매",DS+encodeURIComponent("민속주 안동소주")]],true],
+ ["명인안동소주","경북","안동","명인 안동소주","박재서 명인이 빚는 안동소주. 22도부터 45도까지 도수가 다양해 입문용으로 고르기 좋습니다. 시음·전시관은 무료, 체험은 예약제입니다.",true,[["공식몰","https://andongsojumall.com"],["데일리샷",DSI+"9343"]],true],
+ ["오미나라","경북","문경","오미로제, 고운달","문경 오미자로 스파클링 와인과 증류주를 만듭니다. 오미로제는 국가 행사 건배주로 쓰여 알려졌습니다.",true,[["데일리샷에서 구매",DS+encodeURIComponent("오미로제")]],true],
+ ["복순도가","경남·울산","울산 울주","복순도가 손막걸리","병 속 자연 발효 탄산으로 '막걸리 샴페인'이라 불립니다. 건축가 가족이 지은 양조장 건물로도 유명하고, 막걸리 빚기 체험 클래스를 운영합니다.",true,[["공식몰","https://boksoon.com"],["데일리샷",DSI+"7091"]],true],
+ ["해창주조장","전라","전남 해남","해창 막걸리 6·9·12·18도","1927년 지어진 일본식 가옥과 정원이 있는 양조장. 걸쭉하고 진한 프리미엄 막걸리의 대명사입니다.",true,[["해창 9도 구매",DSI+"7035"],["전체 라인업",DS+encodeURIComponent("해창")]],true],
+ ["이강주","전라","전북 전주","이강주","배와 생강을 넣어 숙성한 전주의 전통 리큐어. 조선 3대 명주로 꼽힙니다.",true,[["데일리샷에서 구매",DSI+"5001"]],true],
+ ["한산소곡주 마을","충청","충남 서천 한산면","한산소곡주","백제 때부터 내려왔다는 소곡주를 여러 집이 빚는 마을. 달고 향긋해 '앉은뱅이술'이라는 별명이 있습니다.",true,[["데일리샷에서 구매",DS+encodeURIComponent("소곡주")]],true],
+ ["면천두견주","충청","충남 당진 면천","면천두견주","진달래꽃을 넣어 빚는 국가무형문화재 약주. 봄꽃 향이 은은합니다.",true,[["데일리샷에서 구매",DSI+"15643"]],true],
+ ["배상면주가 산사원","경기","포천","산사춘, 느린마을 막걸리","전통술 박물관과 항아리 정원을 갖춘 양조장. 시음과 구매를 한 번에 할 수 있습니다.",true,[["산사춘 구매",DS+encodeURIComponent("산사춘")],["느린마을 구매",DS+encodeURIComponent("느린마을")]],true],
+ ["지평주조","경기","양평","지평 생막걸리","1925년 문을 연 오래된 양조장. 가볍고 달큰한 막걸리로 젊은 층에 인기가 높습니다.",true,[["데일리샷에서 구매",DS+encodeURIComponent("지평")]],true],
+ ["술샘","경기","용인","미르, 술취한 원숭이","쌀 증류주 '미르'와 붉은 홍국쌀 막걸리 '술취한 원숭이'로 알려진 양조장입니다.",true,[["데일리샷에서 구매",DS+encodeURIComponent("술샘")]],true],
+ ["문배주양조원","경기","김포","문배주","평양 지방에서 내려온 조·수수 증류주. 문배나무 과실 향이 난다고 해 이름이 붙었습니다. 남북 정상회담 만찬주로 쓰였습니다.",false,[["데일리샷에서 구매",DS+encodeURIComponent("문배술")]],true],
+ ["제주 고소리술","제주","서귀포 성읍","고소리술","좁쌀로 빚어 '고소리'라는 제주식 증류기로 내린 술. 제주 무형문화재입니다.",true,[["데일리샷에서 구매",DS+encodeURIComponent("고소리술")]],true]
+];
+let brewRegion=null;
+function renderBrews(){
+  const list=BREWS.filter(b=>!brewRegion||b[1]===brewRegion);
+  document.getElementById("brews").innerHTML=list.map(b=>`
+   <article class="brew">
+     <span class="rg">${b[1]} · ${b[2]}</span>
+     <h3>${b[0]}</h3>
+     <span class="sig">${b[3]}</span>
+     <p>${b[4]}</p>
+     <div class="badges">${b[7]?`<span class="badge on">온라인 택배 구매</span>`:`<span class="badge">현지 방문 구매</span>`}${b[5]?`<span class="badge on">방문·시음 (예약 확인)</span>`:`<span class="badge">방문 정보 확인 필요</span>`}</div>
+     <div class="links">${b[6].map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</div>
+   </article>`).join("");
+}
+(function(){
+  const regions=[...new Set(BREWS.map(b=>b[1]))];
+  const el=document.getElementById("brew-filter");
+  el.innerHTML=[`<button type="button" class="chip" id="brew-all" data-v="" aria-pressed="true">전체</button>`]
+    .concat(regions.map((r,i)=>`<button type="button" class="chip" id="brew-${i}" data-v="${r}" aria-pressed="false">${r}</button>`)).join("");
+  el.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;brewRegion=b.dataset.v||null;
+    el.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));renderBrews()});
+  renderBrews();
+})();
+
+const state={mood:null,budget:null,food:null,cat:null,offset:0};
+const fmt=n=>n>=10000?(n/10000).toLocaleString("ko-KR",{maximumFractionDigits:1})+"만":n.toLocaleString("ko-KR");
+const priceText=d=>fmt(d.p[0])+"~"+fmt(d.p[1])+"원";
+const bucket=d=>{const v=d.p[0];return v<20000?"b1":v<50000?"b2":v<100000?"b3":"b4"};
+const todayKey=(()=>{const t=new Date();return t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate()})();
+
+function chips(key,map){
+  const el=document.querySelector('.chips[data-key="'+key+'"]');
+  el.innerHTML=Object.entries(map).map(([k,v])=>`<button type="button" class="chip" id="chip-${key}-${k}" data-v="${k}" aria-pressed="false">${v}</button>`).join("");
+  el.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
+    state[key]=state[key]===b.dataset.v?null:b.dataset.v;state.offset=0;syncChips();render()});
+}
+function syncChips(){document.querySelectorAll(".chips").forEach(g=>{const k=g.dataset.key;
+  g.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(state[k]===b.dataset.v)))})}
+function filtered(){return D.filter(d=>(!state.mood||d.m.includes(state.mood))&&(!state.food||d.f.includes(state.food))&&(!state.cat||d.c===state.cat)&&(!state.budget||bucket(d)===state.budget))}
+function render(){
+  const list=filtered(),card=document.getElementById("card");
+  document.getElementById("count").textContent=`조건에 맞는 술 ${list.length}종`;
+  if(!list.length){card.innerHTML=`<div class="empty">조건에 맞는 술이 없습니다. 조건을 하나 풀어 보세요.</div>`;return}
+  const idx=(todayKey*7+state.offset)%list.length, d=list[idx];
+  const buy=BUY[d.n]||[ "데일리샷에서 구매", DS+encodeURIComponent(DSQ[d.n]||d.n.split(" / ")[0]) ];
+  const ws="https://www.wine-searcher.com/find/"+d.en.toLowerCase().replace(/[^a-z0-9 ]/g,"").trim().replace(/\s+/g,"+");
+  card.classList.remove("swap");void card.offsetWidth;card.classList.add("swap");
+  card.innerHTML=`
+   <div class="cat">${CATS[d.c]} · ${d.co}</div>
+   <h3>${d.n}</h3><div class="en">${d.en}</div>
+   <div class="specs"><div><span class="k">도수</span><span class="v">${d.abv}</span></div>
+     <div><span class="k">용량</span><span class="v">${d.vol}</span></div>
+     <div><span class="k">국내 소매가</span><span class="v">${priceText(d)}</span></div></div>
+   <div class="note"><p>${d.t}</p>${d.pr?`<p><b>같이 먹으면 좋은 것</b> ${d.pr}</p>`:""}${d.tip?`<p><b>팁</b> ${d.tip}</p>`:""}</div>
+   <div class="links">
+     <a href="${buy[1]}" target="_blank" rel="noopener">${buy[0]}</a>
+     <a href="${ws}" target="_blank" rel="noopener">해외 시세(Wine-Searcher)</a>
+     <a href="#dex-h" data-cat="${d.c}">${CATS[d.c]} 역사 보기</a>
+   </div>`;
+  card.querySelector("[data-cat]").addEventListener("click",()=>showDex(d.c));
+}
+function showDex(id){
+  const x=DEX[id];
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",String(t.dataset.id===id)));
+  const picks=D.filter(d=>d.c===id).map(d=>d.n).slice(0,4);
+  document.getElementById("dex").innerHTML=`
+   <div>
+     <div class="dex-intro"><h3>${x.name}</h3><p>${x.sum}</p>
+       <div class="meta"><span class="tag mono">${x.abv}</span><span class="tag">원료: ${x.base}</span>${x.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div></div>
+     <ol class="timeline">${x.hist.map(h=>`<li><span class="yr">${h[0]}</span><span>${h[1]}</span></li>`).join("")}</ol>
+     <p style="margin-top:12px;font-size:.85rem"><a href="https://ko.wikipedia.org/wiki/${encodeURIComponent(x.wiki)}" target="_blank" rel="noopener">위키백과에서 더 읽기</a></p>
+   </div>
+   <div class="side">
+     <div><h4>어느 나라 것이 좋은가</h4><ul>${x.places.map(p=>`<li><b>${p[0]}</b> ${p[1]}</li>`).join("")}</ul></div>
+     <div><h4>잘 나가는 브랜드</h4><p>${x.brands.join(" · ")}</p></div>
+     <div class="price-box"><h4 style="margin:0">국내 가격대 (대략)</h4>${x.price.map(p=>`<div class="price-row"><span>${p[0]}</span><span class="mono">${p[1]}</span></div>`).join("")}</div>
+     ${picks.length?`<div><h4>이 페이지의 추천 병</h4><ul>${picks.map(n=>`<li>${n}</li>`).join("")}</ul></div>`:""}
+   </div>`;
+}
+document.getElementById("tabs").innerHTML=Object.keys(DEX).map(k=>`<button type="button" role="tab" class="tab" id="tab-${k}" data-id="${k}" aria-selected="false">${DEX[k].name}</button>`).join("");
+document.getElementById("tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(t)showDex(t.dataset.id)});
+document.getElementById("countries").innerHTML=COUNTRIES.map(c=>`<div class="country"><span class="nm">${c[0]}</span><span class="best">${c[1]}</span><p>${c[2]}</p></div>`).join("");
+chips("mood",MOODS);chips("budget",BUDGETS);chips("food",FOODS);chips("cat",CATS);
+document.getElementById("reroll").addEventListener("click",()=>{state.offset++;render()});
+document.getElementById("reset").addEventListener("click",()=>{Object.assign(state,{mood:null,budget:null,food:null,cat:null,offset:0});syncChips();render()});
+const t=new Date();document.getElementById("today").textContent=`${t.getFullYear()}.${String(t.getMonth()+1).padStart(2,"0")}.${String(t.getDate()).padStart(2,"0")}`;
+render();showDex("soju");
+</script>
+<script src="../../assets/catalog.js?v=20261212b"></script><script src="../../assets/sitebar.js?v=20261205b"></script><script src="../../assets/related.js?v=20261212c"></script><script src="../../assets/purpose.js?v=20261114b"></script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noai, noimageai">
+<title>그때 월급, 지금 얼마? — 물가 타임머신과 짜장면 지수 · Derek's Platform</title>
+<meta name="description" content="1980년부터 그때의 월급·연봉·용돈을 넣으면 2026년 물가로 얼마인지, 짜장면 몇 그릇·금 몇 돈·달러로 얼마였는지 바꿔 보여 줍니다. 짜장면 값 46년 흐름과 물가 비교도 함께.">
+<meta name="keywords" content="물가 계산기,화폐가치 계산,그때 월급,옛날 돈 가치,짜장면 가격,짜장면 지수,인플레이션 계산기,실질임금">
+<link rel="canonical" href="https://derekhub.kr/edu/salary-timemachine/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Derek's Platform">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="그때 월급, 지금 얼마? — 물가 타임머신과 짜장면 지수">
+<meta property="og:description" content="아버지 첫 월급, 내 첫 연봉을 오늘 돈으로. 짜장면 몇 그릇, 금 몇 돈이었는지도.">
+<meta property="og:url" content="https://derekhub.kr/edu/salary-timemachine/">
+<meta name="twitter:card" content="summary">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3485743771802527" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@700;900&display=swap">
+<style>
+/* Layout: 위 입력 카드 → 결과 카드 묶음 → 짜장면 지수 그래프 → 연도별 표 */
+:root{
+  --bg:#F6F1E8; --surface:#FFFFFF; --sunken:#FBF7F0; --ink:#2A211A; --muted:#6E6257; --line:#E5DACB;
+  --accent:#C0392B; --accent-soft:#FBE6E1; --jj:#5B3A1E; --gold:#A87A12; --good:#2F7D4F; --blue:#2A5D9F;
+  --f-display:"Noto Serif KR","Nanum Myeongjo",serif;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#18130F; --surface:#221B16; --sunken:#1C1612; --ink:#F1E9E1; --muted:#B5A698; --line:#3A3029;
+  --accent:#F07A6B; --accent-soft:#3A221E; --jj:#D9A577; --gold:#E2B54C; --good:#5FC58B; --blue:#7FB0EC; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#18130F; --surface:#221B16; --sunken:#1C1612; --ink:#F1E9E1; --muted:#B5A698; --line:#3A3029;
+  --accent:#F07A6B; --accent-soft:#3A221E; --jj:#D9A577; --gold:#E2B54C; --good:#5FC58B; --blue:#7FB0EC; color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.3;text-wrap:balance}
+h2{font-size:1.25rem}
+h2 small{font-family:var(--f-body);font-size:.78rem;font-weight:400;color:var(--muted);margin-left:6px}
+p{margin:0}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+header.top h1{font-size:2rem;font-weight:900}
+header.top h1 em{font-style:normal;color:var(--accent)}
+header.top .sub{color:var(--muted);margin-top:6px;max-width:640px}
+
+/* 입력 */
+.dir{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.dir button{border:0;background:var(--sunken);padding:7px 14px;font:inherit;font-size:.88rem;color:var(--muted);cursor:pointer}
+.dir button[aria-pressed=true]{background:var(--accent);color:#fff;font-weight:600}
+form.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 14px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label,.field .lab{font-size:.76rem;color:var(--muted);font-weight:500}
+input,select,button{font:inherit;color:inherit}
+input[type=text],select{background:var(--sunken);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-width:0;font-size:1rem}
+.amt{position:relative}
+.amt input{padding-right:34px;text-align:right;font-variant-numeric:tabular-nums}
+.amt span{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.hint{font-size:.75rem;color:var(--muted);min-height:1.1em}
+.err{font-size:.75rem;color:var(--accent)}
+.err:empty{display:none}
+button.go{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.examples{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.examples button{border:1px solid var(--line);background:var(--sunken);border-radius:99px;padding:4px 12px;font-size:.82rem;cursor:pointer}
+.examples button:hover{border-color:var(--accent)}
+
+/* 결과 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+@media (max-width:640px){.hero{grid-template-columns:1fr}}
+.hero .big{font-family:var(--f-display);font-size:2.4rem;font-weight:900;color:var(--accent);line-height:1.15}
+.hero .lead{font-size:1rem}
+.mult{font-family:var(--f-display);text-align:center;border:2px solid var(--accent);border-radius:14px;padding:10px 18px;color:var(--accent)}
+.mult b{display:block;font-size:2rem;line-height:1}
+.mult span{font-size:.8rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--sunken);display:flex;flex-direction:column;gap:4px}
+.card .ic{font-size:1.6rem;line-height:1}
+.card .t{font-size:.8rem;color:var(--muted)}
+.card .v{font-family:var(--f-display);font-size:1.35rem;font-weight:700}
+.card p{font-size:.85rem;color:var(--muted)}
+.bowls{font-size:1.05rem;letter-spacing:1px;line-height:1.2;word-break:break-all}
+.verdict{margin-top:16px;border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 14px;border-radius:0 10px 10px 0}
+.verdict.good{border-left-color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.cmpbars{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.cb{display:grid;grid-template-columns:150px minmax(0,1fr) 90px;gap:8px;align-items:center;font-size:.85rem}
+@media (max-width:520px){.cb{grid-template-columns:100px minmax(0,1fr) 70px}}
+.cb .tr{height:12px;background:var(--sunken);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.cb .tr span{display:block;height:100%;border-radius:99px}
+.cb .n{text-align:right;font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+button.ghost{background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:.88rem}
+
+/* 짜장면 지수 */
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.jj-note{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.jj-note div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.88rem}
+.jj-note b{font-family:var(--f-display)}
+table.yrs{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:10px}
+.yrs th,.yrs td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.yrs th{font-weight:500;color:var(--muted);font-size:.78rem}
+.yrs th:first-child,.yrs td:first-child{text-align:left}
+.yrs tr.sel td{background:var(--accent-soft);font-weight:600}
+.tblwrap{overflow-x:auto}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{border:1px solid var(--line);border-radius:8px;padding:7px 12px;text-decoration:none;font-size:.88rem;background:var(--sunken)}
+.disclaimer{font-size:.8rem;color:var(--muted);line-height:1.6}
+.site-foot{text-align:center;font-size:.78rem;color:var(--muted)}
+.site-foot p{margin:0}
+.hide{display:none!important}
+</style>
+<link rel="alternate" type="application/rss+xml" title="Derek's Platform" href="/rss.xml">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>그때 월급, <em>지금 얼마?</em></h1>
+    <p class="sub">아버지 첫 월급, 내 첫 연봉, 어릴 적 세뱃돈. 그해와 금액을 넣으면 오늘 물가로 얼마인지, 짜장면 몇 그릇·금 몇 돈이었는지 바꿔 드립니다.</p>
+  </header>
+  <div data-purpose></div>
+
+  <section class="panel">
+    <div class="dir" role="group" aria-label="계산 방향">
+      <button type="button" id="dirPast" aria-pressed="true">그때 돈 → 지금 돈</button>
+      <button type="button" id="dirNow" aria-pressed="false">지금 돈 → 그때 돈</button>
+    </div>
+    <form class="calc" id="form" autocomplete="off">
+      <div class="field"><label for="year" id="yearLab">그때가 언제였나요</label><select id="year"></select></div>
+      <div class="field"><label for="kind">무슨 돈이었나요</label>
+        <select id="kind"><option value="월급">월급</option><option value="연봉">연봉</option><option value="용돈">용돈·세뱃돈</option><option value="금액" selected>그냥 금액</option></select></div>
+      <div class="field"><label for="amt" id="amtLab">그때 금액</label><div class="amt"><input type="text" id="amt" inputmode="numeric" value="300,000" aria-describedby="amtHint amtErr"><span>원</span></div><span class="hint" id="amtHint"></span><span class="err" id="amtErr" role="alert"></span></div>
+      <div class="field" id="curField"><label for="cur">(선택) 지금 받는 금액</label><div class="amt"><input type="text" id="cur" inputmode="numeric" placeholder="비교하려면 입력" aria-describedby="curHint"><span>원</span></div><span class="hint" id="curHint"></span></div>
+      <div class="field"><button class="go" type="submit">계산하기</button></div>
+    </form>
+    <div class="examples"><span class="muted" style="font-size:.8rem">예시</span>
+      <button type="button" data-ex="1985,월급,300000">1985년 월급 30만 원</button>
+      <button type="button" data-ex="1990,용돈,10000">1990년 세뱃돈 1만 원</button>
+      <button type="button" data-ex="1997,월급,1000000">1997년 월급 100만 원</button>
+      <button type="button" data-ex="2005,연봉,24000000">2005년 연봉 2,400만 원</button>
+    </div>
+  </section>
+
+  <section class="panel" id="result" aria-live="polite"></section>
+
+  <section class="panel">
+    <h2>짜장면 지수 46년 <small>짜장면은 물가보다 더 올랐을까?</small></h2>
+    <svg class="chart" id="jjChart" viewBox="0 0 900 320" role="img" aria-label="1980년부터 2026년까지 짜장면 값과 물가만큼 올랐을 때의 값 비교"></svg>
+    <div class="legend"><span><i style="background:var(--jj)"></i>실제 짜장면 값 (서울 평균 근사)</span><span><i style="background:var(--blue)"></i>1980년 350원이 물가만큼만 올랐다면</span><span><i style="background:var(--accent)"></i>선택한 해</span></div>
+    <div class="jj-note" id="jjNote"></div>
+  </section>
+
+  <section class="panel">
+    <h2>연도별 물가 한눈에 <small>5년마다 · 2026년 돈으로 바꾼 값</small></h2>
+    <div class="tblwrap"><table class="yrs" id="yrs"></table></div>
+  </section>
+
+  <section class="panel">
+    <h2>함께 보면 좋은 페이지</h2>
+    <div class="links" style="margin-top:10px">
+      <a href="../../games/imf-1997/">1997 IMF 생존기 · 그 시절 1억으로 30년 재테크 →</a>
+      <a href="../economy-toon/">하루와 동동이 경제툰 · 가격과 이자 이야기 →</a>
+      <a href="../../macro/rates-30y/">한미 금리 30년 →</a>
+    </div>
+  </section>
+
+  <p class="disclaimer">물가는 IMF 세계경제전망(WEO)의 한국 소비자물가 연평균 상승률로 계산했고, 2026년은 IMF 추정치입니다. 짜장면 값은 한국물가정보 조사와 한국소비자원 참가격(서울) 보도를 기준으로 한 근사치이며, 사이 연도는 이어서 추정했습니다. 금값·환율은 연평균(2025·2026년은 이 사이트 시세 데이터의 평균), 서울 아파트는 KB 매매가격지수 연평균입니다. 최저임금은 2026년 시간당 10,320원입니다. 생활 감각을 위한 참고용입니다.</p>
+  <footer class="site-foot">
+    <p>© 2026 Derek's Platform. All rights reserved.</p>
+    <nav class="site-legal" aria-label="사이트 정보" style="max-width:760px;margin:12px auto 0;padding:0;font-size:12px;line-height:1.8;opacity:.75;text-align:center"><a href="/about/" style="color:inherit">사이트 소개</a> · <a href="/privacy/" style="color:inherit"><b>개인정보처리방침</b></a> · <a href="/contact/" style="color:inherit">문의하기</a></nav>
+  </footer>
+</div>
+
+<script src="../../macro/rates-30y/data.js?v=20261212"></script>
+<script>
+/* ───────── 자료 ───────── */
+const Y0=1980, Y1=2026, MINWAGE=10320;
+// 물가 수준: 1980년 = 100, IMF 한국 CPI 연평균 상승률로 이어 붙임
+const P={};P[Y0]=100;for(let y=Y0+1;y<=Y1;y++)P[y]=P[y-1]*(1+IMF_CPI.KOR[String(y)]/100);
+// 짜장면 값(원) 기준점: 한국물가정보·참가격(서울) 보도 근사치. 사이 연도는 비율로 이어 붙임
+const JJ_PT={1980:350,1991:1300,2000:2500,2015:4500,2018:5000,2020:5200,2022:6569,2023:7000,2024:7423,2025:7500,2026:7692};
+const JJ={};(()=>{const ks=Object.keys(JJ_PT).map(Number).sort((a,b)=>a-b);
+  for(let y=Y0;y<=Y1;y++){if(JJ_PT[y]){JJ[y]=JJ_PT[y];continue;}const a=ks.filter(k=>k<y).pop(),b=ks.find(k=>k>y);const t=(y-a)/(b-a);JJ[y]=Math.round(JJ_PT[a]*Math.pow(JJ_PT[b]/JJ_PT[a],t)/10)*10;}})();
+// 금 국제가격 연평균(달러/온스)과 원/달러 연평균
+const GOLD={1980:615,1981:460,1982:376,1983:424,1984:361,1985:317,1986:368,1987:447,1988:437,1989:381,1990:384,1991:362,1992:344,1993:360,1994:384,1995:384,1996:388,1997:331,1998:294,1999:279,2000:279,2001:271,2002:310,2003:363,2004:409,2005:445,2006:604,2007:695,2008:872,2009:972,2010:1225,2011:1572,2012:1669,2013:1411,2014:1266,2015:1160,2016:1251,2017:1257,2018:1268,2019:1393,2020:1770,2021:1799,2022:1800,2023:1943,2024:2386,2025:3467,2026:4433};
+const FX={1980:607,1981:681,1982:731,1983:776,1984:806,1985:870,1986:881,1987:823,1988:731,1989:671,1990:708,1991:733,1992:781,1993:803,1994:803,1995:771,1996:805,1997:951,1998:1399,1999:1189,2000:1131,2001:1291,2002:1251,2003:1192,2004:1144,2005:1024,2006:955,2007:929,2008:1102,2009:1276,2010:1156,2011:1108,2012:1127,2013:1095,2014:1053,2015:1131,2016:1161,2017:1131,2018:1100,2019:1166,2020:1180,2021:1144,2022:1292,2023:1306,2024:1364,2025:1423,2026:1433};
+// KB 서울 아파트 매매가격지수 연평균
+const APT={2000:22.92,2001:25.08,2002:33.16,2003:37.59,2004:39.66,2005:41.11,2006:46.71,2007:54.2,2008:57.12,2009:56.8,2010:57.4,2011:56.8,2012:55.27,2013:53.18,2014:53.2,2015:54.91,2016:57.48,2017:60.1,2018:66.3,2019:70.64,2020:76.38,2021:89.49,2022:95.31,2023:87.36,2024:87.2,2025:93.28,2026:105.78};
+const don=y=>GOLD[y]*FX[y]/31.1035*3.75;   // 금 한 돈(3.75g) 값
+
+/* ───────── 도우미 ───────── */
+const $=s=>document.querySelector(s);
+const won=v=>{v=Math.round(v);if(v>=1e8){const e=Math.floor(v/1e8),m=Math.round((v%1e8)/1e4);return `${e.toLocaleString()}억${m?' '+m.toLocaleString()+'만':''} 원`;}
+  if(v>=1e4){const m=Math.floor(v/1e4),r=Math.round((v%1e4)/100)*100;return `${m.toLocaleString()}만${r?' '+r.toLocaleString():''} 원`;}return v.toLocaleString()+' 원';};
+const wonShort=v=>v>=1e8?(v/1e8).toFixed(1)+'억':v>=1e4?Math.round(v/1e4).toLocaleString()+'만':Math.round(v).toLocaleString();
+const r100=v=>(Math.round(v/100)*100).toLocaleString();
+const n1=v=>v>=100?Math.round(v).toLocaleString():v>=10?v.toFixed(1):v.toFixed(2).replace(/\.?0+$/,'');
+const parseAmt=s=>{const d=String(s||'').replace(/[^\d]/g,'');return d?+d:NaN;};
+const fmtInput=el=>{const v=parseAmt(el.value);if(!isNaN(v))el.value=v.toLocaleString();};
+const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return w+(((c-0xAC00)%28)>0?a:b);};
+let dir='past';
+
+/* ───────── 입력 ───────── */
+(()=>{const s=$('#year');for(let y=Y1-1;y>=Y0;y--){const o=document.createElement('option');o.value=y;o.textContent=y+'년';s.appendChild(o);}s.value='1990';})();
+function setDir(d){dir=d;$('#dirPast').setAttribute('aria-pressed',d==='past');$('#dirNow').setAttribute('aria-pressed',d==='now');
+  $('#yearLab').textContent=d==='past'?'그때가 언제였나요':'몇 년으로 돌아갈까요';$('#amtLab').textContent=d==='past'?'그때 금액':'지금(2026년) 금액';
+  $('#curField').classList.toggle('hide',d!=='past');calc();}
+$('#dirPast').onclick=()=>setDir('past');$('#dirNow').onclick=()=>setDir('now');
+['amt','cur'].forEach(id=>{const el=$('#'+id);el.addEventListener('blur',()=>fmtInput(el));el.addEventListener('input',()=>{const v=parseAmt(el.value);$('#'+id+'Hint').textContent=isNaN(v)?'':won(v);});});
+$('#form').addEventListener('submit',e=>{e.preventDefault();fmtInput($('#amt'));fmtInput($('#cur'));calc(true);});
+$('#year').addEventListener('change',()=>calc());$('#kind').addEventListener('change',()=>calc());
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const [y,k,a]=b.dataset.ex.split(',');setDirSilent('past');$('#year').value=y;$('#kind').value=k;$('#amt').value=(+a).toLocaleString();$('#cur').value='';$('#curHint').textContent='';$('#amtHint').textContent=won(+a);calc(true);});
+function setDirSilent(d){dir=d;$('#dirPast').setAttribute('aria-pressed',d==='past');$('#dirNow').setAttribute('aria-pressed',d==='now');$('#curField').classList.toggle('hide',d!=='past');
+  $('#yearLab').textContent=d==='past'?'그때가 언제였나요':'몇 년으로 돌아갈까요';$('#amtLab').textContent=d==='past'?'그때 금액':'지금(2026년) 금액';}
+
+/* ───────── 계산 ───────── */
+let lastText='';
+function calc(scroll){
+  const y=+$('#year').value, kind=$('#kind').value, amt=parseAmt($('#amt').value), cur=parseAmt($('#cur').value);
+  $('#amtErr').textContent='';
+  if(isNaN(amt)||amt<=0){$('#amtErr').textContent='금액을 숫자로 넣어 주세요.';$('#result').innerHTML='';return;}
+  $('#amtHint').textContent=won(amt);
+  const m=P[Y1]/P[y];
+  if(dir==='now'){renderNow(y,amt,m);}else{renderPast(y,kind,amt,cur,m);}
+  drawJJ(y);renderTable(y);
+  if(scroll)$('#result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function bowls(n){const k=Math.min(Math.floor(n),40);return '🍜'.repeat(k)+(n>40?` …`:'');}
+function renderPast(y,kind,amt,cur,m){
+  const now=amt*m, jjThen=amt/JJ[y], jjNow=amt/JJ[Y1], jjReal=now/JJ[Y1];
+  const donThen=amt/don(y), goldNow=donThen*don(Y1), usd=amt/FX[y];
+  const aptNow=APT[y]?amt*APT[Y1]/APT[y]:null;
+  const hours=now/MINWAGE;
+  const kindW=kind==='금액'?'그 돈':kind==='용돈'?'그 용돈':`그 ${kind}`;
+  let html=`<div class="hero"><div>
+      <p class="lead">${y}년의 ${kind==='금액'?'':kind+' '}<b>${won(amt)}</b>${josa(won(amt).slice(-1),'은','는').slice(-1)} 2026년 물가로</p>
+      <p class="big num">${won(now)}</p>
+      <p class="muted">그 사이 물가가 ${m.toFixed(1)}배 올랐습니다. 2026년 최저임금으로 약 <b>${Math.round(hours).toLocaleString()}시간</b> 일해야 버는 돈입니다.</p></div>
+    <div class="mult"><b class="num">×${m.toFixed(1)}</b><span>${y}→2026 물가</span></div></div>
+    <div class="cards">
+      <div class="card"><span class="ic">🍜</span><span class="t">짜장면으로 치면</span><span class="v num">${n1(jjThen)}그릇</span>
+        <p>${y}년 짜장면 ${JJ[y].toLocaleString()}원 기준. 같은 ${won(amt).replace(' 원','원')}으로 지금은 ${n1(jjNow)}그릇밖에 못 먹습니다.</p>
+        <span class="bowls" aria-hidden="true">${bowls(jjThen)}</span></div>
+      <div class="card"><span class="ic">🪙</span><span class="t">금으로 바꿨다면</span><span class="v num">${n1(donThen)}돈</span>
+        <p>그때 금 한 돈 ${won(don(y))}. 그 금을 지금까지 들고 있었다면 <b>${won(goldNow)}</b>, 물가 환산액의 ${(goldNow/now).toFixed(1)}배입니다.</p></div>
+      <div class="card"><span class="ic">💵</span><span class="t">달러로는</span><span class="v num">$${Math.round(usd).toLocaleString()}</span>
+        <p>${y}년 평균 환율 ${FX[y].toLocaleString()}원. 그 달러를 지금 바꾸면 ${won(usd*FX[Y1])}.</p></div>
+      ${aptNow?`<div class="card"><span class="ic">🏢</span><span class="t">서울 아파트값만큼 올랐다면</span><span class="v num">${won(aptNow)}</span>
+        <p>KB 서울 아파트 지수는 ${y}년보다 ${(APT[Y1]/APT[y]).toFixed(1)}배. 물가(${m.toFixed(1)}배)보다 ${APT[Y1]/APT[y]>m?'더':'덜'} 올랐습니다.</p></div>`
+       :`<div class="card"><span class="ic">🏢</span><span class="t">서울 아파트</span><span class="v" style="font-size:1rem">2000년부터 비교</span><p>KB 서울 아파트 지수는 2000년부터 연도별로 이어 볼 수 있습니다.</p></div>`}
+    </div>`;
+  const lines=[`${y}년 ${kind==='금액'?'':kind+' '}${won(amt)} → 2026년 물가로 ${won(now)} (×${m.toFixed(1)})`,`짜장면 ${n1(jjThen)}그릇 · 금 ${n1(donThen)}돈 · $${Math.round(usd).toLocaleString()}`];
+  if(!isNaN(cur)&&cur>0){
+    const real=cur/now, jjCur=cur/JJ[Y1];
+    const good=real>=1;
+    const rows=[['물가',now],['짜장면 값',jjThen*JJ[Y1]],['금값',goldNow],...(aptNow?[['서울 아파트값',aptNow]]:[]),['지금 받는 금액',cur]];
+    const mx=Math.max(...rows.map(r=>r[1]));
+    html+=`<div class="verdict ${good?'good':''}"><b>${good?`${kindW}보다 실제로 ${((real-1)*100).toFixed(0)}% 더 받고 있어요.`:`물가를 따지면 ${kindW}보다 ${((1-real)*100).toFixed(0)}% 적게 받고 있어요.`}</b>
+      <p style="margin-top:4px">지금 금액 ${won(cur)}은 ${y}년 ${won(amt)}의 ${(cur/amt).toFixed(1)}배로, 물가 상승(${m.toFixed(1)}배)${good?'보다 더':'만큼도 못'} 올랐습니다. 짜장면으로는 ${n1(jjThen)}그릇 → ${n1(jjCur)}그릇${jjCur>=jjThen?'으로 늘었':'으로 줄었'}습니다.</p>
+      <div class="cmpbars">${rows.map(([l,v])=>`<div class="cb"><span>${l}만큼 올랐다면</span><div class="tr"><span style="width:${v/mx*100}%;background:${l==='지금 받는 금액'?'var(--accent)':'var(--muted)'}"></span></div><span class="n">${wonShort(v)}</span></div>`).join('').replace('<span>지금 받는 금액만큼 올랐다면</span>','<span><b>지금 받는 금액</b></span>')}</div></div>`;
+    lines.push(`지금 ${won(cur)} → 물가 대비 ${good?'+':''}${((real-1)*100).toFixed(0)}%`);
+  }
+  html+=`<div class="actions"><button type="button" class="ghost" id="copyBtn">결과 복사하기</button><span class="muted" id="copyMsg" role="status" style="font-size:.8rem"></span></div>`;
+  $('#result').innerHTML=html;
+  lastText=`[그때 월급, 지금 얼마?]\n${lines.join('\n')}\nhttps://derekhub.kr/edu/salary-timemachine/`;
+  bindCopy();
+}
+function renderNow(y,amt,m){
+  const then=amt/m, jjNow=amt/JJ[Y1], jjThen=then/JJ[y];
+  $('#result').innerHTML=`<div class="hero"><div>
+      <p class="lead">2026년의 <b>${won(amt)}</b>을 ${y}년으로 가져가면</p>
+      <p class="big num">${won(then)}</p>
+      <p class="muted">${y}년엔 지금의 1/${m.toFixed(1)}만 있어도 같은 물건을 살 수 있었습니다.</p></div>
+    <div class="mult"><b class="num">÷${m.toFixed(1)}</b><span>2026→${y} 물가</span></div></div>
+    <div class="cards">
+      <div class="card"><span class="ic">🍜</span><span class="t">지금 이 돈으로 짜장면</span><span class="v num">${n1(jjNow)}그릇</span><p>2026년 서울 평균 ${JJ[Y1].toLocaleString()}원 기준.</p></div>
+      <div class="card"><span class="ic">⏪</span><span class="t">같은 돈을 ${y}년에 들고 가면</span><span class="v num">${n1(amt/JJ[y])}그릇</span><p>${y}년 짜장면은 ${JJ[y].toLocaleString()}원이었습니다.</p><span class="bowls" aria-hidden="true">${bowls(amt/JJ[y])}</span></div>
+      <div class="card"><span class="ic">🪙</span><span class="t">금 한 돈</span><span class="v num">${won(don(y))}</span><p>${y}년 → 지금은 ${won(don(Y1))}, ${(don(Y1)/don(y)).toFixed(1)}배.</p></div>
+    </div>
+    <div class="actions"><button type="button" class="ghost" id="copyBtn">결과 복사하기</button><span class="muted" id="copyMsg" role="status" style="font-size:.8rem"></span></div>`;
+  lastText=`[그때 월급, 지금 얼마?]\n2026년 ${won(amt)} = ${y}년 ${won(then)} (물가 ${m.toFixed(1)}배)\n짜장면 지금 ${n1(jjNow)}그릇 → ${y}년엔 ${n1(amt/JJ[y])}그릇\nhttps://derekhub.kr/edu/salary-timemachine/`;
+  bindCopy();
+}
+function bindCopy(){$('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);$('#copyMsg').textContent='복사했어요. 가족 단톡방에 붙여 넣어 보세요.';}catch(_){$('#copyMsg').textContent='복사하지 못했어요.';}};}
+
+/* ───────── 짜장면 지수 그래프 ───────── */
+function drawJJ(sel){
+  const W=900,H=320,L=56,R=20,T=16,B=34;
+  const adj=y=>JJ[Y0]*P[y]/P[Y0];
+  const mx=Math.ceil(Math.max(JJ[Y1],adj(Y1))/1000)*1000;
+  const x=y=>L+(y-Y0)/(Y1-Y0)*(W-L-R), yv=v=>H-B-v/mx*(H-T-B);
+  let g='';
+  for(let v=0;v<=mx;v+=1000){g+=`<line x1="${L}" x2="${W-R}" y1="${yv(v)}" y2="${yv(v)}" stroke="var(--line)"/><text x="${L-8}" y="${yv(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${v.toLocaleString()}</text>`;}
+  for(let y=1980;y<=2025;y+=5)g+=`<text x="${x(y)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--muted)">${y}</text>`;
+  const path=f=>{let d='';for(let y=Y0;y<=Y1;y++)d+=(y===Y0?'M':'L')+x(y).toFixed(1)+','+yv(f(y)).toFixed(1);return d;};
+  g+=`<path d="${path(adj)}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  g+=`<path d="${path(y=>JJ[y])}" fill="none" stroke="var(--jj)" stroke-width="3"/>`;
+  Object.keys(JJ_PT).map(Number).forEach(y=>{g+=`<circle cx="${x(y)}" cy="${yv(JJ[y])}" r="3.5" fill="var(--jj)"/>`;});
+  g+=`<line x1="${x(sel)}" x2="${x(sel)}" y1="${T}" y2="${H-B}" stroke="var(--accent)" stroke-width="1.5"/><circle cx="${x(sel)}" cy="${yv(JJ[sel])}" r="6" fill="var(--accent)"/>
+    <text x="${Math.min(x(sel)+8,W-150)}" y="${Math.max(yv(JJ[sel])-10,T+12)}" font-size="13" font-weight="600" fill="var(--accent)">${sel}년 ${JJ[sel].toLocaleString()}원</text>`;
+  g+=`<text x="${W-R}" y="${yv(JJ[Y1])-8}" text-anchor="end" font-size="12" fill="var(--jj)">${JJ[Y1].toLocaleString()}원</text><text x="${W-R}" y="${yv(adj(Y1))+16}" text-anchor="end" font-size="12" fill="var(--blue)">${Math.round(adj(Y1)).toLocaleString()}원</text>`;
+  $('#jjChart').innerHTML=g;
+  const r=JJ[Y1]/JJ[Y0], pm=P[Y1]/P[Y0], selR=JJ[Y1]/JJ[sel], selP=P[Y1]/P[sel];
+  $('#jjNote').innerHTML=`<div><b>1980 → 2026</b><br>짜장면 ${r.toFixed(1)}배, 물가 ${pm.toFixed(1)}배. 짜장면이 물가보다 ${(r/pm).toFixed(1)}배 더 올랐습니다.</div>
+    <div><b>${sel} → 2026</b><br>짜장면 ${selR.toFixed(1)}배, 물가 ${selP.toFixed(1)}배. ${selR>selP?'짜장면이 물가보다 빨리':'짜장면이 물가보다 천천히'} 올랐습니다.</div>
+    <div><b>최근 10년</b><br>2015년 4,500원 → 2025년 7,500원. 서울 외식 메뉴 가운데 가장 많이 오른 편입니다.</div>`;
+}
+
+/* ───────── 연도별 표 ───────── */
+function renderTable(sel){
+  const ys=[];for(let y=Y0;y<Y1;y+=5)ys.push(y);ys.push(2024,2025,Y1);if(!ys.includes(sel))ys.push(sel);ys.sort((a,b)=>a-b);
+  $('#yrs').innerHTML=`<thead><tr><th>연도</th><th>1만 원의 지금 가치</th><th>짜장면</th><th>금 한 돈</th><th>원/달러</th><th>물가(2026=100)</th></tr></thead><tbody>${[...new Set(ys)].map(y=>`<tr class="${y===sel?'sel':''}"><td>${y}년</td><td class="num">${r100(1e4*P[Y1]/P[y])}원</td><td class="num">${JJ[y].toLocaleString()}원</td><td class="num">${r100(don(y))}원</td><td class="num">${FX[y].toLocaleString()}</td><td class="num">${(P[y]/P[Y1]*100).toFixed(1)}</td></tr>`).join('')}</tbody>`;
+}
+calc();
+</script>
+<script src="../../assets/catalog.js?v=20261212b"></script><script src="../../assets/sitebar.js?v=20261205b"></script><script src="../../assets/related.js?v=20261212c"></script><script src="../../assets/purpose.js?v=20261114b"></script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noai, noimageai">
+<title>1997 IMF 생존기 — 실제 30년 시세로 하는 레트로 재테크 게임 · Derek's Platform</title>
+<meta name="description" content="1996년 말 종잣돈 1억 원으로 시작해 IMF 외환위기, 닷컴 버블, 카드대란, 리먼 사태, 코로나까지 실제 금리·환율·코스피·서울 아파트·금 시세 위에서 2026년까지 살아남는 PC통신 감성 재테크 게임.">
+<meta name="keywords" content="IMF 게임,외환위기,재테크 게임,투자 시뮬레이션,레트로 게임,탑골게임,PC통신,코스피,환율">
+<link rel="canonical" href="https://derekhub.kr/games/imf-1997/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Derek's Platform">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="1997 IMF 생존기 — 실제 30년 시세로 하는 재테크 게임">
+<meta property="og:description" content="종잣돈 1억, 1997년부터 2026년까지. 실제 금리·환율·코스피·집값·금값 위에서 위기를 넘어 보세요.">
+<meta property="og:url" content="https://derekhub.kr/games/imf-1997/">
+<meta name="twitter:card" content="summary">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3485743771802527" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: PC통신 파란 화면. 위 상태줄 → 시세판·뉴스 → 비중 조절 → 자산 그래프 → 아래 단축키 줄 */
+:root{--bg:#0a0f5c;--scr:#0000a8;--deep:#000070;--fg:#e8e8ff;--dim:#9aa3e0;--yel:#ffff55;--cyan:#55ffff;--grn:#55ff55;--red:#ff6b6b;--wht:#ffffff;--line:#5a63d8;--sel:#00a8a8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:'Nanum Gothic Coding','D2Coding',ui-monospace,Menlo,Consolas,monospace;-webkit-text-size-adjust:100%}
+body{padding:12px max(10px,env(safe-area-inset-left,0px)) 40px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.scr{background:var(--scr);border:3px double var(--wht);box-shadow:0 0 0 4px var(--deep),0 8px 30px rgba(0,0,0,.5);padding:0}
+.ttl{background:var(--wht);color:var(--scr);font-weight:700;padding:3px 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
+.body{padding:12px 14px}
+.foot{background:var(--sel);color:#000;padding:3px 10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+.foot b{color:var(--wht)}
+h1,h2,h3{margin:0;font-weight:700}
+p{margin:0}
+.yel{color:var(--yel)} .cyan{color:var(--cyan)} .grn{color:var(--grn)} .red{color:var(--red)} .dim{color:var(--dim)} .wht{color:var(--wht)}
+.up{color:var(--red)} .down{color:var(--cyan)}
+.num{font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--deep);color:var(--wht);border:1px solid var(--line);padding:7px 14px;border-radius:0}
+.btn:hover,.btn:focus-visible{background:var(--sel);color:#000;outline:none}
+.btn.main{background:var(--yel);color:#000;border-color:var(--yel);font-weight:700}
+.btn.main:hover,.btn.main:focus-visible{background:var(--wht)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+input[type=text]{font:inherit;background:var(--deep);color:var(--yel);border:1px solid var(--line);padding:6px 8px;width:100%;max-width:260px}
+input:focus-visible{outline:2px solid var(--yel)}
+
+/* 접속 화면 */
+#boot{white-space:pre-wrap;line-height:1.55;min-height:150px;font-size:14px}
+.menu{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-width:420px}
+.menu .btn{text-align:left}
+.mode{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.mode label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.mode input{margin-top:4px;accent-color:#ffff55}
+
+/* 상태줄 */
+.status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.status{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.status div{border:1px solid var(--line);padding:6px 8px;background:var(--deep)}
+.status small{display:block;color:var(--dim);font-size:11px}
+.status b{font-size:17px}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);background:var(--deep);padding:10px}
+.box h3{font-size:14px;color:var(--yel);margin-bottom:8px}
+
+/* 시세판 + 비중 */
+table.board{width:100%;border-collapse:collapse;font-size:13px}
+.board th{color:var(--cyan);font-weight:400;text-align:right;padding:3px 4px;border-bottom:1px dashed var(--line);white-space:nowrap}
+.board th:first-child,.board td:first-child{text-align:left}
+.board td{padding:5px 4px;text-align:right;white-space:nowrap;border-bottom:1px dotted rgba(90,99,216,.4)}
+.board tr.lock td{opacity:.45}
+.grid>.box{min-width:0}
+.tbl{overflow-x:auto}
+@media (max-width:560px){
+  .board{font-size:12px}
+  .board th:nth-child(4),.board td:nth-child(4){display:none}
+  .board td,.board th{padding:5px 2px}
+  .board td:first-child{white-space:normal;line-height:1.3}
+  .board td:nth-child(2){white-space:normal;font-size:11px;line-height:1.3}
+  .w{gap:2px}
+  .w button{width:24px}
+  .w span{min-width:30px}
+  .body{padding:10px 8px}
+}
+.w{display:inline-flex;align-items:center;gap:4px}
+.w button{width:28px;height:26px;padding:0;background:var(--scr);color:var(--wht);border:1px solid var(--line)}
+.w button:hover,.w button:focus-visible{background:var(--sel);color:#000;outline:none}
+.w button:disabled{opacity:.3}
+.w span{min-width:38px;text-align:center;color:var(--yel);font-weight:700}
+.bar{display:block;height:4px;background:rgba(255,255,255,.12);margin-top:3px}
+.bar i{display:block;height:100%;background:var(--yel)}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.presets .btn{padding:4px 9px;font-size:12px}
+.note{font-size:12px;color:var(--dim);margin-top:6px}
+
+/* 뉴스 */
+.news{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:auto}
+.news .it{border-left:3px solid var(--yel);padding-left:8px}
+.news .it.auto{border-left-color:var(--cyan)}
+.news .h{color:var(--wht);font-weight:700}
+.news .t{font-size:13px;color:var(--fg);margin-top:2px}
+.news .tag{font-size:11px;color:var(--dim)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.flash{animation:fl .6s steps(2) 3}
+@keyframes fl{50%{background:var(--sel)}}
+canvas{width:100%;height:180px;display:block;background:var(--deep);border:1px solid var(--line)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:6px}
+.legend i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:4px}
+
+/* 결과 */
+.res-big{font-size:28px;font-weight:700;color:var(--yel)}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.cmp td{padding:5px 6px;border-bottom:1px dotted var(--line)}
+.cmp td:last-child{text-align:right}
+.cmp tr.me td{color:var(--yel);font-weight:700}
+.titles{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.titles span{border:1px solid var(--yel);color:var(--yel);padding:2px 8px}
+.hof{width:100%;border-collapse:collapse;font-size:13px}
+.hof td,.hof th{padding:4px 6px;border-bottom:1px dotted var(--line);text-align:left}
+.hof th{color:var(--cyan);font-weight:400}
+.hof td.r{text-align:right}
+.lesson{font-size:13px;line-height:1.7}
+.lesson li{margin-bottom:4px}
+.blink{animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.hide{display:none!important}
+.disc{font-size:12px;color:var(--dim);line-height:1.6}
+.site-foot{text-align:center;font-size:12px;color:var(--dim);font-family:system-ui,"Malgun Gothic",sans-serif}
+.site-foot p{margin:0}
+@media (prefers-reduced-motion:reduce){.flash,.blink{animation:none}}
+</style>
+<link rel="alternate" type="application/rss+xml" title="Derek's Platform" href="/rss.xml">
+</head>
+<body>
+<div class="wrap">
+  <div data-purpose="compact" data-purpose-theme="dark"></div>
+
+  <!-- 시작 화면 -->
+  <section class="scr" id="scrTitle">
+    <div class="ttl"><span>하이퍼 단말기 v1.97</span><span>9600bps</span></div>
+    <div class="body">
+      <div id="boot" aria-live="polite"></div>
+      <div id="titleMenu" class="hide">
+        <h1 class="yel" style="font-size:24px;margin-top:6px">1997 IMF 생존기</h1>
+        <p class="dim" style="margin-top:4px">종잣돈 1억 원. 1996년 12월부터 2026년까지, 실제 시세 위에서 살아남으세요.</p>
+        <div style="margin-top:12px"><label for="nick" class="cyan" style="font-size:13px">대화명</label><br><input type="text" id="nick" maxlength="10" placeholder="예) 개미왕"></div>
+        <div class="mode" role="radiogroup" aria-label="진행 방식">
+          <label><input type="radio" name="mode" value="fast" checked><span><b class="wht">위기 때만 멈춤</b> <span class="dim">· 큰 사건이 터진 분기와 3년마다 멈춰요. 20분 안팎</span></span></label>
+          <label><input type="radio" name="mode" value="full"><span><b class="wht">분기마다 결정</b> <span class="dim">· 120분기 전부. 정석 모드</span></span></label>
+        </div>
+        <div class="menu">
+          <button class="btn main" id="btnNew">1. 새로 접속하기 (게임 시작)</button>
+          <button class="btn" id="btnCont" hidden>2. 이어서 하기</button>
+          <button class="btn" id="btnHof">3. 명예의 전당</button>
+          <button class="btn" id="btnHelp">4. 이용 안내</button>
+        </div>
+        <div id="help" class="box hide" style="margin-top:12px">
+          <h3>이용 안내</h3>
+          <ul class="lesson" style="margin:0;padding-left:18px">
+            <li>한 턴은 한 분기(3개월)입니다. 분기 말 시세와 그 분기에 있었던 뉴스를 보고, 다음 분기에 돈을 어디에 둘지 비중을 정하세요.</li>
+            <li>값은 모두 실제 역사대로 움직입니다. 미래는 알려 주지 않습니다.</li>
+            <li>비중을 바꾸면 사는 쪽에 수수료가 붙습니다(달러 1%, 코스피 0.5%, 금 2%, 서울 아파트 3%, 미국 주식 1.5%). 비중을 건드리지 않으면 그대로 둡니다.</li>
+            <li>미국 주식(S&amp;P 500)은 해외펀드 열풍이 분 2007년부터 열립니다.</li>
+            <li>단축키: <b class="yel">Enter</b> 다음 분기 · <b class="yel">Y</b> 1년 넘기기</li>
+          </ul>
+        </div>
+        <div id="hofBox" class="box hide" style="margin-top:12px"><h3>명예의 전당 · 이 브라우저 기록</h3><div id="hofList"></div></div>
+      </div>
+    </div>
+    <div class="foot"><span><b>F1</b> 도움말</span><span><b>1</b> 시작</span><span><b>Alt-X</b> 종료(는 안 돼요)</span></div>
+  </section>
+
+  <!-- 게임 화면 -->
+  <section class="scr hide" id="scrGame">
+    <div class="ttl"><span id="gTitle">1997 IMF 생존기</span><span id="gNick"></span></div>
+    <div class="body" style="display:flex;flex-direction:column;gap:10px">
+      <div class="status">
+        <div><small>지금</small><b class="yel" id="sDate"></b></div>
+        <div><small>총자산</small><b class="wht num" id="sTotal"></b></div>
+        <div><small>시작 대비</small><b class="num" id="sRet"></b></div>
+        <div><small>물가 감안 실질 가치</small><b class="num" id="sReal"></b></div>
+      </div>
+      <div class="grid">
+        <div class="box">
+          <h3>▶ 시세판 &amp; 내 돈 나누기</h3>
+          <div class="tbl"><table class="board"><thead><tr><th>자산</th><th>분기말 시세</th><th>등락</th><th>평가액</th><th>다음 비중</th></tr></thead><tbody id="board"></tbody></table></div>
+          <div class="presets">
+            <button class="btn" data-p="keep">그대로 두기</button>
+            <button class="btn" data-p="dep">전부 예금</button>
+            <button class="btn" data-p="even">골고루</button>
+          </div>
+          <p class="note" id="feeNote">비중은 5%씩 조절합니다. 늘린 만큼 예금에서 빠지고, 줄인 만큼 예금으로 들어갑니다.</p>
+        </div>
+        <div class="box">
+          <h3>▶ 이번 분기 뉴스 <span class="dim" id="newsWhen" style="font-weight:400"></span></h3>
+          <div class="news" id="news" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn main" id="btnNext">다음 분기로 ▶ <span class="dim" style="color:#333">(Enter)</span></button>
+        <button class="btn" id="btnYear">1년 넘기기 ▶▶ (Y)</button>
+        <span class="dim" id="modeNote" style="font-size:12px"></span>
+        <button class="btn" id="btnQuit" style="margin-left:auto">처음 화면</button>
+      </div>
+      <div class="box">
+        <h3>▶ 자산 흐름 <span class="dim" style="font-weight:400">시작 1억 = 1.0배</span></h3>
+        <canvas id="chart" width="900" height="180" aria-label="내 자산과 비교 대상의 흐름 그래프" role="img"></canvas>
+        <div class="legend"><span><i style="background:#ffff55"></i>나</span><span><i style="background:#ffffff"></i>예금만</span><span><i style="background:#ff6b6b"></i>코스피만</span><span><i style="background:#55ff55"></i>서울 아파트만</span><span><i style="background:#55ffff"></i>달러만</span></div>
+      </div>
+    </div>
+    <div class="foot"><span><b>Enter</b> 다음 분기</span><span><b>Y</b> 1년 넘기기</span><span id="footInfo"></span></div>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section class="scr hide" id="scrEnd">
+    <div class="ttl"><span>접속 종료 · 2026년 결산</span><span id="eNick"></span></div>
+    <div class="body" style="display:flex;flex-direction:column;gap:12px">
+      <div><p class="dim">30년 뒤 당신의 재산은</p><p class="res-big num" id="eTotal"></p><p id="eSub" class="num"></p>
+        <div class="titles" id="eTitles"></div></div>
+      <div class="grid">
+        <div class="box"><h3>▶ 같은 1억, 다른 선택</h3><table class="cmp" id="eCmp"></table></div>
+        <div class="box"><h3>▶ 30년이 남긴 교훈</h3><ul class="lesson" id="eLesson" style="margin:0;padding-left:18px"></ul></div>
+      </div>
+      <div class="box"><h3>▶ 자산 흐름</h3><canvas id="chartEnd" width="900" height="180" role="img" aria-label="30년 자산 흐름"></canvas></div>
+      <div class="actions">
+        <button class="btn main" id="btnCopy">결과 복사하기</button>
+        <button class="btn" id="btnAgain">다시 하기</button>
+        <span class="dim" id="copyMsg" role="status" style="font-size:12px"></span>
+      </div>
+      <div class="box"><h3>▶ 명예의 전당</h3><div id="hofEnd"></div></div>
+    </div>
+  </section>
+
+  <p class="disc">값은 Yahoo Finance(코스피·S&amp;P 500·금·원/달러), KB 서울 아파트 매매가격지수, 기준금리와 IMF 물가 통계를 분기말 기준으로 옮긴 것입니다. 1997~2003년 일부 환율·금값, 1999년 이전 서울 아파트 지수, 1997~1999년 예금 금리는 분기말 근사치입니다. 배당·월세·세금은 빼고 계산했습니다. 과거 데이터로 하는 역사 게임이며 투자 권유가 아닙니다.</p>
+  <footer class="site-foot">
+    <p>© 2026 Derek's Platform. All rights reserved.</p>
+    <nav class="site-legal" aria-label="사이트 정보" style="max-width:760px;margin:12px auto 0;padding:0;font-size:12px;line-height:1.8;opacity:.75;text-align:center"><a href="/about/" style="color:inherit">사이트 소개</a> · <a href="/privacy/" style="color:inherit"><b>개인정보처리방침</b></a> · <a href="/contact/" style="color:inherit">문의하기</a></nav>
+  </footer>
+</div>
+
+<script src="data.js?v=20261212"></script>
+<script>
+/* ───────── 데이터 ───────── */
+const R=IMF_ROWS.map(r=>Object.fromEntries(IMF_COLS.map((c,j)=>[c,r[j]])));
+const N=R.length, START=1e8;
+const IDX=Object.fromEntries(R.map((r,i)=>[r.k,i]));
+const dep=[1],usd=[1],cpi=[1];
+for(let i=1;i<N;i++){dep[i]=dep[i-1]*(1+R[i].dep/400);usd[i]=usd[i-1]*(1+R[i].usd/400);cpi[i]=cpi[i-1]*Math.pow(1+R[i].cpi/100,.25);}
+const ASSETS=[
+ {id:'dep',name:'은행 예금',fee:0,  px:i=>dep[i]},
+ {id:'usd',name:'달러 예금',fee:.01,px:i=>R[i].fx*usd[i]},
+ {id:'kospi',name:'코스피',fee:.005,px:i=>R[i].kospi},
+ {id:'apt',name:'서울 아파트',fee:.03,px:i=>R[i].apt},
+ {id:'gold',name:'금',fee:.02,px:i=>R[i].gold*R[i].fx/31.1035*3.75},
+ {id:'spx',name:'미국 주식',fee:.015,px:i=>R[i].spx*R[i].fx,open:IDX['2007Q1']}];
+const A=Object.fromEntries(ASSETS.map(a=>[a.id,a]));
+const isOpen=(a,i)=>!(a.open>i);
+const won=v=>v>=1e8?(v/1e8).toFixed(2)+'억':Math.round(v/1e4).toLocaleString('ko-KR')+'만';
+const pct=v=>(v>=0?'+':'')+(v*100).toFixed(1)+'%';
+const qLabel=i=>{const k=R[i].k;return `${k.slice(0,4)}년 ${k.slice(5)}분기`;};
+const qMonth=i=>`${R[i].k.slice(0,4)}년 ${+R[i].k.slice(5)*3}월 말`;
+function quote(a,i){
+  switch(a.id){
+    case 'dep':return i+1<N?`연 ${R[i+1].dep.toFixed(1)}%`:`연 ${R[i].dep.toFixed(1)}%`;
+    case 'usd':return `${Math.round(R[i].fx).toLocaleString()}원`;
+    case 'kospi':return R[i].kospi.toLocaleString('ko-KR',{maximumFractionDigits:0});
+    case 'apt':return `지수 ${R[i].apt.toFixed(1)}`;
+    case 'gold':return `한 돈 ${Math.round(a.px(i)/1000).toLocaleString()}천원`;
+    case 'spx':return `${Math.round(R[i].spx).toLocaleString()}`;}
+}
+
+/* ───────── 뉴스: 그 분기에 실제 있었던 일 ───────── */
+const NEWS={
+ '1996Q4':['OECD 가입, 국민소득 1만 달러 시대','12월 한국이 선진국 클럽 OECD에 가입했습니다. 은행 예금 금리는 연 11%대, 원/달러 환율은 840원대. 당신 손에는 종잣돈 1억 원이 있습니다.',1],
+ '1997Q1':['한보철강 부도… 재계 14위 그룹 무너져','1월 한보그룹이 쓰러지며 부실 대출 문제가 불거졌습니다. 그래도 "경제 기초는 튼튼하다"는 말이 많습니다.',1],
+ '1997Q2':['진로그룹 부도유예, 대기업 연쇄 부도 우려','4월 진로그룹이 부도유예협약에 들어갔습니다. 금융권이 긴장하기 시작합니다.',0],
+ '1997Q3':['태국 바트화 폭락, 기아그룹 부도유예','7월 태국에서 시작된 외환위기가 동남아로 번지고, 국내에선 기아그룹이 부도유예협약에 들어갔습니다.',1],
+ '1997Q4':['정부, IMF에 구제금융 신청','11월 21일 정부가 IMF 구제금융을 신청했습니다. 12월 환율은 한때 1,900원대까지 치솟고 금리는 폭등, 코스피는 300선대로 밀렸습니다.',1],
+ '1998Q1':['금 모으기 운동, 예금 금리 연 20%','장롱 속 금을 내놓아 나랏빚을 갚자는 운동이 전국으로 번졌습니다. 은행들은 연 20% 안팎의 금리로 예금을 끌어모읍니다.',1],
+ '1998Q2':['은행 5곳 퇴출, 코스피 300선 붕괴','6월 대동·동남·동화·경기·충청은행이 퇴출됐습니다. 코스피는 300선 아래로 밀렸습니다.',1],
+ '1998Q3':['러시아 모라토리엄 선언','8월 러시아가 빚 갚기를 미루며 세계 금융시장이 다시 흔들렸습니다. 국내 금리는 빠르게 내려가고 있습니다.',1],
+ '1998Q4':['대기업 빅딜, 구조조정 가속','반도체·자동차 등 대기업 사업을 맞바꾸는 빅딜이 추진됩니다. 코스피는 바닥에서 크게 반등했습니다.',0],
+ '1999Q2':['벤처 열풍, 코스닥이 달아오른다','인터넷·벤처 기업 주가가 연일 상한가를 칩니다. "닷컴"이면 오른다는 말이 돕니다.',1],
+ '1999Q3':['대우그룹 워크아웃','8월 재계 2위 대우그룹이 워크아웃에 들어갔습니다. 회사채 시장이 얼어붙었습니다.',1],
+ '1999Q4':['코스피 1,000 회복','연말 코스피가 1,000선을 넘었습니다. 위기 2년 만의 반등입니다.',0],
+ '2000Q1':['코스닥 사상 최고치','3월 코스닥이 정점을 찍었습니다. 인터넷주가 하늘 높은 줄 모릅니다.',1],
+ '2000Q2':['미국 기술주 급락, 닷컴 거품 꺼지기 시작','나스닥이 무너지며 국내 벤처주도 폭락하기 시작했습니다.',1],
+ '2000Q4':['현대건설 유동성 위기, 2차 구조조정','부실 기업과 금융기관에 대한 2차 구조조정이 시작됐습니다. 코스피는 500선까지 내려왔습니다.',1],
+ '2001Q3':['IMF 빚 전액 상환… 그리고 9·11 테러','8월 IMF 차입금을 모두 갚았지만 9월 미국 테러로 세계 증시가 급락했습니다.',1],
+ '2002Q2':['한일 월드컵 4강','거리 응원 열기 속에 가계 대출과 신용카드 사용이 크게 늘었습니다.',0],
+ '2003Q1':['SK글로벌 분식회계, 카드채 위기','3월 분식회계 사건과 카드사 부실이 겹치며 금융시장이 흔들렸습니다. 신용불량자가 급증합니다.',1],
+ '2003Q4':['LG카드 위기, 10·29 부동산 대책','카드대란이 정점에 이르렀고, 정부는 종합부동산세 도입 등을 담은 부동산 대책을 내놨습니다.',1],
+ '2005Q3':['8·31 부동산 대책','종합부동산세 강화와 양도세 중과 등 강력한 대책이 나왔습니다.',0],
+ '2006Q4':['"버블세븐" 집값 급등','강남·분당 등 일곱 지역 집값이 치솟아 "버블세븐"이라는 말이 생겼습니다.',1],
+ '2007Q1':['해외펀드 열풍 — 미국 주식이 열립니다','해외 주식형 펀드 가입이 폭발적으로 늘었습니다. 이제부터 미국 주식(S&P 500)에도 돈을 넣을 수 있습니다.',1],
+ '2007Q3':['코스피 2,000 첫 돌파, 미국 서브프라임 경고','7월 코스피가 처음으로 2,000을 넘었지만, 미국에선 비우량 주택담보대출 부실 소식이 나오기 시작했습니다.',1],
+ '2008Q3':['리먼 브러더스 파산','9월 15일 미국 4위 투자은행 리먼 브러더스가 파산했습니다. 세계 금융위기가 시작됐습니다.',1],
+ '2008Q4':['코스피 1,000 붕괴, 환율 1,500원 돌파','10월 코스피가 900선까지 밀리고, 원/달러 환율은 1,500원을 넘었습니다. 한미 통화스와프로 겨우 숨을 돌립니다.',1],
+ '2009Q1':['환율 1,570원, "3월 위기설"','3월 초 환율이 1,570원까지 올랐습니다. 이후 각국의 돈 풀기로 시장이 안정을 찾기 시작합니다.',1],
+ '2009Q2':['세계 증시 바닥 탈출','각국 중앙은행의 돈 풀기로 증시가 빠르게 반등합니다.',0],
+ '2010Q4':['연평도 포격','11월 북한의 연평도 포격으로 시장이 잠시 출렁였습니다.',0],
+ '2011Q3':['미국 신용등급 강등, 유럽 재정위기','8월 미국 국가신용등급이 처음 강등되고 유럽 재정위기가 겹쳐 코스피가 급락했습니다.',1],
+ '2012Q3':['"하우스푸어" 문제','집값이 떨어지며 대출 이자에 허덕이는 집주인이 사회 문제가 됐습니다.',0],
+ '2013Q2':['버냉키 쇼크','미 연준이 돈 풀기를 줄이겠다고 하자 신흥국 금융시장이 흔들렸습니다.',0],
+ '2014Q3':['부동산 규제 완화, 기준금리 인하','LTV·DTI 완화와 금리 인하로 부동산 시장에 다시 불이 붙기 시작합니다.',0],
+ '2015Q3':['중국 증시 폭락','중국 증시가 급락하고 위안화가 절하되며 세계 증시가 흔들렸습니다.',0],
+ '2016Q2':['브렉시트 국민투표','영국이 EU 탈퇴를 결정해 세계 증시가 하루 만에 급락했습니다.',0],
+ '2017Q3':['8·2 부동산 대책','다주택자 양도세 중과 등 강도 높은 대책이 나왔습니다. 서울 집값은 계속 오릅니다.',0],
+ '2018Q4':['미중 무역분쟁','관세 전쟁과 미국 금리 인상이 겹쳐 연말 주가가 크게 내렸습니다.',1],
+ '2020Q1':['코로나19 팬데믹','3월 코스피가 1,450선까지 폭락하고 환율은 1,280원을 넘었습니다. 한미 통화스와프가 다시 체결됐습니다.',1],
+ '2020Q2':['동학개미운동, 기준금리 0.5%','개인 투자자들이 폭락장에서 주식을 쓸어 담았습니다. 기준금리는 사상 최저입니다.',1],
+ '2020Q4':['"영끌" 내 집 마련 열풍','저금리 속에 집값이 치솟아 영혼까지 끌어모아 집을 산다는 말이 유행합니다.',0],
+ '2021Q1':['코스피 3,000 시대','1월 코스피가 사상 처음 3,000을 넘었습니다.',1],
+ '2021Q3':['기준금리 인상 시작','8월 한국은행이 코로나 이후 첫 금리 인상에 나섰습니다.',0],
+ '2022Q2':['미 연준 자이언트 스텝','6월 미국이 금리를 0.75%p 한꺼번에 올렸습니다. 주식이 함께 무너집니다.',1],
+ '2022Q3':['환율 1,400원 돌파','9월 원/달러 환율이 금융위기 이후 처음 1,400원을 넘었습니다.',1],
+ '2022Q4':['레고랜드 사태, 집값 급락','채권시장이 얼어붙고 서울 아파트값이 큰 폭으로 떨어졌습니다.',1],
+ '2023Q1':['미국 실리콘밸리은행 파산','3월 SVB가 무너지며 은행 위기 우려가 번졌습니다.',0],
+ '2024Q4':['12·3 비상계엄, 환율 급등','12월 비상계엄 선포와 해제 이후 정치 불확실성에 환율이 1,400원대 후반으로 올랐습니다.',1],
+ '2025Q2':['새 정부 출범, 코스피 3,000 회복','6월 조기 대선으로 새 정부가 출범했습니다. 증시 부양 기대감이 커졌습니다.',1],
+ '2025Q4':['코스피 4,000 돌파','반도체 호황과 증시 개혁 기대 속에 코스피가 처음으로 4,000을 넘었습니다.',1]};
+/* 시세로 만든 속보 */
+function autoNews(i){
+  if(i===0)return [];const out=[],p=R[i-1],c=R[i];const ch=(a,b)=>b/a-1;
+  const k=ch(p.kospi,c.kospi),f=ch(p.fx,c.fx),ap=ch(p.apt,c.apt),g=ch(p.gold*p.fx,c.gold*c.fx);
+  if(k>=.2)out.push(`코스피 한 분기 ${pct(k)} 급등`);if(k<=-.15)out.push(`코스피 한 분기 ${pct(k)} 급락`);
+  for(let m=1;m<=9;m++){const t=m*1000;if(p.kospi<t&&c.kospi>=t&&!(NEWS[c.k]||[''])[0].includes(t.toLocaleString()))out.push(`코스피 ${t.toLocaleString()}선 위로`);}
+  if(f>=.08)out.push(`원/달러 환율 ${pct(f)} 급등, ${Math.round(c.fx).toLocaleString()}원`);if(f<=-.08)out.push(`원화 강세, 환율 ${pct(f)}`);
+  if(ap>=.05)out.push(`서울 아파트값 한 분기 ${pct(ap)}`);if(ap<=-.03)out.push(`서울 아파트값 ${pct(ap)} 하락`);
+  if(g>=.15)out.push(`금값(원화) ${pct(g)} 급등`);if(g<=-.12)out.push(`금값(원화) ${pct(g)} 급락`);
+  return out;}
+/* 위기 때만 멈춤: 큰 뉴스가 있는 분기, 시세가 크게 흔들린 분기, 3년마다 연말 */
+function bigMove(i){if(i===0)return false;const p=R[i-1],c=R[i],ch=(a,b)=>Math.abs(b/a-1);
+  return ch(p.kospi,c.kospi)>=.22||ch(p.fx,c.fx)>=.1||ch(p.apt,c.apt)>=.06;}
+const STOP=new Set();R.forEach((r,i)=>{const n=NEWS[r.k];if((n&&n[2])||bigMove(i))STOP.add(i);if(r.k.endsWith('Q4')&&(+r.k.slice(0,4))%3===0)STOP.add(i);});
+
+/* ───────── 상태 ───────── */
+const SAVE='imf1997-save', HOF='imf1997-hof';
+let S=null;
+const $=s=>document.querySelector(s);
+function newGame(nick,mode){
+  const units={};ASSETS.forEach(a=>units[a.id]=0);units.dep=START/A.dep.px(0);
+  S={nick:nick||'익명의 개미',mode,i:0,units,w:{dep:100,usd:0,kospi:0,apt:0,gold:0,spx:0},dirty:false,hist:[1],picks:{},trades:0,fees:0};
+  saveGame();showGame();}
+const value=(i,u=S.units)=>ASSETS.reduce((s,a)=>s+u[a.id]*a.px(i),0);
+function actualW(i){const tot=value(i);const w={};ASSETS.forEach(a=>w[a.id]=tot?S.units[a.id]*a.px(i)/tot*100:0);return w;}
+function roundW(w){const r={};let s=0;ASSETS.forEach(a=>{r[a.id]=Math.round(w[a.id]/5)*5;s+=r[a.id];});
+  const big=ASSETS.slice().sort((x,y)=>r[y.id]-r[x.id])[0].id;r[big]+=100-s;return r;}
+function saveGame(){try{localStorage.setItem(SAVE,JSON.stringify(S));}catch(_){}}
+function bench(id,i){const a=A[id];return a.px(i)/a.px(0);}
+
+/* ───────── 화면 ───────── */
+function show(id){['#scrTitle','#scrGame','#scrEnd'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0);}
+function showGame(){show('#scrGame');S.w=roundW(actualW(S.i));S.dirty=false;render();}
+function render(){
+  const i=S.i,tot=value(i),prev=i>0?R[i-1]:null;
+  $('#gNick').textContent=`대화명: ${S.nick}`;
+  $('#sDate').textContent=qMonth(i);
+  $('#sTotal').textContent=won(tot)+'원';
+  const ret=tot/START-1;$('#sRet').textContent=pct(ret);$('#sRet').className='num '+(ret>=0?'up':'down');
+  $('#sReal').textContent=won(tot/cpi[i])+'원';
+  const aw=actualW(i);
+  $('#board').innerHTML=ASSETS.map(a=>{const open=isOpen(a,i);const v=S.units[a.id]*a.px(i);
+    const ch=i>0?a.px(i)/a.px(i-1)-1:0;
+    const chT=a.id==='dep'?`<span class="dim">이자</span>`:!open?'—':i>0?`<span class="${ch>=0?'up':'down'}">${pct(ch)}</span>`:'—';
+    return `<tr class="${open?'':'lock'}"><td>${a.name}${open?'':' <span class="dim">(2007년)</span>'}</td><td class="num">${quote(a,i)}</td><td class="num">${chT}</td><td class="num">${v>0?won(v):'<span class="dim">-</span>'}<span class="bar"><i style="width:${Math.min(100,aw[a.id])}%"></i></span></td>
+      <td><span class="w">${a.id==='dep'?`<span>${S.w.dep}%</span>`:`<button type="button" data-a="${a.id}" data-d="-5" aria-label="${a.name} 비중 줄이기" ${!open||S.w[a.id]<=0?'disabled':''}>−</button><span>${S.w[a.id]}%</span><button type="button" data-a="${a.id}" data-d="5" aria-label="${a.name} 비중 늘리기" ${!open||S.w.dep<=0?'disabled':''}>+</button>`}</span></td></tr>`;}).join('');
+  $('#board').querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,d=+b.dataset.d;if(d>0&&S.w.dep<d)return;if(d<0&&S.w[a]<-d)return;S.w[a]+=d;S.w.dep-=d;S.dirty=true;render();});
+  const fee=S.dirty?estFee():0;
+  $('#feeNote').innerHTML=S.dirty?`비중을 바꿨어요. 다음 분기로 넘어갈 때 이 비중으로 다시 나누고, 수수료 약 <b class="yel">${won(fee)}원</b>이 듭니다.`:'비중은 5%씩 조절합니다. 늘린 만큼 예금에서 빠지고, 줄인 만큼 예금으로 들어갑니다. 건드리지 않으면 그대로 둡니다.';
+  const items=[];const n=NEWS[R[i].k];if(n)items.push(`<div class="it"><div class="h">${n[0]}</div><div class="t">${n[1]}</div></div>`);
+  autoNews(i).forEach(t=>items.push(`<div class="it auto"><span class="tag">시세 속보</span><div class="h">${t}</div></div>`));
+  if(!items.length)items.push(`<div class="it auto"><div class="t dim">조용한 분기였습니다. 큰 뉴스가 없습니다.</div></div>`);
+  $('#news').innerHTML=items.join('');$('#news').classList.remove('flash');void $('#news').offsetWidth;if(n&&n[2])$('#news').classList.add('flash');
+  $('#newsWhen').textContent=`· ${qLabel(i)}`;
+  $('#modeNote').textContent=S.mode==='fast'?'위기 때만 멈춤 모드: 다음 사건까지 지금 비중으로 자동 진행':'분기마다 결정 모드';
+  $('#footInfo').textContent=`${i}/${N-1}분기 · 수수료 누적 ${won(S.fees)}원`;
+  $('#btnNext').firstChild.textContent=i>=N-1?'결산 보기 ▶ ':'다음 분기로 ▶ ';
+  $('#btnYear').disabled=i>=N-1;
+  drawChart($('#chart'),i);
+}
+function estFee(){const i=S.i,tot=value(i);let f=0;ASSETS.forEach(a=>{const cur=S.units[a.id]*a.px(i),tgt=tot*S.w[a.id]/100;if(tgt>cur)f+=(tgt-cur)*a.fee;});return f;}
+function rebalance(){
+  const i=S.i;let tot=value(i);const fee=estFee();tot-=fee;S.fees+=fee;S.trades++;
+  ASSETS.forEach(a=>S.units[a.id]=tot*S.w[a.id]/100/a.px(i));
+  S.picks[R[i].k]={...S.w};S.dirty=false;}
+function step(){ if(S.i>=N-1){finish();return false;}
+  if(S.dirty)rebalance();else if(!S.picks[R[S.i].k])S.picks[R[S.i].k]=roundW(actualW(S.i));
+  S.i++;S.hist[S.i]=value(S.i)/START;return true;}
+function advance(maxQ){
+  if(S.i>=N-1){finish();return;}
+  let n=0;do{step();n++;}while(S.i<N-1&&n<maxQ&&!STOP.has(S.i));
+  S.w=roundW(actualW(S.i));S.dirty=false;saveGame();render();
+  if(S.i>=N-1){/* 마지막 분기 화면을 한 번 보여 준 뒤 결산 */}}
+$('#btnNext').onclick=()=>{if(S.i>=N-1){finish();return;}advance(S.mode==='fast'?999:1);};
+$('#btnYear').onclick=()=>advance(4);
+$('#btnQuit').onclick=()=>{saveGame();title(true);};
+document.addEventListener('keydown',e=>{if($('#scrGame').classList.contains('hide'))return;if(e.target.tagName==='INPUT')return;
+  if(e.key==='Enter'){e.preventDefault();$('#btnNext').click();}else if(e.key==='y'||e.key==='Y'){$('#btnYear').click();}});
+$('.presets').addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(!p)return;const i=S.i;
+  if(p.dataset.p==='keep'){S.w=roundW(actualW(i));S.dirty=false;}
+  else if(p.dataset.p==='dep'){S.w={dep:100,usd:0,kospi:0,apt:0,gold:0,spx:0};S.dirty=true;}
+  else{const open=ASSETS.filter(a=>isOpen(a,i));const each=Math.floor(100/open.length/5)*5;S.w={dep:0,usd:0,kospi:0,apt:0,gold:0,spx:0};open.forEach(a=>S.w[a.id]=each);S.w.dep+=100-each*open.length;S.dirty=true;}
+  render();});
+
+/* ───────── 그래프 ───────── */
+function drawChart(cv,upto){
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,pad=26;ctx.clearRect(0,0,W,H);
+  const series=[['#ffffff',i=>bench('dep',i)],['#ff6b6b',i=>bench('kospi',i)],['#55ff55',i=>bench('apt',i)],['#55ffff',i=>bench('usd',i)],['#ffff55',i=>S.hist[i]]];
+  let mx=1;for(let i=0;i<=upto;i++)series.forEach(([,f])=>{const v=f(i);if(v>mx)mx=v;});mx=Math.ceil(mx);
+  ctx.strokeStyle='rgba(90,99,216,.5)';ctx.fillStyle='#9aa3e0';ctx.font='11px monospace';ctx.lineWidth=1;
+  for(let g=0;g<=mx;g+=Math.max(1,Math.ceil(mx/5))){const y=H-pad-(g/mx)*(H-pad*1.6);ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-4,y);ctx.stroke();ctx.fillText(g+'x',2,y+4);}
+  for(let yr=2000;yr<=2025;yr+=5){const i=IDX[yr+'Q1'];const x=pad+(i/(N-1))*(W-pad-6);ctx.fillText(String(yr),x-12,H-6);}
+  series.forEach(([col,f],si)=>{ctx.strokeStyle=col;ctx.lineWidth=si===4?2.5:1.2;ctx.beginPath();
+    for(let i=0;i<=upto;i++){const x=pad+(i/(N-1))*(W-pad-6),y=H-pad-(f(i)/mx)*(H-pad*1.6);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();});
+}
+
+/* ───────── 결산 ───────── */
+function finish(){
+  if(!S.done){S.done=true;S.hist[N-1]=value(N-1)/START;addHof();}
+  saveGame();show('#scrEnd');
+  const tot=value(N-1),yrs=(N-1)/4,cagr=Math.pow(tot/START,1/yrs)-1,real=tot/cpi[N-1];
+  $('#eNick').textContent=`대화명: ${S.nick}`;
+  $('#eTotal').textContent=won(tot)+'원';
+  $('#eSub').innerHTML=`시작 대비 <b class="${tot>=START?'up':'down'}">${pct(tot/START-1)}</b> · 연평균 ${(cagr*100).toFixed(1)}% · 물가 감안 ${won(real)}원 · 수수료 ${won(S.fees)}원`;
+  const rows=[['나 ('+escH(S.nick)+')',tot,1],['예금만 한 김 과장',START*bench('dep',N-1)],['서울 아파트만 산 박 부장',START*bench('apt',N-1)],['코스피에만 묻어 둔 이 대리',START*bench('kospi',N-1)],['달러만 들고 있던 최 사장',START*bench('usd',N-1)],['금만 모은 할머니',START*bench('gold',N-1)]].sort((a,b)=>b[1]-a[1]);
+  $('#eCmp').innerHTML=rows.map((r,k)=>`<tr class="${r[2]?'me':''}"><td>${k+1}. ${r[0]}</td><td class="num">${won(r[1])}원</td></tr>`).join('');
+  const rank=rows.findIndex(r=>r[2])+1;
+  $('#eTitles').innerHTML=titles(cagr,rank).map(t=>`<span>${t}</span>`).join('');
+  $('#eLesson').innerHTML=lessons().map(t=>`<li>${t}</li>`).join('');
+  S.hist.length=N;drawChart($('#chartEnd'),N-1);renderHof('#hofEnd');
+  $('#btnCopy').onclick=async()=>{const txt=`[1997 IMF 생존기]\n${S.nick}: 1억 → ${won(tot)}원 (${pct(tot/START-1)}, 연 ${(cagr*100).toFixed(1)}%)\n여섯 명 중 ${rank}등 · ${titles(cagr,rank).join(' · ')}\nhttps://derekhub.kr/games/imf-1997/`;
+    try{await navigator.clipboard.writeText(txt);$('#copyMsg').textContent='복사했어요.';}catch(_){$('#copyMsg').textContent='복사하지 못했어요.';}};
+}
+function escH(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function w(k,id){const p=S.picks[k];return p?p[id]:0;}
+function titles(cagr,rank){
+  const t=[cagr>=.09?'전설의 투자자':cagr>=.06?'재테크 고수':cagr>=.03?'알뜰 생존자':cagr>=0?'살아남은 자':'IMF의 희생양'];
+  if(rank===1)t.push('여섯 명 중 1등');
+  if(w('1997Q3','usd')>=50)t.push('달러 생존자');
+  if(w('1998Q2','kospi')>=50||w('1998Q3','kospi')>=50)t.push('바닥의 전설');
+  if(w('2008Q4','kospi')+w('2008Q4','spx')>=50)t.push('리먼 역발상');
+  if(w('2020Q1','kospi')+w('2020Q1','spx')>=50)t.push('동학개미');
+  const ks=Object.keys(S.picks);
+  if(ks.length&&ks.every(k=>S.picks[k].dep>=90))t.push('예금 지킴이');
+  if(ks.length&&ks.reduce((s,k)=>s+S.picks[k].apt,0)/ks.length>=50)t.push('강남 불패');
+  if(S.trades>=40)t.push('단타왕');
+  return t;}
+function lessons(){
+  const L=[];
+  L.push(`1997년 4분기 한 분기 만에 환율은 ${pct(R[IDX['1997Q4']].fx/R[IDX['1997Q3']].fx-1)}, 코스피는 ${pct(R[IDX['1997Q4']].kospi/R[IDX['1997Q3']].kospi-1)} 움직였습니다. 위기 때는 원화 자산과 달러가 반대로 움직였습니다.`);
+  L.push(`1998년 2분기 코스피 바닥(${Math.round(R[IDX['1998Q2']].kospi)})에서 1999년 말까지 ${pct(R[IDX['1999Q4']].kospi/R[IDX['1998Q2']].kospi-1)}. 가장 무서울 때가 가장 싼 때였습니다.`);
+  L.push(`1998년 1분기 예금 금리는 연 ${R[IDX['1998Q1']].dep}%였지만 2020년엔 1%대였습니다. 같은 예금도 시대에 따라 전혀 다른 자산입니다.`);
+  L.push(`서울 아파트 지수는 30년간 ${(bench('apt',N-1)).toFixed(1)}배, 코스피는 ${(bench('kospi',N-1)).toFixed(1)}배, 예금은 ${(bench('dep',N-1)).toFixed(1)}배가 됐습니다. 물가는 ${cpi[N-1].toFixed(1)}배 올랐습니다.`);
+  return L;}
+
+/* ───────── 명예의 전당 ───────── */
+function hof(){try{return JSON.parse(localStorage.getItem(HOF))||[];}catch(_){return [];}}
+function addHof(){const tot=value(N-1);const l=hof();l.push({n:S.nick,v:tot,m:S.mode,d:new Date().toISOString().slice(0,10)});l.sort((a,b)=>b.v-a.v);try{localStorage.setItem(HOF,JSON.stringify(l.slice(0,10)));}catch(_){}}
+function renderHof(sel){const l=hof();const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $(sel).innerHTML=l.length?`<table class="hof"><thead><tr><th>#</th><th>대화명</th><th>2026년 재산</th><th>방식</th><th>날짜</th></tr></thead><tbody>${l.map((r,k)=>`<tr><td>${k+1}</td><td>${esc(r.n)}</td><td class="r num">${won(r.v)}원</td><td>${r.m==='fast'?'위기 멈춤':'분기마다'}</td><td>${r.d}</td></tr>`).join('')}</tbody></table>`:'<p class="dim">아직 기록이 없습니다. 첫 번째 생존자가 되어 보세요.</p>';}
+
+/* ───────── 접속 화면 ───────── */
+function loadSave(){try{const v=JSON.parse(localStorage.getItem(SAVE));return v&&!v.done&&typeof v.i==='number'&&v.i<N?v:null;}catch(_){return null;}}
+function title(skip){
+  show('#scrTitle');const sv=loadSave();$('#btnCont').hidden=!sv;if(sv)$('#btnCont').textContent=`2. 이어서 하기 (${qLabel(sv.i)}, ${won(valueOf(sv))}원)`;
+  if(skip){$('#boot').textContent='';$('#titleMenu').classList.remove('hide');return;}
+  const lines=['ATDT 01410','CONNECT 9600','','하이퍼 통신망에 오신 것을 환영합니다.','──────────────────────────────','  [공지] 1996년 12월, 대한민국 OECD 가입','  [공지] 신작 게임 「1997 IMF 생존기」 개장','──────────────────────────────'];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){$('#boot').textContent=lines.join('\n');$('#titleMenu').classList.remove('hide');return;}
+  let k=0;$('#boot').textContent='';const tick=()=>{if(k<lines.length){$('#boot').textContent+=lines[k++]+'\n';setTimeout(tick,k<3?380:140);}else $('#titleMenu').classList.remove('hide');};tick();
+}
+function valueOf(sv){return ASSETS.reduce((s,a)=>s+sv.units[a.id]*a.px(sv.i),0);}
+$('#btnNew').onclick=()=>{const mode=document.querySelector('input[name=mode]:checked').value;newGame($('#nick').value.trim().slice(0,10),mode);};
+$('#btnCont').onclick=()=>{S=loadSave();if(S)showGame();};
+$('#btnHof').onclick=()=>{$('#hofBox').classList.toggle('hide');renderHof('#hofList');};
+$('#btnHelp').onclick=()=>$('#help').classList.toggle('hide');
+$('#btnAgain').onclick=()=>{try{localStorage.removeItem(SAVE);}catch(_){}title(true);};
+document.addEventListener('keydown',e=>{if($('#scrTitle').classList.contains('hide')||e.target.tagName==='INPUT')return;
+  if(e.key==='1')$('#btnNew').click();else if(e.key==='F1'){e.preventDefault();$('#btnHelp').click();}});
+title(false);
+</script>
+<script src="../../assets/catalog.js?v=20261212b"></script><script src="../../assets/sitebar.js?v=20261205b"></script><script src="../../assets/related.js?v=20261212c"></script><script src="../../assets/purpose.js?v=20261114b"></script>
+</body>
+</html>

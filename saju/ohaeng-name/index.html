@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noai, noimageai">
+<title>오행 이름 짓기 — 사주 오행으로 아기 이름 추천 · Derek's Platform</title>
+<meta name="description" content="생년월일시로 사주의 오행을 헤아리고, 부족한 기운을 채우는 한자 이름을 발음오행·자원오행·81수리로 점수 매겨 추천합니다.">
+<meta name="keywords" content="작명,아기이름,이름짓기,오행,사주,자원오행,발음오행,81수리,한자이름">
+<link rel="canonical" href="https://derekhub.kr/saju/ohaeng-name/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Derek's Platform">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="오행 이름 짓기 — 사주 오행으로 이름 추천">
+<meta property="og:description" content="생년월일시로 사주의 오행을 헤아리고, 부족한 기운을 채우는 한자 이름을 발음오행·자원오행·81수리로 점수 매겨 추천합니다.">
+<meta property="og:url" content="https://derekhub.kr/saju/ohaeng-name/">
+<meta name="twitter:card" content="summary">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3485743771802527" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 플랜: 먹색 바탕 위에 오방색 오행 팔레트. 한 칸 폭 카드 흐름, 점수는 막대로 읽는다. */
+:root{
+  --bg:#f1f4f2; --card:#ffffff; --ink:#16201e; --muted:#5a6a66; --line:#d8e0dd; --accent:#1d5b53; --accent-ink:#ffffff; --soft:#e6eeeb;
+  --e0:#3a8a54; --e1:#cf4339; --e2:#b4841b; --e3:#76838f; --e4:#2c61a0;
+  --serif:"Noto Serif KR","Nanum Myeongjo",serif; --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1715; --card:#18221f; --ink:#e5eeeb; --muted:#92a49f; --line:#2a3935; --accent:#5ec1b1; --accent-ink:#08201c; --soft:#213029;
+  --e0:#64c081; --e1:#f0786d; --e2:#e2b64c; --e3:#a9b5c0; --e4:#6ea6e3; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1715; --card:#18221f; --ink:#e5eeeb; --muted:#92a49f; --line:#2a3935; --accent:#5ec1b1; --accent-ink:#08201c; --soft:#213029;
+  --e0:#64c081; --e1:#f0786d; --e2:#e2b64c; --e3:#a9b5c0; --e4:#6ea6e3; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:640px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:14px}
+h1,h2{font-family:var(--serif);margin:0;text-wrap:balance}
+h1{font-size:26px;line-height:1.25}
+h2{font-size:18px}
+.lead{color:var(--muted);margin:6px 0 0;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+label,.lb{font-size:13px;font-weight:500;color:var(--muted);display:block;margin-bottom:4px}
+select,input[type=text],input[type=date],input[type=time],input[type=number]{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px;font:inherit}
+select:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;height:42px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn{height:46px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font:700 15px var(--sans);cursor:pointer;width:100%}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);margin:0}
+.chk input{width:18px;height:18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.tabs button{height:44px;border:0;background:transparent;color:var(--muted);font:500 15px var(--sans);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.el0{--c:var(--e0)}.el1{--c:var(--e1)}.el2{--c:var(--e2)}.el3{--c:var(--e3)}.el4{--c:var(--e4)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.ech{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--c);background:transparent;color:var(--ink);font:500 14px var(--sans);cursor:pointer}
+.ech b{font:700 17px var(--serif);color:var(--c)}
+.ech[aria-pressed=true]{background:var(--c);color:#fff}
+.ech[aria-pressed=true] b{color:#fff}
+.saju{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.pil{border:1px solid var(--line);border-radius:12px;padding:10px 4px;background:var(--bg)}
+.pil small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.pil .g{font:700 28px/1.15 var(--serif);color:var(--c)}
+.pil .k{font-size:12px;color:var(--muted);margin-bottom:6px}
+.pil.dm{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.dist{display:flex;flex-direction:column;gap:6px}
+.drow{display:grid;grid-template-columns:48px 1fr 28px;align-items:center;gap:8px;font-size:13px}
+.drow b{font:700 15px var(--serif);color:var(--c)}
+.bar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);border-radius:6px}
+.note{font-size:13px;color:var(--muted);margin:0}
+.warn{font-size:13px;color:var(--e1);margin:0}
+.sum{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px}
+.res{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+.rh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.nm b{font:700 22px var(--serif)}
+.nm span{display:block;font:500 15px var(--serif);color:var(--muted);letter-spacing:.08em}
+.sc{text-align:right;line-height:1}
+.sc b{font:700 30px var(--serif);color:var(--accent)}
+.sc small{color:var(--muted);font-size:12px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.pl{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--c);border-radius:999px;padding:1px 8px;color:var(--ink);font-size:13px}
+.pl em{font-style:normal;color:var(--c);font-weight:700}
+.met{display:grid;grid-template-columns:62px 1fr 44px;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.met .bar i{background:var(--accent)}
+.met span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:500}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+th{color:var(--muted);font-weight:500}
+.g1{color:var(--e0);font-weight:700}.g2{color:var(--e2);font-weight:700}.g3{color:var(--e1);font-weight:700}
+.star{height:34px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;font:500 13px var(--sans);cursor:pointer;padding:0 12px}
+.star[aria-pressed=true]{background:var(--e2);color:#fff;border-color:var(--e2)}
+.hjchips{display:flex;flex-wrap:wrap;gap:8px}
+.hj{display:flex;flex-direction:column;align-items:center;gap:0;min-width:64px;padding:6px 8px;border-radius:10px;border:1.5px solid var(--c);background:transparent;color:var(--ink);cursor:pointer;font:inherit}
+.hj b{font:700 24px/1.2 var(--serif);color:var(--c)}
+.hj small{font-size:11px;color:var(--muted)}
+.hj[aria-pressed=true]{background:var(--c)}
+.hj[aria-pressed=true] b,.hj[aria-pressed=true] small{color:#fff}
+.hide{display:none!important}
+.foot{font-size:12px;color:var(--muted);line-height:1.6}
+.linkbtn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.site-foot{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+.site-foot p{margin:0}
+</style>
+<link rel="alternate" type="application/rss+xml" title="Derek's Platform" href="/rss.xml">
+</head>
+<body>
+<main>
+<header>
+  <h1>오행 이름 짓기</h1>
+  <p class="lead">생년월일시로 사주의 오행을 헤아리고, 부족한 기운을 채우는 한자 이름을 발음오행·자원오행·81수리로 점수 매겨 추천합니다.</p>
+</header>
+<div data-purpose></div>
+
+<section class="card" id="sec-info" aria-labelledby="h-info">
+  <h2 id="h-info">아이 정보</h2>
+  <div class="row">
+    <div><label for="surname">성씨</label><select id="surname"></select></div>
+    <div><span class="lb">이름 느낌</span>
+      <div class="seg" id="gender"><button type="button" data-g="m" aria-pressed="false">남</button><button type="button" data-g="f" aria-pressed="false">여</button><button type="button" data-g="u" aria-pressed="true">무관</button></div></div>
+  </div>
+  <div class="row">
+    <div><label for="bdate">양력 생년월일</label><input type="date" id="bdate" value="2026-06-15" min="1920-01-01" max="2040-12-31"></div>
+    <div><label for="btime">태어난 시각</label><input type="time" id="btime" value="09:30"></div>
+  </div>
+  <label class="chk" for="notime"><input type="checkbox" id="notime">태어난 시각을 몰라요</label>
+  <div class="row">
+    <div><label for="place">출생지 (시차 보정)</label>
+      <select id="place">
+        <option value="126.98" selected>서울·경기 (−32분)</option>
+        <option value="126.70">인천 (−33분)</option>
+        <option value="127.38">대전·세종 (−30분)</option>
+        <option value="126.85">광주 (−33분)</option>
+        <option value="128.60">대구 (−26분)</option>
+        <option value="129.08">부산·울산 (−24분)</option>
+        <option value="128.90">강릉 (−24분)</option>
+        <option value="126.53">제주 (−34분)</option>
+        <option value="135">보정 안 함</option>
+      </select></div>
+    <div><label for="zi">자시(23시) 처리</label>
+      <select id="zi"><option value="jo" selected>23시부터 다음 날</option><option value="ya">자정 기준 (야자시)</option></select></div>
+  </div>
+  <button class="btn" id="go-saju" type="button">사주 오행 분석</button>
+  <button class="btn ghost hide" id="load-saju" type="button">천을 만세력에 입력한 생일 불러오기</button>
+  <p class="note">음력 생일은 양력으로 바꿔 입력해 주세요. 사주를 모르면 아래에서 원하는 오행을 직접 골라도 됩니다.</p>
+</section>
+
+<section class="card hide" id="sec-saju" aria-labelledby="h-saju" aria-live="polite">
+  <h2 id="h-saju">사주 오행</h2>
+  <div class="saju" id="saju"></div>
+  <div class="dist" id="dist"></div>
+  <div class="sum" id="sumtxt"></div>
+  <p class="warn hide" id="boundary"></p>
+  <a class="btn ghost linkbtn" id="to-saju" href="../manseryeok/#chart">이 사주를 천을 만세력으로 자세히 보기 →</a>
+</section>
+
+<section class="card" aria-labelledby="h-need">
+  <h2 id="h-need">보완할 오행</h2>
+  <p class="note" id="needhint">이름에 담고 싶은 오행을 눌러 고르세요. 사주 분석을 하면 추천 오행이 자동으로 선택됩니다.</p>
+  <div class="chips" id="need"></div>
+</section>
+
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-rec" aria-selected="true" aria-controls="pane-rec" type="button">후보 추천</button>
+  <button role="tab" id="tab-ana" aria-selected="false" aria-controls="pane-ana" type="button">이름 분석</button>
+</div>
+
+<section class="card" id="pane-rec" role="tabpanel" aria-labelledby="tab-rec">
+  <h2>이름 후보 찾기</h2>
+  <div class="row3">
+    <div><label for="fixed">돌림자(한글)</label><input type="text" id="fixed" maxlength="1" placeholder="예: 준"></div>
+    <div><label for="fixpos">위치</label><select id="fixpos"><option value="first">이름 첫 글자</option><option value="last">이름 끝 글자</option></select></div>
+    <div><label for="excl">제외 글자</label><input type="text" id="excl" placeholder="예: 은종"></div>
+  </div>
+  <div><label for="tw">요즘 이름 트렌드 반영</label><select id="tw"><option value="0.2" selected>보통</option><option value="0.35">높음</option><option value="0.1">낮음</option><option value="0">끄기(오행·수리만)</option></select></div>
+  <button class="btn" id="go-rec" type="button">추천 이름 보기</button>
+  <div id="recinfo" class="note"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="star" id="showsaved" type="button" aria-pressed="false">★ 보관함만 보기</button><button class="star" id="share" type="button">공유 링크 만들기</button></div>
+  <p class="note" id="share-msg" role="status">공유 링크에는 입력한 생년월일시, 고른 오행, 보관한 이름이 담겨요.</p>
+  <div id="reclist" style="display:flex;flex-direction:column;gap:10px"></div>
+  <button class="btn ghost hide" id="more" type="button">더 보기</button>
+</section>
+
+<section class="card hide" id="pane-ana" role="tabpanel" aria-labelledby="tab-ana">
+  <h2>정해둔 이름 평가</h2>
+  <div><label for="kname">한글 이름(두 글자)</label><input type="text" id="kname" maxlength="2" placeholder="예: 서준"></div>
+  <div id="pick1" class="hide"><span class="lb" id="pick1l"></span><div class="hjchips" id="pick1c"></div></div>
+  <div id="pick2" class="hide"><span class="lb" id="pick2l"></span><div class="hjchips" id="pick2c"></div></div>
+  <details id="custom">
+    <summary>목록에 없는 한자 직접 추가</summary>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+      <div class="row"><div><label for="c-h">한자 1자</label><input type="text" id="c-h" maxlength="2"></div><div><label for="c-k">음(한글)</label><input type="text" id="c-k" maxlength="1"></div></div>
+      <div class="row"><div><label for="c-s">원획(강희자전 기준)</label><input type="number" id="c-s" min="1" max="40"></div><div><label for="c-e">자원오행</label><select id="c-e"><option value="0">목 木</option><option value="1">화 火</option><option value="2">토 土</option><option value="3">금 金</option><option value="4">수 水</option></select></div></div>
+      <button class="btn ghost" id="c-add" type="button">추가</button>
+      <p class="note" id="c-msg"></p>
+    </div>
+  </details>
+  <div id="anaout"></div>
+</section>
+
+<section class="card">
+  <details>
+    <summary>점수는 이렇게 계산해요</summary>
+    <div class="foot" style="margin-top:8px">
+      <p><b>자원오행 35점</b> 한자 자체의 오행이 보완 오행과 같으면 만점, 보완 오행을 낳아 주면 중간, 보완 오행을 누르거나 사주에서 넘치는 쪽으로 본 오행이면 낮게 봅니다.</p>
+      <p><b>발음오행 20점</b> 성과 이름 두 글자의 첫 자음(ㄱㅋ 목, ㄴㄷㄹㅌ 화, ㅇㅎ 토, ㅅㅈㅊ 금, ㅁㅂㅍ 수)이 상생으로 이어질수록 높습니다.</p>
+      <p><b>수리 35점</b> 한자 원획으로 원격·형격·이격·정격 네 수를 구해 81수리의 길·반길·흉을 반영합니다.</p>
+      <p><b>트렌드</b> 2025년 출생신고 상위 이름(남아 30위, 여아는 상위권 20개)과 같거나, 그 이름에 자주 쓰이는 음절일수록 높습니다. 위 네 항목 점수에 선택한 비중만큼 섞어 총점을 냅니다.</p>
+      <p><b>음양 10점</b> 성과 이름의 획수가 모두 홀수이거나 모두 짝수이면 감점합니다.</p>
+      <p>사주 계산은 입춘과 각 절기(태양 황경 기준)로 년주·월주를 정하고, 시각은 출생지 경도로 보정합니다(서울 −32분). 1948–1960년, 1987–1988년 서머타임은 1시간 자동 보정합니다. 천을 만세력과 같은 계산 엔진을 쓰므로 두 페이지의 사주와 보완 오행은 같게 나옵니다. 보완 오행은 월지에 무게를 두고 일간의 강약을 따지는 억부법에, 한겨울·한여름 출생의 조후를 더해 고르며, 합충은 반영하지 않습니다.</p>
+      <p>자원오행과 81수리 길흉은 유파마다 다릅니다. 이 도구는 부수와 뜻을 기준으로 정리한 한자 목록을 쓰므로 참고용이며, 실제 출생신고 전에는 대법원 인명용 한자 여부와 획수를 꼭 확인하세요.</p>
+    </div>
+  </details>
+</section>
+
+<footer class="site-foot">
+  <p>© 2026 Derek's Platform. All rights reserved.</p>
+  <nav class="site-legal" aria-label="사이트 정보" style="max-width:760px;margin:12px auto 0;padding:0;font-size:12px;line-height:1.8;opacity:.75;text-align:center"><a href="/about/" style="color:inherit">사이트 소개</a> · <a href="/privacy/" style="color:inherit"><b>개인정보처리방침</b></a> · <a href="/contact/" style="color:inherit">문의하기</a></nav>
+</footer>
+</main>
+
+<script src="../../assets/saju-engine.js?v=20261206"></script>
+<script>
+//CORE-START
+const EN=['목','화','토','금','수'], EH=['木','火','土','金','水'];
+const STEM_K=['갑','을','병','정','무','기','경','신','임','계'], STEM_H='甲乙丙丁戊己庚辛壬癸';
+const BR_K=['자','축','인','묘','진','사','오','미','신','유','술','해'], BR_H='子丑寅卯辰巳午未申酉戌亥';
+const STEM_E=[0,0,1,1,2,2,3,3,4,4], BR_E=[4,2,0,0,2,1,1,2,3,3,2,4];
+
+// 사주 네 기둥은 천을 만세력과 같은 엔진(assets/saju-engine.js의 calcChart)으로 계산한다.
+function pillars(inp){
+  const C=calcChart({...inp,gender:'M'});
+  const t=x=>x?[x.s,x.b]:null;
+  const nearEdge=Math.min(Math.abs(C.jdUT-C.jeolPrev),Math.abs(C.jeolNext-C.jdUT))<1;
+  return {year:t(C.P.year),month:t(C.P.month),day:t(C.P.day),hour:t(C.P.hour),nearEdge,dst:C.dst,C};
+}
+// 보완 오행도 만세력의 판단(엔진의 analyze: 월지 가중 억부 + 조후)을 그대로 쓴다.
+function ohaengOf(p){
+  const A=analyze(p.C);
+  return {c:A.counts,dm:A.de,state:A.state,pick:A.favor.slice(0,2),avoid:A.avoid,johu:A.johu,excess:[0,1,2,3,4].map(e=>A.avoid.includes(e))};
+}
+// 한글 초성 → 오행
+const INIT_E=[0,0,1,1,1,1,4,4,4,3,3,2,3,3,3,0,1,4,2];
+const INIT_K=['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+function initIdx(ch){ const c=ch.charCodeAt(0)-0xAC00; return (c<0||c>11171)?-1:Math.floor(c/588); }
+// 81수리
+const GOOD=new Set([1,3,5,6,7,8,11,13,15,16,17,18,21,23,24,25,29,31,32,33,35,37,39,41,45,47,48,52,57,61,63,65,67,68,81]);
+const HALF=new Set([27,30,38,42,49,50,53,55,56,58]);
+const norm81=n=>((n-1)%81)+1;
+const grade=n=>{n=norm81(n);return GOOD.has(n)?1:HALF.has(n)?2:3;};
+const gpts=g=>g===1?1:g===2?0.5:0;
+function pairPhon(x,y){
+  if(y===(x+1)%5) return 1;
+  if(x===(y+1)%5) return 0.55;
+  if(x===y) return 0.4;
+  if(x===(y+2)%5) return 0.2;
+  return 0;
+}
+const BOYS=['도윤','이준','하준','시우','도현','태오','이안','서준','선우','은우','수호','도하','이현','지호','우주','은호','유준','윤우','주원','시윤','연우','우진','이도','지한','예준','하진','도준','이한','지후','준우'];
+const GIRLS=['서윤','서아','아린','이서','지안','하윤','하린','아윤','하은','지아','서연','지우','수아','시아','서하','아인','지유','나은','다은','이레'];
+const POPRANK={}, FW={}, SW={};
+[BOYS,GIRLS].forEach(L=>L.forEach((n,i)=>{
+  const r=i+1; if(!(n in POPRANK)||POPRANK[n]>r) POPRANK[n]=r;
+  const w=31-Math.min(r,30); FW[n[0]]=(FW[n[0]]||0)+w; SW[n[1]]=(SW[n[1]]||0)+w;
+}));
+const MAXF=Math.max(...Object.values(FW)), MAXS=Math.max(...Object.values(SW));
+function trendScore(x,y){
+  const r=POPRANK[x+y];
+  if(r) return {t:100-(Math.min(r,30)-1)*(40/29),rank:r};
+  return {t:55*(0.5*((FW[x]||0)/MAXF)+0.5*((SW[y]||0)/MAXS)),rank:0};
+}
+function scoreName(S,a,b,ctx){
+  const need=ctx.need, excess=ctx.excess||[];
+  const pts=e=>{
+    if(!need.size) return 12;
+    if(need.has(e)) return 17.5;
+    if(need.has((e+1)%5)) return 10;
+    if(need.has((e+2)%5)) return 2;
+    if(excess[e]) return 3;
+    return 8;
+  };
+  let jawon=pts(a.e)+pts(b.e);
+  if(need.size>=2 && a.e===b.e) jawon=Math.max(0,jawon-3);
+  const s0=INIT_E[initIdx(S.k)], s1=INIT_E[initIdx(a.k)], s2=INIT_E[initIdx(b.k)];
+  const balum=(pairPhon(s0,s1)+pairPhon(s1,s2))/2*20;
+  const won=a.s+b.s, hyung=S.s+a.s, i=S.s+b.s, jung=S.s+a.s+b.s;
+  const gs={won:grade(won),hyung:grade(hyung),i:grade(i),jung:grade(jung)};
+  const suri=(0.25*gpts(gs.won)+0.25*gpts(gs.hyung)+0.2*gpts(gs.i)+0.3*gpts(gs.jung))*35;
+  const par=[S.s%2,a.s%2,b.s%2];
+  let eum=(par[0]===par[1]&&par[1]===par[2])?2:(par[1]!==par[2]?10:7);
+  const base=jawon+balum+suri+eum, tr=trendScore(a.k,b.k), tw=ctx.tw||0;
+  const total=Math.round(base*(1-tw)+tr.t*tw);
+  return {total,trend:tr.t,rank:tr.rank,jawon,balum,suri,eum,s:[s0,s1,s2],num:{won,hyung,i,jung},gs};
+}
+//CORE-END
+
+const SURN=[['강','姜',9],['강','康',11],['고','高',10],['공','孔',4],['곽','郭',15],['구','具',8],['권','權',22],['기','奇',8],['길','吉',6],['김','金',8],['나','羅',19],['남','南',9],['노','盧',16],['도','都',16],['류','柳',9],['마','馬',10],['맹','孟',8],['명','明',8],['모','牟',6],['문','文',4],['민','閔',15],['박','朴',6],['반','潘',16],['방','方',4],['배','裵',14],['백','白',5],['변','卞',4],['서','徐',10],['석','石',5],['선','宣',9],['설','薛',17],['성','成',7],['손','孫',10],['송','宋',7],['신','申',5],['신','辛',7],['심','沈',7],['안','安',6],['양','梁',11],['양','楊',13],['엄','嚴',20],['여','呂',7],['연','延',8],['오','吳',7],['옥','玉',5],['왕','王',4],['우','禹',9],['원','元',4],['위','魏',17],['유','柳',9],['유','劉',15],['유','兪',9],['육','陸',16],['윤','尹',4],['이','李',7],['인','印',6],['임','林',8],['장','張',11],['전','全',6],['전','田',5],['정','鄭',19],['제','諸',16],['조','趙',14],['주','朱',6],['지','池',7],['진','陳',16],['차','車',7],['채','蔡',17],['천','千',3],['최','崔',11],['추','秋',9],['탁','卓',8],['하','河',9],['한','韓',17],['함','咸',9],['허','許',11],['현','玄',5],['홍','洪',10],['황','黃',12]];
+
+// 한자,음,뜻,원획,오행,성향(m/f/u)
+const RAW={
+0:`林,림,수풀,8,u|樹,수,나무,16,u|桓,환,굳셀,10,m|柱,주,기둥,9,m|植,식,심을,12,m|榮,영,영화,14,u|楷,해,본보기,13,u|梧,오,오동나무,11,u|松,송,소나무,8,m|桂,계,계수나무,10,u|梓,재,가래나무,11,u|桐,동,오동나무,10,u|楨,정,광나무,13,m|棟,동,마룻대,12,m|根,근,뿌리,10,m|材,재,재목,7,m|東,동,동녘,8,m|柏,백,잣나무,9,u|楠,남,녹나무,13,u|桃,도,복숭아,10,f|梅,매,매화,11,f|梨,리,배나무,11,f|朱,주,붉을,6,u|秀,수,빼어날,7,u|和,화,화할,8,u|英,영,꽃부리,11,u|花,화,꽃,10,f|華,화,빛날,14,f|蓮,연,연꽃,17,f|芝,지,지초,10,f|茂,무,무성할,11,m|荷,하,연꽃,13,f|苑,원,동산,11,u|茶,다,차,13,f|柔,유,부드러울,9,f|薰,훈,향기,20,u|芬,분,향기,10,f|眞,진,참,10,u|振,진,떨칠,11,m|栗,율,밤,10,u|彬,빈,빛날,11,u|斌,빈,빛날,12,u|杰,걸,뛰어날,8,m|建,건,세울,9,m|宇,우,집,6,m|宙,주,집,8,u|守,수,지킬,6,u|宰,재,재상,10,m|安,안,편안할,6,u|序,서,차례,7,u|書,서,글,10,u|結,결,맺을,12,u|穩,온,평온할,19,u|裕,유,넉넉할,13,u|雅,아,맑을,12,f|芽,아,싹,10,f|采,채,캘,8,u|素,소,바탕,10,f|太,태,클,4,m|芮,예,나라이름,10,u`,
+1:`昊,호,하늘,8,m|昱,욱,햇빛,9,m|晟,성,밝을,11,m|昭,소,밝을,9,u|旻,민,하늘,8,u|星,성,별,9,u|晴,청,갤,12,f|暻,경,밝을,12,m|時,시,때,10,u|明,명,밝을,8,u|晶,정,수정,12,f|旭,욱,아침해,6,m|昌,창,창성할,8,m|景,경,볕,12,u|暄,훤,따뜻할,13,u|炅,경,빛날,8,u|炫,현,밝을,9,m|煥,환,빛날,13,m|熙,희,빛날,13,u|炳,병,빛날,9,m|燦,찬,빛날,17,u|烈,렬,세찰,10,m|然,연,그러할,12,u|光,광,빛,6,m|恩,은,은혜,10,u|慧,혜,슬기,15,f|惠,혜,은혜,12,u|愛,애,사랑,13,f|智,지,지혜,12,u|志,지,뜻,7,u|昇,승,오를,8,m|曙,서,새벽,18,u|昀,윤,햇빛,8,u|怡,이,기쁠,9,u|旴,우,해뜰,7,m|律,율,법칙,9,u|夏,하,여름,10,u|昰,하,여름,9,u|伊,이,저,6,u|俊,준,준걸,9,m|駿,준,준마,17,m|彩,채,채색,11,f|健,건,굳셀,11,m|翰,한,날개,16,m|赫,혁,빛날,14,m|爀,혁,불빛,18,m`,
+2:`圭,규,홀,6,m|均,균,고를,7,m|城,성,성,10,m|堅,견,굳을,11,m|基,기,터,11,m|培,배,북돋울,11,u|在,재,있을,6,u|坤,곤,땅,8,f|埈,준,높을,10,m|垠,은,지경,9,u|岳,악,큰산,8,m|峻,준,높을,10,m|峰,봉,봉우리,10,m|岩,암,바위,8,m|山,산,메,3,m|崇,숭,높을,11,m|道,도,길,16,u|始,시,비로소,8,u|好,호,좋을,6,f|岸,안,언덕,8,u|厚,후,두터울,9,u|娥,아,아리따울,10,f|阿,아,언덕,13,u|佑,우,도울,7,u|優,우,넉넉할,17,u|麟,린,기린,23,u|隣,린,이웃,20,u|允,윤,진실로,4,u|姸,연,고울,9,f|娟,연,예쁠,10,f|埰,채,영지,11,u|路,로,길,13,u|媛,원,미인,12,f|辰,진,별,7,u|娜,나,아리따울,10,f|嵐,람,남기,12,u`,
+3:`鎭,진,진압할,18,m|鍾,종,쇠북,17,m|鎬,호,호경,18,m|鉉,현,솥귀,13,m|銀,은,은,14,u|錫,석,주석,16,m|鏞,용,큰쇠북,19,m|瑞,서,상서,14,u|珍,진,보배,10,u|珠,주,구슬,11,f|玟,민,옥돌,9,u|珉,민,옥돌,10,u|瑛,영,옥빛,14,f|琳,림,옥,13,f|瑜,유,아름다운옥,14,u|珪,규,홀,11,m|琪,기,옥,13,f|璇,선,구슬,16,f|琇,수,옥돌,12,f|成,성,이룰,7,u|貞,정,곧을,9,u|賢,현,어질,15,u|賀,하,하례,12,u|詩,시,시,13,f|石,석,돌,5,m|碩,석,클,14,m|皓,호,흴,12,m|珥,이,귀고리,11,u|祐,우,복,10,u|玗,우,옥돌,8,u|璘,린,옥빛,17,f|誾,은,향기,15,u|殷,은,성할,10,m|賓,빈,손,14,u|玧,윤,옥빛,9,u|理,리,다스릴,12,u|知,지,알,8,u|敏,민,민첩할,11,u|現,현,나타날,12,u|乾,건,하늘,11,m|謙,겸,겸손할,17,u|讚,찬,기릴,26,m|護,호,보호할,21,m|譽,예,기릴,21,u`,
+4:`浩,호,넓을,11,m|洪,홍,넓을,10,m|海,해,바다,11,u|河,하,강,9,u|洋,양,바다,10,u|潤,윤,윤택할,16,u|澤,택,못,17,m|淑,숙,맑을,12,f|泳,영,헤엄칠,9,u|淵,연,못,12,u|源,원,근원,14,u|浚,준,깊을,11,m|清,청,맑을,12,u|洙,수,물가,10,m|泰,태,클,10,m|準,준,준할,14,m|湖,호,호수,13,u|江,강,강,7,u|泉,천,샘,9,u|雲,운,구름,12,u|雨,우,비,8,u|雪,설,눈,11,f|霖,림,장마,16,u|霞,하,노을,17,f|池,지,못,7,u|沅,원,강이름,8,u|溫,온,따뜻할,14,u|月,월,달,4,f|玄,현,검을,5,u|永,영,길,5,u|水,수,물,4,u|漢,한,한수,15,m|友,우,벗,4,u|潾,린,물맑을,16,u|潔,결,깨끗할,16,u|露,로,이슬,20,f|多,다,많을,6,u|周,주,두루,8,u|潭,담,못,16,u`
+};
+const DB=[];
+Object.keys(RAW).forEach(e=>RAW[e].split('|').forEach(r=>{const [h,k,m,s,g]=r.split(',');DB.push({h,k,m,s:+s,e:+e,g});}));
+
+const $=id=>document.getElementById(id);
+const st={need:new Set(),analysis:null,gender:'u',shown:0,list:[],saved:new Set(),onlySaved:false,pickA:null,pickB:null};
+try{const sv=JSON.parse(localStorage.getItem('ohaeng-saved')||'[]');if(Array.isArray(sv))sv.forEach(x=>st.saved.add(x));}catch(e){}
+function persist(){try{localStorage.setItem('ohaeng-saved',JSON.stringify([...st.saved]));}catch(e){}}
+
+// 성씨 선택
+const sel=$('surname');
+SURN.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${s[0]} ${s[1]} (${s[2]}획)`;sel.appendChild(o);});
+sel.value=SURN.findIndex(s=>s[0]==='김');
+const curS=()=>{const s=SURN[+sel.value];return {k:s[0],h:s[1],s:s[2]};};
+
+// 보완 오행 칩
+function renderNeed(){
+  $('need').innerHTML=EN.map((n,i)=>`<button type="button" class="ech el${i}" data-e="${i}" aria-pressed="${st.need.has(i)}"><b>${EH[i]}</b>${n}</button>`).join('');
+}
+$('need').addEventListener('click',ev=>{const b=ev.target.closest('.ech');if(!b)return;const e=+b.dataset.e;st.need.has(e)?st.need.delete(e):st.need.add(e);renderNeed();refreshAna();});
+renderNeed();
+
+// 성별
+$('gender').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;st.gender=b.dataset.g;[...$('gender').children].forEach(x=>x.setAttribute('aria-pressed',x===b));});
+
+// 사주
+$('notime').addEventListener('change',()=>{$('btime').disabled=$('notime').checked;});
+const pad2=n=>String(n).padStart(2,'0');
+function birthInp(){
+  const v=$('bdate').value; if(!v) return null;
+  const [y,m,d]=v.split('-').map(Number);
+  const timeKnown=!$('notime').checked && !!$('btime').value;
+  const [hh,mm]=timeKnown?$('btime').value.split(':').map(Number):[12,0];
+  return {y,m,d,hh,mm,timeKnown,lonDeg:+$('place').value,zi:$('zi').value};
+}
+function fillBirth(v){
+  $('bdate').value=`${v.y}-${pad2(v.m)}-${pad2(v.d)}`;
+  $('btime').value=`${pad2(v.hh??12)}:${pad2(v.mm??0)}`;
+  $('notime').checked=!v.timeKnown; $('btime').disabled=!v.timeKnown;
+  if(v.lonDeg!=null&&[...$('place').options].some(o=>o.value===String(v.lonDeg))) $('place').value=String(v.lonDeg);
+  if(v.zi==='jo'||v.zi==='ya') $('zi').value=v.zi;
+}
+function sajuSaved(){try{const v=JSON.parse(localStorage.getItem('saju-input'));return v&&v.y?v:null;}catch(e){return null;}}
+$('go-saju').addEventListener('click',runSaju);
+function runSaju(){
+  const inp=birthInp(); if(!inp){$('sumtxt').textContent='생년월일을 입력해 주세요.';$('sec-saju').classList.remove('hide');return;}
+  const p=pillars(inp);
+  const a=ohaengOf(p); st.analysis=a;
+  const cols=[['시',p.hour],['일',p.day],['월',p.month],['년',p.year]];
+  $('saju').innerHTML=cols.map(([t,x],i)=>{
+    if(!x) return `<div class="pil"><small>${t}주</small><div class="g" style="color:var(--muted)">—</div><div class="k">모름</div></div>`;
+    const se=STEM_E[x[0]], be=BR_E[x[1]];
+    return `<div class="pil${t==='일'?' dm':''}"><small>${t}주${t==='일'?' · 나':''}</small>
+      <div class="g el${se}">${STEM_H[x[0]]}</div><div class="k">${STEM_K[x[0]]} ${EN[se]}</div>
+      <div class="g el${be}">${BR_H[x[1]]}</div><div class="k">${BR_K[x[1]]} ${EN[be]}</div></div>`;
+  }).join('');
+  const mx=Math.max(...a.c,1);
+  $('dist').innerHTML=a.c.map((n,i)=>`<div class="drow el${i}"><b>${EH[i]} ${EN[i]}</b><div class="bar"><i style="width:${n/mx*100}%"></i></div><span>${n}</span></div>`).join('');
+  const missing=a.c.map((n,i)=>n===0?EN[i]:null).filter(Boolean);
+  $('sumtxt').innerHTML=`일간은 <b>${STEM_K[p.day[0]]}(${EN[a.dm]})</b>, 사주의 힘은 <b>${a.state}</b>입니다. 없는 오행: ${missing.length?missing.join(', '):'없음'}. 천을 만세력과 같은 판단으로 <b>${a.pick.map(e=>EN[e]).join('·')}</b> 기운을 보완 오행으로 골랐고, ${a.avoid.map(e=>EN[e]).join('·')} 기운은 넘치는 쪽으로 보아 점수를 낮춥니다.${a.johu?' '+a.johu.txt:''}${p.dst?' 서머타임 기간 출생이라 1시간을 빼고 계산했어요.':''}`;
+  const bd=$('boundary');
+  if(p.nearEdge){bd.textContent='절기가 바뀌는 날 앞뒤 하루 안에 태어나 출생 시각에 따라 월주가 달라질 수 있어요. 태어난 시각을 정확히 넣었는지 확인해 주세요.';bd.classList.remove('hide');}else bd.classList.add('hide');
+  $('sec-saju').classList.remove('hide');
+  st.need=new Set(a.pick); renderNeed();
+  $('needhint').textContent='사주를 바탕으로 자동 선택했습니다. 눌러서 바꿀 수 있어요.';
+  refreshAna();
+}
+// 천을 만세력과 주고받기: 만세력이 저장한 'saju-input'을 같이 쓴다
+function showLoadBtn(){$('load-saju').classList.toggle('hide',!sajuSaved());}
+$('load-saju').addEventListener('click',()=>{
+  const v=sajuSaved(); if(!v) return;
+  fillBirth(v);
+  const g=v.gender==='F'?'f':v.gender==='M'?'m':null;
+  if(g){st.gender=g;[...$('gender').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===g));}
+  runSaju(); gen();
+});
+$('to-saju').addEventListener('click',()=>{
+  const b=birthInp(); if(!b) return;
+  const old=sajuSaved()||{};
+  const gender=st.gender==='f'?'F':st.gender==='m'?'M':(old.gender||'M');
+  try{localStorage.setItem('saju-input',JSON.stringify({name:'',...b,gender}));}catch(e){}
+});
+
+// 점수 → 카드
+function ctx(){return {need:st.need,excess:st.analysis?st.analysis.excess:[],tw:+$('tw').value};}
+const key=(S,a,b)=>`${S.h}|${a.h}|${b.h}`;
+function pill(txt,e,sub){return `<span class="pl el${e}">${txt}<em>${sub}</em></span>`;}
+function card(S,a,b,r,extra){
+  const k=key(S,a,b), g={1:'길',2:'반길',3:'흉'};
+  const phon=[S.k,a.k,b.k].map((c,i)=>pill(c,r.s[i],INIT_K[initIdx(c)]+EN[r.s[i]])).join('');
+  const jw=[a,b].map(c=>pill(c.h,c.e,EN[c.e])).join('');
+  const m=(l,v,mx)=>`<div class="met"><span>${l}</span><div class="bar"><i style="width:${Math.max(0,v)/mx*100}%"></i></div><span>${Math.round(v)}/${mx}</span></div>`;
+  const rows=[['원격(이름)',r.num.won,r.gs.won],['형격(성+첫자)',r.num.hyung,r.gs.hyung],['이격(성+끝자)',r.num.i,r.gs.i],['정격(전체)',r.num.jung,r.gs.jung]]
+    .map(([n,v,gr])=>`<tr><td>${n}</td><td>${v}${v>81?` → ${norm81(v)}`:''}</td><td class="g${gr}">${g[gr]}</td></tr>`).join('');
+  return `<article class="res">
+    <div class="rh"><div class="nm"><b>${S.k}${a.k}${b.k}</b><span>${S.h}${a.h}${b.h}</span></div><div class="sc"><b>${r.total}</b><small> 점</small></div></div>
+    <div class="pills">${r.rank?`<span class="pl el2">2025 인기<em>${r.rank}위권</em></span>`:''}발음 ${phon}</div>
+    <div class="pills">자원 ${jw}<span>${a.m} · ${b.m}</span></div>
+    <div style="display:flex;flex-direction:column;gap:5px">${m('자원오행',r.jawon,35)}${m('발음오행',r.balum,20)}${m('수리 4격',r.suri,35)}${m('음양',r.eum,10)}${m('트렌드',r.trend,100)}</div>
+    <details><summary>획수와 4격</summary><table><tr><th>격</th><th>수</th><th>길흉</th></tr>${rows}<tr><td>획수</td><td colspan="2">${S.h}${S.s} · ${a.h}${a.s} · ${b.h}${b.s}</td></tr></table></details>
+    <div><button type="button" class="star" data-k="${k}" aria-pressed="${st.saved.has(k)}">★ 보관</button></div>
+  </article>`;
+}
+
+// 후보 추천
+function gen(){
+  const S=curS(), fx=$('fixed').value.trim(), pos=$('fixpos').value, ex=new Set([...$('excl').value.replace(/\s/g,'')]);
+  const okG=c=>st.gender==='u'||c.g==='u'||c.g===st.gender;
+  const pool=DB.filter(c=>okG(c)&&!ex.has(c.k));
+  const out=[], cx=ctx();
+  for(const a of pool){
+    if(fx&&pos==='first'&&a.k!==fx) continue;
+    for(const b of pool){
+      if(a===b||a.k===b.k) continue;
+      if(fx&&pos==='last'&&b.k!==fx) continue;
+      if(a.k===S.k||b.k===S.k) continue;
+      const r=scoreName(S,a,b,cx);
+      out.push({a,b,r});
+    }
+  }
+  out.sort((x,y)=>y.r.total-x.r.total||(y.r.jawon-x.r.jawon));
+  // 같은 한자 조합이 한 글자만 바뀐 줄이 이어지는 현상을 줄이기 위해 첫 글자별 최대 3개
+  const cnt={}, cnt2={}, list=[];
+  for(const o of out){const kk=o.a.h,k2=o.b.h;cnt[kk]=(cnt[kk]||0)+1;cnt2[k2]=(cnt2[k2]||0)+1;if(cnt[kk]<=3&&cnt2[k2]<=4)list.push(o);}
+  st.list=list; st.shown=0;
+  const info=[];
+  info.push(`${out.length.toLocaleString()}개 조합을 계산했어요.`);
+  if(fx&&!DB.some(c=>c.k===fx)) info.push(`'${fx}' 음의 한자가 목록에 없어요. 이름 분석 탭에서 직접 추가할 수 있어요.`);
+  if(!st.need.size) info.push('보완 오행을 고르지 않아 발음·수리 중심으로 점수를 매겼어요.');
+  $('recinfo').textContent=info.join(' ');
+  $('reclist').innerHTML=''; more();
+}
+function visible(){return st.onlySaved?st.list.filter(o=>st.saved.has(key(curS(),o.a,o.b))):st.list;}
+function more(){
+  const S=curS(), v=visible(), next=v.slice(st.shown,st.shown+20);
+  $('reclist').insertAdjacentHTML('beforeend',next.map(o=>card(S,o.a,o.b,o.r)).join(''));
+  st.shown+=next.length;
+  $('more').classList.toggle('hide',st.shown>=v.length);
+  if(!v.length) $('reclist').innerHTML=`<p class="note">${st.onlySaved?'보관한 이름이 없어요.':'조건에 맞는 이름이 없어요. 돌림자나 제외 글자를 줄여 보세요.'}</p>`;
+}
+$('go-rec').addEventListener('click',gen);
+$('tw').addEventListener('change',gen);
+$('more').addEventListener('click',more);
+$('showsaved').addEventListener('click',()=>{st.onlySaved=!st.onlySaved;$('showsaved').setAttribute('aria-pressed',st.onlySaved);st.shown=0;$('reclist').innerHTML='';more();});
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('.star[data-k]');if(!b)return;
+  const k=b.dataset.k; st.saved.has(k)?st.saved.delete(k):st.saved.add(k); persist();
+  document.querySelectorAll(`.star[data-k="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',st.saved.has(k)));
+});
+sel.addEventListener('change',()=>{if(st.list.length){gen();}refreshAna();});
+
+// 탭
+function tab(w){
+  const rec=w==='rec';
+  $('tab-rec').setAttribute('aria-selected',rec);$('tab-ana').setAttribute('aria-selected',!rec);
+  $('pane-rec').classList.toggle('hide',!rec);$('pane-ana').classList.toggle('hide',rec);
+}
+$('tab-rec').addEventListener('click',()=>tab('rec'));$('tab-ana').addEventListener('click',()=>tab('ana'));
+
+// 이름 분석
+function chips(box,sound,which){
+  const list=DB.filter(c=>c.k===sound);
+  const pk=st[which];
+  if(!list.length){box.innerHTML=`<p class="note">'${sound}' 음의 한자가 목록에 없어요. 아래에서 직접 추가해 주세요.</p>`;return;}
+  box.innerHTML=list.map(c=>`<button type="button" class="hj el${c.e}" data-w="${which}" data-h="${c.h}" aria-pressed="${pk&&pk.h===c.h}"><b>${c.h}</b><small>${c.m} ${c.s}획</small><small>${EN[c.e]}</small></button>`).join('');
+}
+function refreshAna(){
+  const n=$('kname').value.trim();
+  const ok=[...n].length===2&&[...n].every(c=>initIdx(c)>=0);
+  $('pick1').classList.toggle('hide',!ok);$('pick2').classList.toggle('hide',!ok);
+  if(!ok){$('anaout').innerHTML=n?'<p class="note">한글 두 글자를 입력해 주세요.</p>':'';return;}
+  const [x,y]=[...n];
+  if(st.pickA&&st.pickA.k!==x) st.pickA=null; if(st.pickB&&st.pickB.k!==y) st.pickB=null;
+  $('pick1l').textContent=`첫째 글자 '${x}'의 한자`;$('pick2l').textContent=`둘째 글자 '${y}'의 한자`;
+  chips($('pick1c'),x,'pickA');chips($('pick2c'),y,'pickB');
+  if(st.pickA&&st.pickB){
+    const S=curS(), r=scoreName(S,st.pickA,st.pickB,ctx());
+    $('anaout').innerHTML=card(S,st.pickA,st.pickB,r);
+  }else $('anaout').innerHTML='<p class="note">두 글자의 한자를 모두 고르면 점수를 보여드려요.</p>';
+}
+$('kname').addEventListener('input',()=>{st.pickA=null;st.pickB=null;refreshAna();});
+$('pane-ana').addEventListener('click',ev=>{
+  const b=ev.target.closest('.hj');if(!b)return;
+  const c=DB.find(x=>x.h===b.dataset.h&&x.k===([...$('kname').value.trim()][b.dataset.w==='pickA'?0:1]));
+  if(c){st[b.dataset.w]=c;refreshAna();}
+});
+$('c-add').addEventListener('click',()=>{
+  const h=[...$('c-h').value.trim()][0], k=$('c-k').value.trim(), s=+$('c-s').value, e=+$('c-e').value;
+  if(!h||!k||!(s>0)||initIdx(k)<0){$('c-msg').textContent='한자, 음(한글 한 글자), 원획을 모두 입력해 주세요.';return;}
+  if(DB.some(c=>c.h===h&&c.k===k)){$('c-msg').textContent='이미 목록에 있는 한자예요.';return;}
+  DB.push({h,k,m:'직접 추가',s,e,g:'u'});
+  $('c-msg').textContent=`${h}(${k}, ${s}획, ${EN[e]}) 추가했어요. 후보 추천에도 함께 쓰입니다.`;
+  $('c-h').value='';refreshAna();
+});
+
+// 공유 링크: 상태를 주소의 # 뒤에 담는다(# 뒤는 서버로 보내지지 않음)
+function stateToHash(){
+  const p=new URLSearchParams(), b=birthInp();
+  if(b&&st.analysis){p.set('d',`${b.y}${pad2(b.m)}${pad2(b.d)}`);if(b.timeKnown)p.set('t',pad2(b.hh)+pad2(b.mm));p.set('p',b.lonDeg);p.set('z',b.zi);}
+  p.set('s',SURN[+sel.value][1]+SURN[+sel.value][0]); p.set('g',st.gender);
+  if(st.need.size) p.set('n',[...st.need].sort().join(''));
+  if($('fixed').value.trim()){p.set('fx',$('fixed').value.trim());p.set('fp',$('fixpos').value);}
+  if($('excl').value.trim()) p.set('ex',$('excl').value.trim());
+  p.set('tw',$('tw').value);
+  const S=curS(), sv=[...st.saved].filter(k=>k.startsWith(S.h+'|')).map(k=>k.split('|').slice(1).join(''));
+  if(sv.length) p.set('sv',sv.join(','));
+  return p.toString();
+}
+function hashToState(){
+  const p=new URLSearchParams(location.hash.slice(1));
+  if(!p.has('s')&&!p.has('d')&&!p.has('n')) return false;
+  const s=p.get('s'); if(s){const i=SURN.findIndex(x=>x[1]+x[0]===s); if(i>=0) sel.value=i;}
+  const g=p.get('g'); if(['m','f','u'].includes(g)){st.gender=g;[...$('gender').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===g));}
+  if(p.has('fx')){$('fixed').value=[...p.get('fx')][0]||'';$('fixpos').value=p.get('fp')==='last'?'last':'first';}
+  if(p.has('ex')) $('excl').value=p.get('ex').slice(0,20);
+  if([...$('tw').options].some(o=>o.value===p.get('tw'))) $('tw').value=p.get('tw');
+  const d=p.get('d');
+  if(/^\d{8}$/.test(d||'')){
+    const t=p.get('t')||'', known=/^\d{4}$/.test(t);
+    fillBirth({y:+d.slice(0,4),m:+d.slice(4,6),d:+d.slice(6,8),hh:known?+t.slice(0,2):12,mm:known?+t.slice(2):0,timeKnown:known,lonDeg:p.get('p'),zi:p.get('z')});
+    runSaju();
+  }
+  if(p.has('n')){st.need=new Set([...p.get('n')].map(Number).filter(e=>e>=0&&e<5));renderNeed();refreshAna();}
+  const sv=(p.get('sv')||'').split(',').map(x=>[...x]).filter(x=>x.length===2);
+  if(sv.length){const S=curS();sv.forEach(([a,b])=>st.saved.add(`${S.h}|${a}|${b}`));persist();
+    $('share-msg').textContent=`공유받은 이름 ${sv.length}개를 보관함에 담았어요. '★ 보관함만 보기'로 모아 볼 수 있어요.`;}
+  return true;
+}
+$('share').addEventListener('click',async()=>{
+  const url=location.origin+location.pathname+'#'+stateToHash();
+  try{history.replaceState(null,'','#'+stateToHash());}catch(e){}
+  if(navigator.share){try{await navigator.share({title:'오행 이름 짓기',url});$('share-msg').textContent='공유했어요.';return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(url);$('share-msg').textContent='링크를 복사했어요. 가족에게 붙여 넣어 보내 보세요.';}
+  catch(e){$('share-msg').textContent='복사가 막혀 있어요. 주소창의 링크를 직접 복사해 주세요.';}
+});
+
+$('btime').disabled=false;
+if(!hashToState() && new URLSearchParams(location.search).get('from')==='saju'){
+  const v=sajuSaved(); if(v) $('load-saju').click();
+}
+showLoadBtn();
+gen();
+</script>
+<script src="../../assets/catalog.js?v=20261212b"></script><script src="../../assets/sitebar.js?v=20261205b"></script><script src="../../assets/related.js?v=20261212c"></script><script src="../../assets/purpose.js?v=20261114b"></script>
+</body>
+</html>
