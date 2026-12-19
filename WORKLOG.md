@@ -1,6 +1,6 @@
 # Derek's Platform 작업 기록
 
-> 마지막 정리: 2026-12-19 (서가 현황 추가)
+> 마지막 정리: 2026-12-19 (게시판 추가)
 > 사이트: https://derekhub.kr (이전 주소 choco1161.github.io)
 > 소스 저장소: `choco1161/project1` (비공개). 이 저장소(`choco1161.github.io`)는 배포본이라 project1 배포가 덮어씁니다. **수정은 항상 project1에서** 해야 합니다.
 
@@ -76,6 +76,20 @@
 - ProfilePage 구조화 데이터와 OG 이미지를 넣었습니다.
 - `/about/` 운영자 절에 링크를 걸었습니다.
 - 이 저장소 작업 브랜치에서 만든 초안입니다. project1 반영은 따로 요청했습니다.
+
+### 2-8. 게시판 (`/board/`) — 12/19 준비
+- 다른 세션에서 만든 `board.html`(Firebase `derekhub-1f999`, 구글 로그인 댓글)을 `board/index.html`로 옮겼습니다.
+  - 사이트 메타(canonical, OG, 애드센스)를 추가하고 하단 개인정보처리방침 링크를 굵게 바꿨습니다.
+- 개인정보처리방침에 Google 로그인으로 저장되는 항목, Firebase 인증·Firestore, jsDelivr를 추가했습니다(시행일 12/19).
+- 남은 순서:
+  1. project1에 반영·배포
+  2. `/board/` 하단 '관리자'로 로그인해 UID 확인
+  3. `OWNER_UID`와 `firestore.rules`에 UID 입력
+  4. Firebase 콘솔에서 규칙 게시
+  5. 다시 배포
+  6. 다른 계정으로 댓글 테스트
+  7. 허브 메인에 게시판 카드 추가
+- 규칙 게시 전에는 "불러오지 못했어요"가 뜨는 게 정상입니다.
 
 ---
 

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>게시판 · Derek's Platform</title>
+<meta name="description" content="Derek이 직접 쓰는 글과 메모를 카테고리·태그로 모아 두는 게시판. 구글 로그인으로 댓글을 남길 수 있어요.">
+<link rel="canonical" href="https://derekhub.kr/board/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Derek's Platform">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="게시판">
+<meta property="og:description" content="Derek이 직접 쓰는 글과 메모를 카테고리·태그로 모아 두는 게시판">
+<meta property="og:url" content="https://derekhub.kr/board/">
+<meta property="og:image" content="https://derekhub.kr/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3485743771802527" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#0b0b0c; --card:#151517; --card2:#1b1b1e; --line:#27272b; --line2:#34343a;
+  --tx:#ededee; --sub:#a1a1a8; --dim:#6f6f77;
+  --tan:#d9a46e; --tan-tx:#1a1208; --yellow:#f6c94c; --yellow-bg:#352e1c;
+  --red:#ff7a70; --blue:#6fb3ff;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--tan)}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* 상단 바 (허브와 동일 구조) */
+.top{display:flex;align-items:center;gap:10px;padding:0 20px;height:46px;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.top .brand{font-weight:800;font-size:15px;color:var(--tx);text-decoration:none;letter-spacing:-.2px}
+.top .crumb{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:14px;margin-right:auto}
+.top .crumb a{color:var(--sub);text-decoration:none}
+.top nav{display:flex;gap:18px;font-size:14px}
+.top nav a{color:var(--sub);text-decoration:none}
+.top nav a:hover{color:var(--tx)}
+@media(max-width:640px){.top nav a:not(:last-child){display:none}}
+
+.wrap{max-width:780px;margin:0 auto;padding:34px 20px 20px}
+.back{display:inline-block;font-size:14px;text-decoration:none;margin-bottom:14px}
+.titlebar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:30px;line-height:1.25;margin:0;font-weight:800;letter-spacing:-.5px}
+.titlebar .count{color:var(--sub);font-size:14px}
+.lead{color:var(--sub);margin:6px 0 20px;font-size:15px}
+
+/* "이 페이지가 답하는 질문" 박스 */
+.purpose{background:var(--yellow-bg);border:1px solid #4a3f22;border-left:4px solid var(--yellow);border-radius:12px;padding:16px 20px;margin-bottom:22px}
+.purpose .eyebrow{color:var(--yellow);font-size:12px;font-weight:700;letter-spacing:.2px}
+.purpose .q{font-size:19px;font-weight:800;margin:2px 0 10px;letter-spacing:-.3px}
+.purpose ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.purpose li{background:var(--card);border-radius:10px;padding:9px 12px;font-size:14px;display:flex;gap:9px;align-items:flex-start}
+.purpose li b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--yellow);color:#241b00;font-size:12px;display:grid;place-items:center;margin-top:2px}
+
+/* 툴바 / 검색 / 칩 */
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.search{flex:1;position:relative}
+.search input{padding-right:40px}
+.search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:1px solid var(--line2);border-radius:6px;padding:0 7px;font-size:12px;color:var(--sub);background:var(--card2);pointer-events:none}
+input[type=text],select,textarea{width:100%;font:inherit;font-size:15px;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px;outline:none}
+input[type=text]:focus,select:focus,textarea:focus{border-color:var(--tan)}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:4px 13px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--sub);font-size:13px}
+.chip.on{background:var(--tan);border-color:var(--tan);color:var(--tan-tx);font-weight:700}
+
+/* 버튼 */
+.btn{display:inline-block;border:1px solid var(--line2);background:var(--card);color:var(--tx);padding:8px 15px;border-radius:10px;font-size:14px;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--tan)}
+.btn.pri{background:var(--tan);border-color:var(--tan);color:var(--tan-tx);font-weight:800}
+.btn.danger{color:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* 목록 (Top10 행 스타일) */
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:12px;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--tx)}
+.row:hover{border-color:var(--tan);background:var(--card2)}
+.pill{flex:none;font-size:12px;font-weight:700;padding:1px 10px;border-radius:99px;border:1px solid #6a5a3a;color:var(--tan);background:rgba(217,164,110,.08)}
+.row .mid{flex:1;min-width:0}
+.row .ttl{font-weight:700;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .sub{display:block;color:var(--sub);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .date{flex:none;color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.row{flex-wrap:wrap}.row .date{order:3}}
+.empty{color:var(--sub);padding:28px 4px;border-bottom:1px solid var(--line)}
+
+/* 글 상세 */
+.post .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--sub);font-size:14px;margin:8px 0 6px}
+.tag{font-size:12px;padding:1px 9px;border-radius:99px;background:var(--card2);color:var(--sub);border:1px solid var(--line)}
+.hr{height:2px;background:var(--yellow);margin:16px 0 22px;border:0;border-radius:2px;opacity:.9}
+.md{font-size:16px}
+.md h1,.md h2,.md h3{letter-spacing:-.3px;line-height:1.35}
+.md h2{font-size:22px;margin:30px 0 10px}.md h3{font-size:18px;margin:24px 0 8px}
+.md p{margin:10px 0}.md img{max-width:100%;border-radius:10px}
+.md pre{background:var(--card);border:1px solid var(--line);padding:14px;border-radius:10px;overflow:auto;font-size:14px}
+.md code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:.9em}.md pre code{background:none;padding:0}
+.md blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--yellow);background:var(--card);border-radius:0 10px 10px 0;color:var(--sub)}
+.md table{border-collapse:collapse;width:100%;font-size:14px}.md th,.md td{border:1px solid var(--line);padding:7px 11px;text-align:left}.md th{background:var(--card)}
+.md hr{border:0;border-top:1px solid var(--line)}
+.pager{display:flex;gap:8px;margin-top:34px;justify-content:space-between}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* 댓글 */
+.cmts{margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
+.cmts h2{font-size:19px;margin:0 0 14px;letter-spacing:-.3px}
+.cmts h2 small{color:var(--tan);font-size:16px;margin-left:4px}
+.cform{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.cform textarea{min-height:92px;font-family:inherit;font-size:15px;line-height:1.6;background:var(--bg)}
+.cform .cbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--sub)}
+.cform .cbar button.link{background:none;border:0;padding:0;color:var(--dim);font-size:13px;text-decoration:underline}
+.clogin{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--sub)}
+.cnote{color:var(--sub);font-size:14px;padding:8px 2px 14px}
+.cmt{display:flex;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.cmt .av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--sub);overflow:hidden}
+.cmt .av img{width:100%;height:100%;object-fit:cover}
+.cmt .cb{flex:1;min-width:0}
+.cmt .ch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.cmt .cn{color:var(--tx);font-weight:700;font-size:14px}
+.cmt .badge{font-size:11px;font-weight:800;padding:0 8px;border-radius:99px;background:var(--tan);color:var(--tan-tx)}
+.cmt .cdel{margin-left:auto;background:none;border:0;padding:0;color:var(--dim);font-size:12px;text-decoration:underline}
+.cmt .cdel:hover{color:var(--red)}
+.cmt .ct{white-space:pre-wrap;word-break:break-word;font-size:15px;margin-top:3px}
+.cmt.mine .av{border-color:var(--tan)}
+
+/* 편집기 */
+.form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.form label.l{display:block;font-size:13px;color:var(--sub);margin:14px 0 5px}
+.form label.l:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.form textarea{min-height:340px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.6}
+.chks{display:flex;gap:20px;flex-wrap:wrap}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:14px;color:var(--sub)}
+.preview{border:1px dashed var(--line2);border-radius:10px;padding:6px 16px;min-height:60px}
+
+.notice{background:var(--yellow-bg);border:1px solid #4a3f22;border-left:4px solid var(--yellow);color:#f0e2b4;border-radius:10px;padding:11px 16px;margin-bottom:16px;font-size:14px;word-break:break-all}
+.notice code{color:var(--yellow);font-weight:700}
+
+footer{max-width:780px;margin:30px auto 0;padding:22px 20px 50px;border-top:1px solid var(--line);color:var(--sub);font-size:13px}
+footer p{margin:0 0 8px}
+footer nav a{color:var(--sub);font-size:12px}
+footer button{background:none;border:0;padding:0;color:var(--dim);font-size:12px;text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="brand" href="https://derekhub.kr/">Derek's Platform</a>
+  <div class="crumb"><span>›</span><a href="#/">📝 게시판</a></div>
+  <nav>
+    <a href="https://derekhub.kr/industry/finance/">금융·투자</a>
+    <a href="https://derekhub.kr/industry/realestate/">부동산</a>
+    <a href="https://derekhub.kr/industry/life/">생활·트렌드</a>
+    <a href="https://derekhub.kr/#pages">모든 페이지</a>
+  </nav>
+</div>
+
+<div class="wrap">
+  <div id="notice"></div>
+  <main id="view"><div class="empty">불러오는 중…</div></main>
+</div>
+
+<footer>
+  <p>© 2026 Derek's Platform. All rights reserved.</p>
+  <nav>
+    <a href="https://derekhub.kr/about/">사이트 소개</a> ·
+    <a href="https://derekhub.kr/privacy/"><b>개인정보처리방침</b></a> ·
+    <a href="https://derekhub.kr/contact/">문의하기</a> ·
+    <a href="https://derekhub.kr/guestbook/">방명록</a> ·
+    <span id="adm"></span>
+  </nav>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* ===== 설정 (SETUP.md 참고) ===== */
+const firebaseConfig = {
+  apiKey: "AIzaSyBLHh84w25Nn8gYAA81REowgJ7V9Y5Ibjs",
+  authDomain: "derekhub-1f999.firebaseapp.com",
+  projectId: "derekhub-1f999",
+  appId: "1:992503895494:web:aa53980ed3260ae1bc4ec7"
+};
+const OWNER_UID = "";   // 첫 로그인 후 화면에 표시되는 내 UID를 여기에 붙여넣기
+const COL = "posts";
+const CMT = "comments"; // 댓글은 posts/{글ID}/comments 하위 컬렉션에 저장
+const CMT_MAX = 1000;   // 댓글 최대 글자 수 (firestore.rules와 같은 값)
+
+// 목록 화면 상단 안내 문구 (허브의 "이 페이지가 답하는 질문" 형식) — 자유롭게 수정
+const PAGE_TITLE = "게시판";
+const PAGE_LEAD  = "Derek이 직접 쓰는 글을 차곡차곡 모아둡니다";
+const PURPOSE = {
+  q: "Derek은 요즘 어떤 생각을 하고 있을까?",
+  points: ["직접 쓴 글과 메모", "카테고리·태그로 모아보기", "글마다 댓글로 의견 나누기"]
+};
+/* ================================= */
+
+const configured = !String(firebaseConfig.apiKey).startsWith("YOUR_");
+let db, auth;
+if (configured) {
+  const app = initializeApp(firebaseConfig);
+  db = getFirestore(app);
+  auth = getAuth(app);
+}
+
+const $ = s => document.querySelector(s);
+const view = $('#view');
+let user = null, posts = null, filterCat = '', search = '';
+const isOwner = () => !!user && !!OWNER_UID && user.uid === OWNER_UID;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ms = t => (t && t.toMillis) ? t.toMillis() : 0;
+const p2 = n => String(n).padStart(2, '0');
+const fmtShort = t => { const d = t?.toDate?.(); return d ? `${String(d.getFullYear()).slice(2)}.${p2(d.getMonth()+1)}.${p2(d.getDate())}` : ''; };
+const fmtLong = t => { const d = t?.toDate?.(); return d ? `${d.getFullYear()}.${p2(d.getMonth()+1)}.${p2(d.getDate())}` : ''; };
+const fmtTime = t => { const d = t?.toDate?.(); return d ? `${fmtLong(t)} ${p2(d.getHours())}:${p2(d.getMinutes())}` : '방금'; };
+const iso = t => t?.toDate?.().toISOString() || null;
+const md = s => DOMPurify.sanitize(marked.parse(s || '', {breaks:true}));
+const plain = s => String(s || '').replace(/[#>*`_\-\[\]\(\)!]/g, '').replace(/\s+/g, ' ').trim().slice(0, 120);
+const cmtCol = pid => collection(db, COL, pid, CMT);
+const commentsOpen = p => isOwner() || (p.visibility === 'public' && p.allowComments !== false);
+
+async function login() {
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) { if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') alert('로그인 실패: ' + e.code); }
+}
+
+/* ---------- 데이터 ---------- */
+async function loadPosts(force) {
+  if (posts && !force) return posts;
+  const q = isOwner()
+    ? query(collection(db, COL), orderBy('createdAt', 'desc'))
+    : query(collection(db, COL), where('visibility', '==', 'public'));
+  const snap = await getDocs(q);
+  posts = snap.docs.map(d => ({id: d.id, ...d.data()}));
+  posts.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || ms(b.createdAt) - ms(a.createdAt));
+  return posts;
+}
+async function loadComments(pid) {
+  const snap = await getDocs(query(cmtCol(pid), orderBy('createdAt', 'asc')));
+  return snap.docs.map(d => ({id: d.id, ...d.data()}));
+}
+
+/* ---------- 공통 영역 (알림 / 푸터 관리자 링크) ---------- */
+function renderChrome() {
+  const n = $('#notice');
+  if (!configured) {
+    n.innerHTML = `<div class="notice">Firebase 설정 전입니다. 이 파일 상단의 <code>firebaseConfig</code>를 채워주세요 (SETUP.md 참고).</div>`;
+  } else if (user && !OWNER_UID) {
+    n.innerHTML = `<div class="notice">관리자 설정 필요 — 내 UID: <code>${esc(user.uid)}</code><br>이 값을 board.html의 <code>OWNER_UID</code>와 firestore.rules의 <code>PASTE_YOUR_UID_HERE</code> 두 곳에 넣고 다시 배포하세요.</div>`;
+  } else n.innerHTML = '';   // 일반 방문자(댓글 작성자)가 로그인해도 배너는 띄우지 않음
+
+  const adm = $('#adm');
+  if (!configured) { adm.innerHTML = ''; return; }
+  adm.innerHTML = user ? `<button id="bOut">로그아웃</button>` : `<button id="bIn">관리자</button>`;
+  $('#bIn')?.addEventListener('click', login);
+  $('#bOut')?.addEventListener('click', () => signOut(auth));
+}
+
+/* ---------- 화면: 목록 ---------- */
+const rowHtml = p => `
+  <a class="row" href="#/p/${p.id}">
+    <span class="pill">${esc(p.category || '미분류')}</span>
+    <span class="mid">
+      <span class="ttl">${p.pinned ? '📌 ' : ''}${p.visibility === 'private' ? '🔒 ' : ''}${esc(p.title)}</span>
+      <span class="sub">${esc(plain(p.body))}</span>
+    </span>
+    <span class="date">${fmtShort(p.createdAt)}</span>
+  </a>`;
+
+function filtered() {
+  const kw = search.trim().toLowerCase();
+  return posts.filter(p =>
+    (!filterCat || p.category === filterCat) &&
+    (!kw || (p.title + ' ' + p.body + ' ' + (p.tags || []).join(' ')).toLowerCase().includes(kw)));
+}
+function paintList() {
+  const shown = filtered();
+  $('#list').innerHTML = shown.length ? shown.map(rowHtml).join('') :
+    `<div class="empty">${posts.length ? '조건에 맞는 글이 없어요.' : '아직 올라온 글이 없어요.'}</div>`;
+  $('#cnt').textContent = `총 ${shown.length}개`;
+}
+
+async function renderList() {
+  document.title = PAGE_TITLE + " · Derek's Platform";
+  view.innerHTML = `<div class="empty">불러오는 중…</div>`;
+  try { await loadPosts(); } catch (e) { return fail(e); }
+  const cats = [...new Set(posts.map(p => p.category).filter(Boolean))].sort();
+
+  view.innerHTML = `
+    <div class="titlebar"><h1>${esc(PAGE_TITLE)}</h1><span class="count" id="cnt"></span></div>
+    <p class="lead">${esc(PAGE_LEAD)}</p>
+    <section class="purpose">
+      <div class="eyebrow">이 페이지가 답하는 질문</div>
+      <div class="q">${esc(PURPOSE.q)}</div>
+      <ol>${PURPOSE.points.map((t, i) => `<li><b>${i + 1}</b>${esc(t)}</li>`).join('')}</ol>
+    </section>
+    <div class="toolbar">
+      <div class="search"><input type="text" id="qs" placeholder="예: 러닝, 환율, 메모" value="${esc(search)}"><kbd>/</kbd></div>
+      ${isOwner() ? `<a class="btn pri" href="#/new">＋ 새 글</a><button class="btn" id="bExport">백업</button>` : ''}
+    </div>
+    ${cats.length ? `<div class="chips"><button class="chip ${filterCat ? '' : 'on'}" data-c="">전체</button>${cats.map(c => `<button class="chip ${filterCat === c ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
+    <div class="list" id="list"></div>`;
+  paintList();
+
+  const qs = $('#qs');
+  qs.addEventListener('input', () => { search = qs.value; paintList(); });
+  view.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { filterCat = c.dataset.c; renderList(); }));
+  $('#bExport')?.addEventListener('click', exportJson);
+}
+
+/* ---------- 화면: 상세 ---------- */
+async function renderPost(id, keep) {
+  if (!keep) view.innerHTML = `<div class="empty">불러오는 중…</div>`;
+  let p;
+  try {
+    const s = await getDoc(doc(db, COL, id));
+    if (!s.exists()) throw {code: 'not-found'};
+    p = {id: s.id, ...s.data()};
+  } catch (e) {
+    view.innerHTML = `<a class="back" href="#/">← 목록으로</a><div class="empty">글이 없거나 비공개예요.</div>`;
+    return;
+  }
+  document.title = p.title + " · Derek's Platform";
+  let prev = null, next = null;
+  try {
+    const list = await loadPosts();
+    const i = list.findIndex(x => x.id === id);
+    if (i >= 0) { next = list[i - 1] || null; prev = list[i + 1] || null; }
+  } catch (e) {}
+  const edited = ms(p.updatedAt) > ms(p.createdAt) + 60000;
+
+  view.innerHTML = `
+    <a class="back" href="#/">← 목록으로</a>
+    <article class="post">
+      <h1>${p.pinned ? '📌 ' : ''}${p.visibility === 'private' ? '🔒 ' : ''}${esc(p.title)}</h1>
+      <div class="meta">
+        <span class="pill">${esc(p.category || '미분류')}</span>
+        <span>${fmtLong(p.createdAt)}${edited ? ' · 수정 ' + fmtLong(p.updatedAt) : ''}</span>
+        ${(p.tags || []).map(t => `<span class="tag">#${esc(t)}</span>`).join('')}
+      </div>
+      <hr class="hr">
+      <div class="md">${md(p.body)}</div>
+      ${isOwner() ? `<div class="actions" style="margin-top:28px"><a class="btn" href="#/edit/${p.id}">수정</a><button class="btn danger" id="bDel">삭제</button></div>` : ''}
+      <section class="cmts" id="cmts"><h2>댓글</h2><div class="cnote">불러오는 중…</div></section>
+      <div class="pager">
+        ${prev ? `<a class="btn" href="#/p/${prev.id}">← 이전 글</a>` : '<span></span>'}
+        ${next ? `<a class="btn" href="#/p/${next.id}">다음 글 →</a>` : '<span></span>'}
+      </div>
+    </article>`;
+  $('#bDel')?.addEventListener('click', async () => {
+    if (!confirm('이 글과 달린 댓글을 모두 삭제할까요? 되돌릴 수 없어요.')) return;
+    try {
+      // Firestore는 하위 컬렉션을 자동으로 지우지 않으므로 댓글부터 삭제
+      const cs = await getDocs(cmtCol(p.id));
+      await Promise.all(cs.docs.map(d => deleteDoc(d.ref)));
+      await deleteDoc(doc(db, COL, p.id));
+      posts = null; location.hash = '#/';
+    } catch (e) { alert('삭제 실패: ' + e.code); }
+  });
+  renderComments(p);
+}
+
+/* ---------- 댓글 ---------- */
+function cmtHtml(c) {
+  const mine = !!user && c.uid === user.uid;
+  const byOwner = !!OWNER_UID && c.uid === OWNER_UID;
+  const name = c.name || '익명';
+  const photo = typeof c.photo === 'string' && c.photo.startsWith('https://') ? c.photo : '';
+  return `
+    <div class="cmt${mine ? ' mine' : ''}">
+      <div class="av">${photo ? `<img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : esc(name.slice(0, 1))}</div>
+      <div class="cb">
+        <div class="ch">
+          <span class="cn">${esc(name)}</span>${byOwner ? '<span class="badge">작성자</span>' : ''}
+          <span>${fmtTime(c.createdAt)}</span>
+          ${(mine || isOwner()) ? `<button class="cdel" data-id="${esc(c.id)}">삭제</button>` : ''}
+        </div>
+        <div class="ct">${esc(c.body)}</div>
+      </div>
+    </div>`;
+}
+
+async function renderComments(p) {
+  const box = $('#cmts');
+  if (!box) return;
+  let list;
+  try { list = await loadComments(p.id); }
+  catch (e) { box.innerHTML = `<h2>댓글</h2><div class="cnote">댓글을 불러오지 못했어요 (${esc(e.code || e.message)}).</div>`; return; }
+  if (!document.body.contains(box)) return;   // 그 사이 다른 화면으로 이동한 경우
+
+  const open = commentsOpen(p);
+  let form;
+  if (!open) form = `<div class="cnote">${p.visibility === 'private' ? '비공개 글에는 댓글을 달 수 없어요.' : '댓글이 닫힌 글이에요.'}</div>`;
+  else if (!user) form = `<div class="cform clogin"><span>구글 계정으로 로그인하면 댓글을 남길 수 있어요.</span><button class="btn" id="cLogin">구글로 로그인</button></div>`;
+  else form = `
+    <div class="cform">
+      <textarea id="cBody" maxlength="${CMT_MAX}" placeholder="댓글을 남겨주세요. 욕설·광고는 삭제될 수 있어요."></textarea>
+      <div class="cbar">
+        <span>${esc(user.displayName || '익명')}(으)로 작성 · <span id="cLen">0</span>/${CMT_MAX} · <button class="link" id="cOut">로그아웃</button></span>
+        <button class="btn pri" id="cSend">등록</button>
+      </div>
+    </div>`;
+
+  box.innerHTML = `<h2>댓글<small>${list.length}</small></h2>${form}
+    ${list.length ? list.map(cmtHtml).join('') : (open ? '<div class="cnote">첫 댓글을 남겨보세요.</div>' : '')}`;
+
+  $('#cLogin')?.addEventListener('click', login);
+  $('#cOut')?.addEventListener('click', () => signOut(auth));
+  const ta = $('#cBody');
+  ta?.addEventListener('input', () => { $('#cLen').textContent = ta.value.length; });
+  $('#cSend')?.addEventListener('click', async () => {
+    const body = ta.value.trim();
+    if (!body) return ta.focus();
+    const btn = $('#cSend'); btn.disabled = true; btn.textContent = '등록 중…';
+    const data = { uid: user.uid, name: (user.displayName || '익명').slice(0, 40), body: body.slice(0, CMT_MAX), createdAt: serverTimestamp() };
+    if (user.photoURL && user.photoURL.startsWith('https://') && user.photoURL.length <= 500) data.photo = user.photoURL;
+    try { await addDoc(cmtCol(p.id), data); renderComments(p); }
+    catch (e) { alert('댓글 등록 실패: ' + (e.code || e.message)); btn.disabled = false; btn.textContent = '등록'; }
+  });
+  box.querySelectorAll('.cdel').forEach(b => b.addEventListener('click', async () => {
+    if (!confirm('이 댓글을 삭제할까요?')) return;
+    try { await deleteDoc(doc(db, COL, p.id, CMT, b.dataset.id)); renderComments(p); }
+    catch (e) { alert('삭제 실패: ' + e.code); }
+  }));
+}
+
+/* ---------- 화면: 작성/수정 ---------- */
+async function renderEditor(id) {
+  if (!isOwner()) { view.innerHTML = `<a class="back" href="#/">← 목록으로</a><div class="empty">관리자 로그인이 필요해요.</div>`; return; }
+  let p = {title: '', category: '', tags: [], body: '', visibility: 'private', pinned: false, allowComments: true};
+  if (id) {
+    try { const s = await getDoc(doc(db, COL, id)); if (s.exists()) p = {id: s.id, ...s.data()}; } catch (e) { return fail(e); }
+  }
+  let cats = [];
+  try { cats = [...new Set((await loadPosts()).map(x => x.category).filter(Boolean))]; } catch (e) {}
+  view.innerHTML = `
+    <a class="back" href="${id ? '#/p/' + id : '#/'}">← ${id ? '글로' : '목록으로'}</a>
+    <h1>${id ? '글 수정' : '새 글 쓰기'}</h1>
+    <p class="lead">마크다운으로 쓸 수 있어요. 새 글은 기본이 비공개예요.</p>
+    <div class="form">
+      <label class="l">제목</label><input type="text" id="fTitle" value="${esc(p.title)}">
+      <div class="grid">
+        <div><label class="l">카테고리</label><input type="text" id="fCat" list="cats" value="${esc(p.category)}"><datalist id="cats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist></div>
+        <div><label class="l">태그 (쉼표로 구분)</label><input type="text" id="fTags" value="${esc((p.tags || []).join(', '))}"></div>
+        <div><label class="l">공개 여부</label><select id="fVis"><option value="private" ${p.visibility === 'private' ? 'selected' : ''}>🔒 비공개 (나만)</option><option value="public" ${p.visibility === 'public' ? 'selected' : ''}>공개</option></select></div>
+      </div>
+      <div class="chks">
+        <label class="chk"><input type="checkbox" id="fPin" ${p.pinned ? 'checked' : ''}> 목록 맨 위에 고정</label>
+        <label class="chk"><input type="checkbox" id="fCmt" ${p.allowComments !== false ? 'checked' : ''}> 댓글 허용</label>
+      </div>
+      <label class="l">본문</label><textarea id="fBody">${esc(p.body)}</textarea>
+      <label class="l">미리보기</label><div class="preview md" id="prev"></div>
+      <div class="actions" style="margin-top:18px"><button class="btn pri" id="bSave">저장</button><a class="btn" href="${id ? '#/p/' + id : '#/'}">취소</a></div>
+    </div>`;
+  const body = $('#fBody'), prev = $('#prev');
+  const upd = () => { prev.innerHTML = md(body.value); };
+  body.addEventListener('input', upd); upd();
+  $('#bSave').addEventListener('click', async () => {
+    const title = $('#fTitle').value.trim();
+    if (!title) return alert('제목을 입력하세요.');
+    const data = {
+      title,
+      category: $('#fCat').value.trim(),
+      tags: $('#fTags').value.split(',').map(t => t.trim()).filter(Boolean),
+      body: body.value,
+      visibility: $('#fVis').value,
+      pinned: $('#fPin').checked,
+      allowComments: $('#fCmt').checked,
+      updatedAt: serverTimestamp()
+    };
+    const btn = $('#bSave'); btn.disabled = true; btn.textContent = '저장 중…';
+    try {
+      let pid = id;
+      if (id) await updateDoc(doc(db, COL, id), data);
+      else pid = (await addDoc(collection(db, COL), {...data, createdAt: serverTimestamp()})).id;
+      posts = null; location.hash = '#/p/' + pid;
+    } catch (e) { alert('저장 실패: ' + (e.code || e.message)); btn.disabled = false; btn.textContent = '저장'; }
+  });
+}
+
+/* ---------- 백업 (글 + 댓글) ---------- */
+async function exportJson() {
+  try {
+    const list = await loadPosts(true);
+    const out = await Promise.all(list.map(async p => {
+      let comments = [];
+      try { comments = (await loadComments(p.id)).map(c => ({...c, createdAt: iso(c.createdAt)})); } catch (e) {}
+      return {...p, createdAt: iso(p.createdAt), updatedAt: iso(p.updatedAt), comments};
+    }));
+    const blob = new Blob([JSON.stringify(out, null, 2)], {type: 'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'board-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click(); URL.revokeObjectURL(a.href);
+  } catch (e) { alert('백업 실패: ' + (e.code || e.message)); }
+}
+
+/* ---------- 라우터 ---------- */
+function fail(e) {
+  view.innerHTML = `<div class="empty">불러오지 못했어요 (${esc(e.code || e.message)}). 보안 규칙·설정을 확인하세요.</div>`;
+}
+function route(keep) {
+  if (!keep) window.scrollTo(0, 0);
+  if (!configured) { view.innerHTML = ''; return; }
+  const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
+  if (a === 'p' && b) return renderPost(b, keep);
+  if (a === 'new') return renderEditor(null);
+  if (a === 'edit' && b) return renderEditor(b);
+  return renderList();
+}
+window.addEventListener('hashchange', () => route(false));
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { const q = $('#qs'); if (q) { e.preventDefault(); q.focus(); } }
+});
+renderChrome();
+if (configured) {
+  let first = true;
+  // 댓글 쓰려고 로그인/로그아웃할 때는 스크롤 위치를 유지
+  onAuthStateChanged(auth, u => { user = u; posts = null; renderChrome(); route(!first); first = false; });
+} else route();
+</script>
+</body>
+</html>
