@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noai, noimageai">
+<title>2027 마라톤 대회 일정 — 전국 대회·트레일·세계 메이저와 대회별 훈련 계획 · Derek's Platform</title>
+<meta name="description" content="2027 전국 마라톤·트레일·울트라 대회 120여 개와 세계 7대 메이저를 월·지역·종목으로 찾고, 대회별 기후·훈련 블록·대회 주 일정·접수기간과 공식 접수 링크까지 확인.">
+<meta name="keywords" content="2027마라톤,마라톤대회일정,서울마라톤,춘천마라톤,JTBC마라톤,트레일러닝,마라톤훈련,세계마라톤메이저">
+<link rel="canonical" href="https://derekhub.kr/running/marathon-2027/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Derek's Platform">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 마라톤 대회 일정 — 전국 대회·트레일·세계 메이저와 대회별 훈련 계획">
+<meta property="og:description" content="2027 전국 마라톤·트레일·울트라 대회 120여 개와 세계 7대 메이저를 월·지역·종목으로 찾고, 대회별 기후·훈련 블록·대회 주 일정·접수기간과 공식 접수 링크까지 확인.">
+<meta property="og:url" content="https://derekhub.kr/running/marathon-2027/">
+<meta property="og:image" content="https://derekhub.kr/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3485743771802527" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: 시즌 레인(트랙) → 대회 배번 카드 → 선택 대회 상세(대회 주 일정·훈련 블록) → 풀코스 목록 */
+:root{
+  --bg:#F4F4F1; --surface:#FFFFFF; --ink:#1A1D1F; --muted:#636A6E; --line:#DEDFDA;
+  --track:#C8492B; --trackSoft:#F6E3DC; --lane:#EDEDE8;
+  --a:#C8492B; --b:#2B6CB0; --c:#3E8E5E; --f:#8A7F72; --w:#B7791F; --t:#7B5EA7;
+  --warn:#B7791F; --chip:#EFEFEA;
+  --f-display:"Do Hyeon","IBM Plex Sans KR",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121415; --surface:#1B1E20; --ink:#E9EAE6; --muted:#9BA1A4; --line:#2E3235;
+  --track:#EE7652; --trackSoft:#3A231C; --lane:#24282A;
+  --a:#EE7652; --b:#6AA6E8; --c:#6CC28E; --f:#B3A898; --w:#E0A84A; --t:#B39DDB; --warn:#E0A84A; --chip:#262A2C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121415; --surface:#1B1E20; --ink:#E9EAE6; --muted:#9BA1A4; --line:#2E3235;
+  --track:#EE7652; --trackSoft:#3A231C; --lane:#24282A;
+  --a:#EE7652; --b:#6AA6E8; --c:#6CC28E; --f:#B3A898; --w:#E0A84A; --t:#B39DDB; --warn:#E0A84A; --chip:#262A2C; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5.5vw,44px);line-height:1.1}
+h2{font-size:24px} h3{font-size:19px}
+p{margin:0}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)} .small{font-size:13px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+header{display:flex;flex-direction:column;gap:10px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--muted);font-weight:500;white-space:nowrap}
+.p-A{--pc:var(--a)}.p-B{--pc:var(--b)}.p-C{--pc:var(--c)}.p-F{--pc:var(--f)}.p-W{--pc:var(--w)}.p-O{--pc:var(--w)}
+.tag.pri{background:color-mix(in srgb,var(--pc) 16%,transparent);color:var(--pc)}
+.tag.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+
+/* season lanes */
+.lanes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;overflow-x:auto}
+.lanes-inner{min-width:640px;display:flex;flex-direction:column;gap:6px}
+.lane{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px}
+.lane .ln{font-size:12px;color:var(--muted)}
+.lane .bar{position:relative;height:28px;background:var(--lane);border-radius:14px}
+.trip{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--muted) 22%,transparent) 0 4px,transparent 4px 8px);border-radius:4px}
+.dot{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--pc);border:2px solid var(--surface);cursor:pointer;padding:0}
+.dot.est{background:var(--surface);border:2.5px solid var(--pc)}
+.dot.sel{box-shadow:0 0 0 3px var(--ink)}
+.dot:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.dot .lb{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-size:11px;white-space:nowrap;color:var(--ink);pointer-events:none}
+.dot .lb.dn{top:auto;bottom:-18px}
+.lane-O .bar{margin-block:16px 18px}
+.lane-A .bar,.lane-W .bar{margin-top:14px}
+.ticks{display:grid;grid-template-columns:76px 1fr;gap:8px}
+.ticks .row{position:relative;height:16px;font-size:11px;color:var(--muted)}
+.ticks .row span{position:absolute;transform:translateX(-2px)}
+.todayline{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.5}
+
+/* filter + bibs */
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--track);outline-offset:2px}
+.bibs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.bib{text-align:left;border-radius:10px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);background:var(--surface);position:relative;overflow:hidden;min-width:0}
+.bib::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--pc)}
+.bib.est::before{background:repeating-linear-gradient(180deg,var(--pc) 0 6px,transparent 6px 10px)}
+.bib.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.bib .top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.bib .dt{font-family:var(--f-display);font-size:24px;line-height:1}
+.bib .dd{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.bib .nm{font-weight:700;font-size:14px;line-height:1.35}
+.bib .sub{font-size:12px;color:var(--muted)}
+
+/* detail */
+.detail{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:18px}
+.dhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
+.bigdate{background:var(--pc);color:#fff;border-radius:10px;padding:10px 14px;text-align:center;min-width:96px}
+.bigdate b{display:block;font-family:var(--f-display);font-weight:400;font-size:36px;line-height:1}
+.bigdate span{font-size:12px;opacity:.9}
+@media (max-width:520px){.dhead{grid-template-columns:1fr}.bigdate{display:flex;gap:10px;align-items:baseline;justify-content:flex-start;min-width:0}}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.box h4{margin:0;font-size:13px;color:var(--muted);font-weight:500;letter-spacing:.04em}
+.box.clim{background:var(--trackSoft);border-color:transparent}
+.rw{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rw li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rw li:last-child{border-bottom:0}
+.rw .k{font-family:var(--f-mono);font-size:12.5px;color:var(--pc);font-weight:600}
+.paces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.paces{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pace{background:var(--chip);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column}
+.pace b{font-family:var(--f-mono);font-size:17px}
+.pace span{font-size:11.5px;color:var(--muted)}
+.inputs{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px}
+input[type=text],input[type=number]{font:inherit;font-family:var(--f-mono);width:96px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:680px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:12.5px;white-space:nowrap;background:var(--surface)}
+tr:last-child td{border-bottom:0}
+tr.past td{color:var(--muted);opacity:.65}
+tr.now td{background:color-mix(in srgb,var(--track) 10%,transparent)}
+tr.raceweek td{font-weight:700}
+.ph{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:4px;background:var(--chip)}
+.ph.피크{background:color-mix(in srgb,var(--a) 18%,transparent);color:var(--a)}
+.ph.빌드{background:color-mix(in srgb,var(--b) 16%,transparent);color:var(--b)}
+.ph.테이퍼{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.p-L{--pc:var(--f)}
+.p-T{--pc:var(--t)}
+.dot.rg{width:13px;height:13px;margin:-6.5px 0 0 -6.5px;opacity:.75}
+.lane-T .bar,.lane-C .bar{height:24px}
+.listbox{max-height:min(70vh,720px);overflow:auto;overscroll-behavior:contain}
+.listbox thead th{position:sticky;top:0;z-index:2;box-shadow:0 1px 0 var(--line)}
+#alllist tr.exp td{background:var(--surface);border-bottom:2px solid var(--track);padding:14px 16px}
+.qd{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;font-size:13.5px}
+.qd .rw li{grid-template-columns:56px minmax(0,1fr);font-size:13px;padding:4px 0}
+.qd h4{margin:0 0 4px;font-size:12.5px;color:var(--muted);font-weight:500}
+.qd .full{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+a.lk{display:inline-block;text-decoration:none;font-size:13.5px;font-weight:500;padding:6px 14px;border-radius:999px;background:var(--ink);color:var(--bg)}
+a.lk.sub{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+a.lk:hover{opacity:.85}
+a.ext{font-size:12px;color:var(--b);text-decoration:none;white-space:nowrap}
+a.ext.sub{color:var(--muted)}
+a.ext:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--track);outline-offset:2px}
+.lf{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13.5px}
+select{font:inherit;font-size:13.5px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+#alllist tr.row{cursor:pointer}
+#alllist tr.row:hover td{background:var(--chip)}
+#alllist tr.row.sel td{background:color-mix(in srgb,var(--track) 12%,transparent)}
+#alllist tr.mh td{background:var(--bg);font-family:var(--f-display);font-size:17px;color:var(--ink);padding-top:12px}
+.fit{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.fit.g{background:var(--c)}.fit.y{background:var(--warn)}.fit.r{background:var(--a)}.fit.n{background:var(--muted)}
+.dk{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;background:var(--chip);margin:0 3px 2px 0;white-space:nowrap}
+.dk.full{background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--a);font-weight:600}
+.dk.half{background:color-mix(in srgb,var(--b) 16%,transparent);color:var(--b)}
+.callout{border-left:4px solid var(--warn);background:var(--surface);border-radius:8px;padding:12px 14px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+footer.site-foot{max-width:1180px;margin:8px auto 0;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+footer.site-foot a{color:inherit}
+</style>
+<link rel="alternate" type="application/rss+xml" title="Derek's Platform" href="/rss.xml">
+</head>
+<body><!-- derekhub 업데이트: 아래 JSON의 races 배열만 고치면 됩니다.
+     priority: A(메인) B(서브) C(훈련) F(재미런) W(공지 대기 후보) O(해외)
+     plan: "full16" | "half10" | null,  confirmed: 공식 등록 여부 -->
+<script type="application/json" id="race-data">
+{
+  "asOf":"2026-12-15",
+  "source":"마라톤온라인(marathon.pe.kr) 일정 · 2026-12-15 조회",
+  "trips":[
+    {"name":"설 연휴","start":"2027-02-06","end":"2027-02-09"},
+    {"name":"5월 연휴","start":"2027-05-01","end":"2027-05-05"},
+    {"name":"5/13 연휴","start":"2027-05-13","end":"2027-05-16"},
+    {"name":"여름 여행","start":"2027-08-14","end":"2027-08-22"},
+    {"name":"추석 해외","start":"2027-09-11","end":"2027-09-19"},
+    {"name":"연말","start":"2027-12-25","end":"2027-12-31"}
+  ],
+  "races":[
+    {"id":"sunrise","name":"제11회 새해일출런","date":"2027-01-01","region":"서울","venue":"신정교 하부 육상트랙구장","dist":"하프·10K·5K","priority":"F","plan":null,"confirmed":true,
+     "climate":"📌 1월 1일 아침 -8~-2℃, 일출 07:45경. 안양천변 체감온도 5℃ 이상 낮음",
+     "strategy":"5K·10K 재미런. 기록 욕심 없이 해맞이 이벤트로.","gear":"얇은 레이어 3겹, 장갑·귀마개·넥워머, 출발 직전까지 겉옷"},
+    {"id":"naked","name":"제19회 전국새해알몸마라톤","date":"2027-01-03","region":"대구","venue":"수성구 미술관로","dist":"10K·5K","priority":"F","plan":null,"confirmed":true,
+     "climate":"📌 대구 1월 초 아침 -4~0℃, 건조·맑음",
+     "strategy":"상의 탈의 이벤트 — 저체온 주의. 서울마라톤 훈련 가치는 낮음.","gear":"대회 직후 바로 입을 마른 옷·담요"},
+    {"id":"geumsan","name":"전마협 새해 동계 마라톤","date":"2027-01-10","region":"충남 금산","venue":"금산 인삼 엑스포광장 주차장","time":"09:00","dist":"하프·10K·5K","priority":"C","plan":null,"confirmed":true,"target":"seoul",
+     "climate":"📌 내륙 분지, 9시 출발 시 -5~0℃. 그늘 결빙 구간",
+     "strategy":"서울마라톤 10주 전. 하프를 MP+10초로 달리는 페이스 점검. 마지막 5km만 MP.","gear":"롱슬리브+조끼, 장갑. 결빙 대비 접지 좋은 신발"},
+    {"id":"hwaseong32","name":"2027 동계훈련마라톤 (32km)","date":"2027-01-30","region":"경기 화성","venue":"궁평항 일원","dist":"32km·하프·10K","priority":"C","plan":null,"confirmed":true,"target":"seoul",
+     "climate":"📌 1월 말 해안, 아침 -4~2℃, 바닷바람",
+     "strategy":"서울마라톤 7주 전 32km 장거리를 급수 지원받으며. 앞 22km 이지, 뒤 10km MP.","gear":"방풍 재킷(벗어서 허리에), 젤 3개 연습"},
+    {"id":"nangman32","name":"2027 낭만러너마라톤 (32km)","date":"2027-02-20","region":"서울","venue":"신정교 하부 영롱이 억새구장","dist":"32km·하프·10K","priority":"C","plan":null,"confirmed":true,"target":"seoul",
+     "climate":"📌 2월 하순 아침 -2~3℃","strategy":"서울 4주 전 32km. 대구 미접수 시 피크 장거리 대체 후보 — 앞 20km 이지, 뒤 12km MP.","gear":"대회용 신발·보급 리허설"},
+    {"id":"milyang","name":"제23회 밀양아리랑마라톤","date":"2027-02-20","region":"경남 밀양","venue":"밀양종합운동장","dist":"하프·10K·5K","priority":"C","plan":null,"confirmed":true,"target":"seoul",
+     "climate":"📌 2월 하순 밀양 아침 -1~3℃, 낮 11~13℃. 남부라 서울보다 3~4℃ 따뜻, 강변 바람",
+     "strategy":"서울 4주 전 튠업 하프. 목표 HMP로 15km 후 여유 마무리, 결과로 서울 목표 기록 보정(하프 기록 × 2.1 ≈ 풀 예상). 같은 주말 32km와는 택1.","gear":"KTX 밀양역 전날 이동, 레이싱화 테스트"},
+    {"id":"daegu","name":"대구마라톤 (마스터즈)","date":"2027-02-28","region":"대구","venue":"국채보상운동기념공원","time":"08:00","dist":"풀·10K·5K","priority":"C","plan":null,"confirmed":true,"target":"seoul","label":"WA Gold","fee":"풀 9만 / 10K 6만","reg":"풀 접수 2026-10-12~18 마감 — 접수 여부 확인 ❓",
+     "climate":"📌 2월 말 출발 0~4℃, 정오 10~12℃. 건조·맑음, 도심 빌딩풍",
+     "strategy":"서울 3주 전. 전력 X — MP로 25~30km 후 조깅 마무리하는 피크 장거리. 미접수면 같은 주 단독 32km 또는 2/27 여의도 32km 대회.","gear":"서울마라톤과 동일 장비로 최종 리허설"},
+    {"id":"seoul","name":"2027 서울마라톤 (동아)","date":"2027-03-21","region":"서울","venue":"광화문광장","time":"07:30 (주최 등록 정보)","dist":"풀·10K","priority":"A","plan":"full16","confirmed":true,"label":"WA Platinum","reg":"본접수 2026-06 마감(접수 완료 전제)",
+     "climate":"📌 3월 하순 아침 3~7℃ → 후반 12~15℃. 황사·미세먼지 시즌, 도심 빌딩 사이 맞바람",
+     "strategy":"상반기 A 레이스. 전반 하프는 목표 MP보다 3~5초/km 느리게, 30km 이후 유지. 미세먼지 '나쁨' 이상이면 목표 5~10초/km 하향.",
+     "gear":"버릴 겉옷·장갑, 싱글렛, 젤 4~5개(7·14·21·28·35km)",
+     "logistics":"배번 사전 수령 여부 요강 확인. 광화문 출발 → 대중교통 첫차 시간 확인"},
+    {"id":"incheonk","name":"2027 인천k-마라톤","date":"2027-04-11","region":"인천","venue":"인천아시아드주경기장(예정)","dist":"풀·10K·5K","priority":"F","plan":null,"confirmed":true,
+     "climate":"📌 4월 중순 아침 8~12℃, 해안 바람","strategy":"서울마라톤 3주 후 — 풀은 비추. 10K 회복런 정도만.","gear":""},
+    {"id":"seoulhalf","name":"서울하프마라톤 (조선일보)","date":"2027-04-25","est":true,"region":"서울","venue":"광화문 출발(2026 기준)","dist":"하프·10K","priority":"B","plan":"half10","confirmed":false,
+     "climate":"📌 4월 하순 아침 10~14℃ — 연중 손꼽히는 쾌적 시기","strategy":"서울마라톤 5주 후 하프 PB 도전. 미등록 시 대안: 4/10 양천마라톤 하프, 5/16 서울시민마라톤 하프.","gear":"레이싱화, 급수는 2곳만"},
+    {"id":"gyeongpo","name":"2027 경포마라톤","date":"2027-10-16","region":"강원 강릉","venue":"경포해변 중앙광장","dist":"하프·10K","priority":"C","plan":null,"confirmed":true,"target":"jtbc",
+     "climate":"📌 10월 중순 해변 아침 10~14℃, 바닷바람","strategy":"가을 풀(JTBC 추정 10/31) 2주 전 튠업 하프. HMP로 15km 후 여유 마무리. 강릉 가족 여행과 묶기 좋음.","gear":""},
+    {"id":"chuncheon","name":"춘천마라톤","date":"2027-10-24","est":true,"region":"강원 춘천","venue":"공지천(2026 기준)","dist":"풀·10K","priority":"W","plan":"full16","confirmed":false,
+     "climate":"📌 10월 하순 아침 4~9℃, 호반 안개, 단풍 절정 — 기록 내기 최적 기후","strategy":"가을 풀 후보 1. 단 추석 해외(9/11~19)가 대회 5주 전 피크와 겹침 → 해외는 근거리로 줄일 때만.","gear":"아침 기온 낮아 버릴 겉옷 필수"},
+    {"id":"jtbc","name":"JTBC 서울마라톤","date":"2027-10-31","est":true,"region":"서울","venue":"상암 월드컵공원(2026 기준)","dist":"풀·10K","priority":"W","plan":"full16","confirmed":false,
+     "climate":"📌 11월 초 아침 6~10℃, 맑고 건조","strategy":"가을 풀 후보 2 (추천). 추석 해외가 대회 6주 전 → 여행 중 25km 장거리 1회 + 이지 4회로 유지 가능. 10/16 경포 하프로 튠업.","gear":""},
+    {"id":"tokyo","name":"도쿄마라톤","major":true,"city":"도쿄","date":"2027-03-07","est":true,"region":"해외 · 일본","dist":"풀·10K","priority":"O","plan":"full16","confirmed":false,
+     "reg":"일반 추첨은 통상 전년 8~9월 → 2027 대회 추첨은 마감 추정 ❓. 남은 경로: 공식 투어·채리티",
+     "climate":"📌 3월 초 09:10 출발, 5~10℃ 건조·맑음. 평탄하고 빠른 코스, 후반 빌딩풍",
+     "strategy":"서울마라톤 2주 전이라 둘 다 전력은 불가 → 도쿄를 상반기 A로 바꾸고 서울은 포기·펀런, 또는 2028 도쿄 추첨(2027년 8~9월) 노리기.",
+     "logistics":"비행 2시간대·시차 없음. 토 출국 → 월 귀국, 연차 1일(3/8)","leave":1},
+    {"id":"boston","name":"보스턴마라톤","major":true,"city":"보스턴","date":"2027-04-19","est":true,"region":"해외 · 미국","dist":"풀","priority":"O","plan":null,"confirmed":false,
+     "reg":"BQ(연령별 자격기록) 필수, 접수는 통상 전년 9월 → 2027 대회 마감 추정 ❓. 투어·채리티 경로만",
+     "climate":"📌 4월 중순 오전 웨이브 출발, 7~15℃이나 해마다 편차 극심(폭우·폭염 사례). 맞바람 변수",
+     "strategy":"원웨이 내리막 코스 — 전반 내리막에서 허벅지 아끼고 30~34km 뉴턴 힐(하트브레이크 힐) 대비. 서울 4주 후라 2027은 비현실적, BQ 확보 후 2028 목표.",
+     "logistics":"월요일 대회 + 장거리 시차 → 연차 3일 필요(2일 규칙 초과)","leave":3},
+    {"id":"london","name":"런던마라톤","major":true,"city":"런던","date":"2027-04-25","est":true,"region":"해외 · 영국","dist":"풀","priority":"O","plan":null,"confirmed":false,
+     "reg":"추첨(ballot)은 통상 전년 4~5월 → 2027 대회 마감 추정 ❓. 투어·채리티 경로",
+     "climate":"📌 4월 하순 9~15℃, 흐림·소나기, 해 나면 갑자기 더워짐. 평탄 코스",
+     "strategy":"서울 5주 후 — 두 번째 풀로는 빠듯. 하려면 서울을 페이스런, 런던을 A로.",
+     "logistics":"금 출국 → 화 귀국, 연차 2일(4/23·4/26)","leave":2},
+    {"id":"sydney","name":"시드니마라톤","major":true,"city":"시드니","date":"2027-08-29","est":true,"region":"해외 · 호주","dist":"풀·하프·10K","priority":"O","plan":"full16","confirmed":false,
+     "reg":"2025년 7번째 메이저 합류. 추첨·일반 접수 시기 공식 확인 ❓",
+     "climate":"📌 8월 말 남반구 늦겨울 07시 출발 10~18℃, 건조. 하버브리지 오르막 등 업다운 있음",
+     "strategy":"한국 여름 더위 피해 시원한 곳에서 뛰는 풀. 가을 A(JTBC) 9주 전이라 하나만 A로 — 시드니를 하반기 A로 바꾸면 가을은 회복·하프.",
+     "logistics":"시차 +1시간, 비행 10시간. 금 출국 → 월 귀국, 연차 2일(8/27·8/30)","leave":2},
+    {"id":"berlin","name":"베를린마라톤","major":true,"city":"베를린","date":"2027-09-26","est":true,"region":"해외 · 독일","dist":"풀","priority":"O","plan":"full16","confirmed":false,
+     "reg":"추첨은 통상 전년 10~11월 ❓ — 지금 시점 확인 필요",
+     "climate":"📌 9월 하순 09시 출발 10~18℃, 평탄 — 세계기록 코스",
+     "strategy":"기록 도전 최적 코스. 추석 해외(9/11~19) 1주 후라 추석 유럽 여행과 묶는 안도 가능하지만 대회 2주 전 장기 여행은 부담.",
+     "logistics":"금 출국 → 화 귀국, 연차 2일(9/24·9/27)","leave":2},
+    {"id":"chicago","name":"시카고마라톤","major":true,"city":"시카고","date":"2027-10-10","est":true,"region":"해외 · 미국","dist":"풀","priority":"O","plan":"full16","confirmed":false,
+     "reg":"추첨은 통상 전년 10~12월 ❓ — 지금 시점 확인 필요",
+     "climate":"📌 10월 초 07:30 출발 8~14℃, 평탄·빠름. 해마다 더운 해 있음",
+     "strategy":"한글날 연휴(10/9~11)와 일치. 당첨되면 JTBC 대신 가을 A로.",
+     "logistics":"시차 -14시간. 10/8·10/12 연차 2일 + 한글날 연휴","leave":2},
+    {"id":"nyc","name":"뉴욕마라톤","major":true,"city":"뉴욕","date":"2027-11-07","est":true,"region":"해외 · 미국","dist":"풀","priority":"O","plan":"full16","confirmed":false,
+     "reg":"추첨은 통상 당해 2월 ❓ — 2027년 2월 신청 가능성 높음",
+     "climate":"📌 11월 초 웨이브 출발 7~12℃, 다리 5개 오르막·강풍. 기록보다 경험형",
+     "strategy":"JTBC(추정 10/31) 1주 후라 택1. 2027년 2월 추첨 결과를 보고 가을 A를 확정하는 방식 추천.",
+     "logistics":"금 출국 → 화 귀국, 연차 2일(11/5·11/8)","leave":2},
+    {"id":"honolulu","name":"호놀룰루마라톤","major":false,"city":"호놀룰루","date":"2027-12-12","est":true,"region":"해외 · 하와이","dist":"풀·10K","priority":"O","plan":null,"confirmed":false,
+     "reg":"메이저 아님. 추첨 없음·제한시간 없음, 선착순",
+     "climate":"📌 05:00 출발, 21~27℃·습도 70%+, 후반 일사",
+     "strategy":"가을 풀 6주 후라 기록이 아닌 가족 여행형 완주.","gear":"선크림·모자, 전해질",
+     "logistics":"금 출국 → 화 귀국, 연차 2일(12/10·12/13)","leave":2}
+  ],
+  "all27":[["2027-01-01","2027 제11회 새해일출런","하프,10km,5km","신정교하부육상트랙구장","서울","(사)대한생활체육마라톤협회"],["2027-01-03","제19회 전국새해알몸마라톤","10km,5km","대구 수성구 미술관로 88","대구","대구광역시육상연맹"],["2027-01-04","2027 네버스탑 1500K 돌파 팀 마라톤","팀마라톤1500K","전국","기타","컴포트"],["2027-01-10","제19회 제천의림지삼한초록길 알몸마라톤","7km","제천 의림지박물관 광장","충북","제천시육상연맹"],["2027-01-10","2027 전마협 새해 동계 마라톤","하프,10km,5km","금산 인삼 엑스포광장 주차장","충남","전국마라톤협회"],["2027-01-10","제21회 여수해양마라톤","풀,하프,10km,5km","여수 진남경기장","전남","여수신문"],["2027-01-17","광주 무등산트레일","20km,12km","증심사버스종점 표지석앞","광주","파브코리아/명품"],["2027-01-23","2027 북극곰 마라톤","하프,10km,5km","신정교 하부 영롱이 억새구장","서울","(사)대한이에스지협회"],["2027-01-24","스노우 트레일 런 태백 2027","17k,30k","태백 고원체육관","강원","태백철인3종협회"],["2027-01-30","2027 동계훈련마라톤대회","하프,10km,32km","화성궁평항일원","경기","기호일보, 로드스포츠"],["2027-01-30","대관령시리즈 겨울편 트레일런&트레킹","10km,5km,600m,1.2km","대관령 하늘목장","강원","국대레포츠, 도어투아웃"],["2027-01-31","2027 평창 대관령 알몸마라톤","10km,5km","대관령눈꽃축제장","강원","전국마라톤협회"],["2027-02-13","2027 전마협 고흥 누리호 마라톤대회","10km,5km","고흥만 수변노을공원","전남","전국마라톤협회"],["2027-02-14","2027 초코런","10km,5km","신정교하부육상트랙구장","서울","(사)열린사회자원봉사연합"],["2027-02-14","2027 대구 붕어빵트레일","22km,10km","앞산 강당골입구","대구","파브코리아/명품"],["2027-02-20","2027 낭만러너마라톤","하프,10km,5km,32km","신정교 하부 영롱이 억새구장","서울","(사)중소자영업총연합회"],["2027-02-20","2027 전마협 청주 무심천 투데이 마라톤(토)","하프,10km,5km","청주 무심천 롤러스케이트장","충북","전국마라톤협회"],["2027-02-20","2027 전마협 청주 무심천 노을 마라톤","10km,5km","청주 무심천 롤러스케이트장","충북","전국마라톤협회"],["2027-02-20","제23회 밀양아리랑마라톤","하프,10km,5km","밀양종합운동장","경남","밀양시"],["2027-02-21","2027 고구려마라톤","풀,하프,10km,32km","성북구 우이천 다목적광장","서울","러너블 주식회사"],["2027-02-21","2027 전마협 청주 무심천 투데이 마라톤","풀,하프,10km,5km","청주 무심천 롤러스케이트장","충북","전국마라톤협회"],["2027-02-27","희망드림 제24회 동계 국제마라톤대회","하프,10km,5km,32km","여의도(한강) 물빛광장","서울","(사)한국마라톤연맹"],["2027-02-27","런텐 세종 전국 10K 대회","10km,5km","금강 러닝성지","세종","(주)러닝브레이커,전국러닝협회"],["2027-02-28","제11회 산불조심한국 서울마라톤","풀,하프,10km,6km","수서 광평교","서울","한국트레일러너연맹"],["2027-02-28","2027 경기수원국제하프마라톤","하프,10km,5km","수원종합운동장","경기","경기신문"],["2027-02-28","2027 정읍동학마라톤","풀,10km,5km,30km","정읍 체육트레이닝센터(운동장)","전북","정읍시육상연맹"],["2027-02-28","전북특별자치도 3.1절 마라톤","하프,10km,5km,31km","전주월드컵경기장","전북","(주)전북중앙신문"],["2027-02-28","2027 대구마라톤","풀,10km,5km","국채보상운동기념공원","대구","대구시"],["2027-03-01","2027 머니투데이방송 삼일절 마라톤","하프,10km,5km","뚝섬한강공원 수변무대","서울","(주)머니투데이"],["2027-03-06","2027 안양천 새봄맞이 마라톤","하프,10km,5km","신정교 하부 영롱이 억새구장","서울","(사)국민성공시대"],["2027-03-07","제15회 안중근 평화 마라톤","하프,10km,5km","여의도한강공원 물빛광장","서울","안중근청년아카데미"],["2027-03-07","2027 부천국제10km로드레이스","10km,3.5km 건강달리기","부천시청 차없는거리","경기","부천시육상연맹"],["2027-03-07","2027 무주 반딧불 하프 마라톤","하프,10km,5km","무주 등나무운동장","전북","전국마라톤협회"],["2027-03-13","2027 금산 인삼 웰빙 마라톤대회","하프,10km,5km","금산인삼엑스포주차장","충남","전국마라톤협회"],["2027-03-13","제21회 창녕부곡온천마라톤","하프,10km,5km","창녕스포츠파크 5구장","경남","창녕군체육회, (주)경남신문사"],["2027-03-14","제15회 산불예방 남산 우정마라톤","15km,8km","장충단공원","서울","(사)한국산악마라톤연맹"],["2027-03-14","제2회 청춘레이스","하프,10km,5km","우이천 다목적광장","서울","행복한가게"],["2027-03-14","제28회 이천 도자기 마라톤","하프,10km","이천종합운동장","경기","이천시체육회"],["2027-03-14","2027 성주참외전국마라톤","추후안내","성주별고을운동장","경북","성주군체육회"],["2027-03-14","2027 부산다대포마라톤","하프,10km,5km","부산 다대포해변공원 도로 앞","부산","부산다대포마라톤조직위"],["2027-03-20","제17회 여의도 벚꽃 마라톤대회","하프,10km,5km","신정교하부육상트랙구장","서울","(사)대한생활체육마라톤협회"],["2027-03-20","2027 제11회 포항철강마라톤","10km,5km","송도해수욕장 일원","경북","경북매일신문"],["2027-03-21","2027 서울마라톤","풀,10km","광화문광장","서울","동아일보,서울시"],["2027-03-21","2027 아산희망나눔 마라톤","10km,5km,걷기","아산 은행나무길","충남","주식회사 오소컴퍼니"],["2027-03-27","제12회 김대중 평화 마라톤","하프,10km,5km","뚝섬한강공원 수변무대","서울","김대중재단"],["2027-03-27","제2회 입춘대길 춘천소양강마라톤","10km,5km","춘천 소양강댐 하류주차장","강원","강원도민일보"],["2027-03-27","제24회 태화강 국제 마라톤","풀,하프,10km,5km","태화강 국가정원 야외공연장","울산","(주)울산매일신문사"],["2027-03-28","제3회 영광광풍마라톤","하프,10km,5km","영광 스포디움","전남","전국마라톤협회"],["2027-03-28","제34회 315마라톤","10km,5km","3.15해양누리공원","경남","315의거기념사업회"],["2027-03-28","제26회 합천벚꽃마라톤","풀,하프,10km,5km","합천공설운동장","경남","합천군체육회"],["2027-04-03","버닝런 2027","10km,5km,7km","한강공원 여의도 너른들판","서울","(주)비즈한국"],["2027-04-03","장수트레일레이스 Spring 노스페이스","JTR 70,JTR 38P","장수종합경기장","전북","주식회사 락앤런"],["2027-04-04","2027 영주소백산마라톤","풀,하프,10km,5km","영주시민운동장","경북","영주시, 매일신문사"],["2027-04-10","제16회 양천마라톤대회","하프,10km,5km,패밀리런","목동 안양천 해마루축구장","서울","양천구"],["2027-04-10","제23회 청남대울트라마라톤대회","100km","청남대","충북","청남대울트라마라톤조직위"],["2027-04-10","2027 월드런 마라톤 페스타","풀,하프,10km,5km","금산세계인삼엑스포광장","충남","전국마라톤협회"],["2027-04-11","제2회 안양천 벚꽃 마라톤","하프,10km,5km","안양천 영롱이 억새구장","서울","(사)대한생활체육연맹"],["2027-04-11","2027 인천k-마라톤","풀,10km,5km","인천아시아드주경기장(예정)","인천","인천k-마라톤조직위"],["2027-04-11","2027 고래마라톤","하프,10km,5km","울산 태화강 둔치","울산","울산광역시 남구육상연맹"],["2027-04-17","제6회 산악울트라 UTMB,ITRA","90km,38km","수서역 7번출구","서울","(사)한국산악마라톤연맹"],["2027-04-18","2027 나눔 레이스 인 용인","10km,5km,15km","세리박 위드 용인","경기","한국장애인문화협회 등"],["2027-04-18","제4회 무등산더블하트국제트레일런","16km,36km,51.8km","조선대학교","광주","한국백혈병소아암협회/시유케이컴"],["2027-04-18","제9회 오션뷰 기장바다마라톤","하프,10km,3km","오시리아 동부산관광9로","부산","기장바다마라톤조직위"],["2027-04-24","2027 강릉 옥계헌화로11k RUN","11km","강릉시 옥계면","강원","(주)강원도민일보"],["2027-04-25","2027 통일기원포항마라톤","하프,10km,5km","포항종합운동장","경북","민주평통포항시협의회"],["2027-04-25","제25회 울산커플마라톤","10km,5km","울산대공원 남문광장","울산","경상일보"],["2027-05-08","제20회 대전한밭 울트라마라톤","100km,50km","대전 서구 둔산대로117","대전","대한울트라마라톤 대전지맹"],["2027-05-16","소아암환우돕기 제24회 서울시민마라톤","하프,10km,5km,3km걷기","여의도(한강) 물빛광장","서울","(사)소아암환우돕기 마라톤조직위"],["2027-05-16","2027 선문대 희망나눔 마라톤","10km,5km","선문대학교","충남","주식회사 오소컴퍼니"],["2027-05-16","제39회 지리산 UTMB INDEX/ITRA 국제","48km,40km,34km,21km","화엄사·성삼재·중산리","전남","(사)한국산악마라톤전남광주연맹"],["2027-05-16","울산 런 페스타 (U-RUN)","하프,10km,5km","울산 문수 국제양궁장","울산","울산문화방송(주)"],["2027-05-22","제2회 안양천 장미꽃 축제 마라톤","하프,10km,5km","신정교 하부 영롱이 억새구장","서울","(사)행복한가게"],["2027-05-22","2027 금강울트라마라톤","100km,50km","금강보행교 남단 수변광장","세종","금강울트라마라톤 운영본부"],["2027-05-23","제4회 마스터즈 하프 마라톤","하프,10km,5km","뚝섬한강공원 수변무대","서울","(사)사회안전예방중앙회"],["2027-05-23","희망드림 제24회 새벽강변 국제마라톤","하프,10km,5km,3km가족런","여의도(한강) 물빛광장","서울","(사)한국마라톤협회"],["2027-05-30","2027 백양산 숲길건강달리기","하프,10km,6km","학생문화회관(성지곡)","부산","(사)부산아마추어마라톤클럽연맹"],["2027-06-13","제23회 영덕해변전국마라톤","하프,10km,5km","고래불해수욕장 일원 해안도로","경북","영덕군"],["2027-07-18","2027 쿨밸리트레일레이스","18km","장수종합경기장","전북","주식회사 락앤런"],["2027-08-14","2027 장수 나이트 트레일","38km,14km","장수종합경기장","전북","락앤런"],["2027-08-15","제40회 UTMB INDEX/ITRA 지리산 종주","48km,40km,34km,21km","화엄사·성삼재·중산리","전남","(사)한국산악마라톤목포연맹"],["2027-09-25","장수트레일레이스 Fall with 노스페이스","100km,JTR Miler,JTR 40J","장수종합경기장","전북","주식회사 락앤런"],["2027-09-26","2027 제3회 이순신트레일런","60km,46km,30km","아산시 신정호 공원","충남","이순신트레일런 조직위원회"],["2027-10-09","제7회 천안삼거리 흥타령울트라마라톤","100km,60km","천안삼거리공원","충남","천안삼거리흥타령울트라조직위"],["2027-10-16","2027 경포마라톤대회","하프,10km","강릉 경포해변 중앙광장","강원","(주)강원도민일보"]],
+  "full26":[["2026-01-11","여수해양마라톤","풀,하프,10km,5km","여수 진남경기장","전남","여수신문",1],["2026-01-23","전마협 제주 4Full 마라톤","풀","제주종합경기장","제주","전국마라톤협회"],["2026-02-22","챌린지 레이스","풀,하프,10km,32km","여의도한강공원 물빛무대","서울","로드스포츠"],["2026-03-01","머니투데이방송 삼일절 마라톤","풀,하프,10km,5km","뚝섬한강공원 수변무대","서울","(주)머니투데이방송",1],["2026-03-01","구미 박정희 마라톤","풀,하프,10km,5km","구미시민운동장","경북","구미시체육회"],["2026-03-29","김포한강마라톤","풀,10km,5km","김포종합운동장","경기","김포시체육회"],["2026-04-05","군산새만금마라톤","풀,10km,5km","군산월명종합경기장","전북","군산시, 대한육상연맹"],["2026-04-19","경기마라톤대회","풀,하프,10km,5km","수원종합운동장","경기","경기일보"],["2026-04-25","삼척 황영조 국제 마라톤","풀,하프,10km,5km","삼척엑스포광장","강원","강원일보"],["2026-04-26","반기문마라톤","풀,하프,10km","음성종합운동장","충북","음성군체육회"],["2026-04-26","아산 이순신 백의종군길 마라톤","풀,하프,10km","아산 현충사 앞 은행나무길","충남","아산시육상연맹"],["2026-05-02","보성 녹차 마라톤","풀,하프,10km,5km","보성공설운동장","전남","보성군체육회"],["2026-05-03","전국의병 마라톤","풀,하프,10km,5km","의령공설운동장","경남","전국의병마라톤 사무국"],["2026-06-07","제주관광마라톤 축제","풀,하프,10km","구좌종합운동장","제주","제주관광협회"],["2026-06-14","울릉도전국마라톤","풀,하프,10km,5km","울릉예술문화체험장","경북","세계일보"],["2026-07-11","전마협 무주 풀코스 마라톤","풀","무주 소이나루 공원","전북","전국마라톤협회"],["2026-09-05","철원DMZ국제평화마라톤","풀,하프,10km","철원 고석정","강원","철원군, 한국일보"],["2026-09-20","공주마라톤","풀,하프,10km,32km","공주시민운동장","충남","동아일보"],["2026-10-04","안동마라톤","풀,하프,10km,5km","안동시민운동장","경북","안동시, 매일신문사"],["2026-10-05","강남국제평화마라톤","풀,하프,10km,5km","봉은사로 삼성1동 주민센터 앞","서울","강남구"],["2026-10-11","가을철 산불조심마라톤","풀,하프,10km,31km","광평교운동장","서울","한국트레일러너연맹"],["2026-10-11","MBN 전국 나주 마라톤대회","풀,하프,10km,5km","나주종합스포츠파크","전남","나주시, MBN"],["2026-10-17","청원생명쌀대청호마라톤","풀,하프,10km,5km","문의체육공원","충북","청주시체육회"],["2026-10-17","경주마라톤","풀,하프,10km","경주시민운동장","경북","동아일보, 경북도"],["2026-10-25","춘천마라톤","풀,10km","춘천 공지천공원","강원","조선일보",2],["2026-11-01","JTBC 마라톤","풀,10km","상암동 평화의 광장","서울","JTBC",2],["2026-11-07","부여 굿뜨래 마라톤","풀,하프,10km,5km","부여 구드래나루터","충남","부여군마라톤연합회"],["2026-11-08","해남땅끝 전국마라톤","풀,하프,10km,5km","대흥사쉼터 일원","전남","해남군육상연맹"],["2026-11-14","순천 남승룡마라톤","풀,하프,10km,5km","순천 팔마로 333","전남","순천시체육회"],["2026-11-15","손기정평화마라톤","풀,하프,10km","파주 임진각","경기","손기정기념재단"],["2026-11-15","상주 곶감 마라톤","풀,하프,10km","상주시민운동장","경북","전국마라톤협회"],["2026-11-15","제주감귤마라톤","풀,하프,10km","조천운동장","제주","한라일보"],["2026-11-21","남해트레일레이스(가을)","풀,30km,12km","남해공설운동장","경남","락앤런"],["2026-11-22","인천마라톤","풀,10km,5km","인천아시아드 주경기장","인천","인천시, 대한육상연맹"],["2026-11-28","남원 춘향 전국 마라톤","풀,하프,10km,5km","남원 종합스포츠타운","전북","남원시체육회"],["2026-12-06","부산브릿지 마라톤","풀,10km","부산 벡스코 제1전시장","부산","KNN, 부산시"],["2026-12-13","진주마라톤","풀,하프,10km,5km","진주노을공원","경남","진주시육상연맹"],["2026-12-19","금산 송년 무료 초청 마라톤 축제","풀,10km,20km","금산세계인삼엑스포주차장","충남","전국마라톤협회"]],
+  "linksNote":"홈페이지·접수기간·출발시간은 마라톤온라인 대회 상세(주최측 등록 정보) 기준. [상세번호, 홈페이지, 접수기간, 출발]",
+  "links":{
+"2027|2027 제11회 새해일출런":["41942","http://www.xn--zl2bt5ndwfh3g20k.kr/","2026년10월28일~2026년12월14일","09:00"],
+"2027|제19회 전국새해알몸마라톤":["41940","http://r.dgrunner.co.kr","2026년10월28일~2026년12월10일","10:00"],
+"2027|2027 네버스탑 1500K 돌파 팀 마라톤":["42027","http://comport.kr/sub/NEVERSTOP/index.html","2026년12월8일~2026년12월31일",""],
+"2027|제19회 제천의림지삼한초록길 알몸마라톤":["41975","http://jcaaf.com/","2026년11월14일~2026년12월31일","09시"],
+"2027|2027 전마협 새해 동계 마라톤":["41919","http://mara1080.com/event/2c881231-b5dd-4ae8-a587-c02d539566af","2026년10월12일~2026년12월30일","09:00"],
+"2027|제21회 여수해양마라톤":["41944","http://ysmarathon.co.kr/info/summary","2026년11월9일~2026년12월18일","09:30"],
+"2027|광주 무등산트레일":["41642","http://www.mtrailrun.kr/","2026년12월6일~2027년1월16일","08:00"],
+"2027|2027 북극곰 마라톤":["41957","http://polarbearrun.kr","2026년11월4일~2027년1월17일","09:00"],
+"2027|스노우 트레일 런 태백 2027":["41996","http://snowtrail.kr","2026년11월25일~2026년12월31일","08:00"],
+"2027|대관령시리즈 겨울편 트레일런&트레킹":["41993","http://daegwallyeongrun.com/ko","2026년11월23일~2027년1월8일","09:30"],
+"2027|2027 동계훈련마라톤대회":["41987","http://kihogprun.co.kr","2026년11월23일~2027년1월15일","9시"],
+"2027|2027 평창 대관령 알몸마라톤":["41985","http://mara1080.com/event/d243ad5f-f193-4e72-9c7e-c46969437cf8","2026년11월19일~2027년1월31일","10:30"],
+"2027|2027 전마협 고흥 누리호 마라톤대회":["41931","http://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168","2026년10월16일~",""],
+"2027|2027 초코런":["41989","http://www.chocorun.kr/","2026년11월25일~2027년1월27일","09:00"],
+"2027|2027 대구 붕어빵트레일":["41744","http://www.mtrailrun.kr/","2026년12월1일~2027년2월13일","09:00"],
+"2027|2027 낭만러너마라톤":["41960","http://hope-young.kr","2026년11월4일~2027년2월14일","09:00"],
+"2027|제23회 밀양아리랑마라톤":["41900","http://www.miryangmarathon.com","2026년11월2일~2026년12월10일","10:00"],
+"2027|2027 전마협 청주 무심천 투데이 마라톤":["41878","http://mara1080.com/event/b1aef378-cf4a-43b9-b2fd-a2d1ae33bc15","2026년9월17일~2026년12월31일","오전"],
+"2027|2027 전마협 청주 무심천 노을 마라톤":["41988","http://mara1080.com/event/b8949d3b-ed3e-4cc5-86d1-49f7e1b02546","2026년11월20일~2027년2월20일","15:00"],
+"2027|2027 고구려마라톤":["42035","http://runable.me","2026년12월8일~2027년1월22일","9:00"],
+"2027|런텐 세종 전국 10K 대회":["41991","http://runten.co.kr","2026년11월24일~2027년1월31일","09:00"],
+"2027|희망드림 제24회 동계 국제마라톤대회":["41631","http://dkrun.co.kr","2026년11월12일~2027년1월10일","08:00"],
+"2027|2027 정읍동학마라톤":["41976","http://jp.myrunup.kr","2026년11월17일~2027년1월20일","08:30"],
+"2027|제11회 산불조심한국 서울마라톤":["41963","http://www.nobulrun.com/","2026년11월8일~2027년1월31일","09:00"],
+"2027|2027 경기수원국제하프마라톤":["41983","http://ggimarathon.com","2026년11월20일~2026년11월30일","07:30"],
+"2027|2027 대구마라톤":["41918","http://daegumarathon.daegu.go.kr","2026년10월12일~2026년10월18일","08:00"],
+"2027|전북특별자치도 3.1절 마라톤":["42019","http://jbrun31.com","2026년11월30일~2027년1월20일","08:30"],
+"2027|2027 머니투데이방송 삼일절 마라톤":["41901","http://mara1080.com/event/83acaaf1-1e30-411a-ac71-5e909ba1f7d9","2026년10월6일~2027년3월1일","09:00"],
+"2027|2027 안양천 새봄맞이 마라톤":["42039","http://new-spring.kr/","2026년12월9일~2027년2월28일","09:00"],
+"2027|2027 무주 반딧불 하프 마라톤":["41959","http://mara1080.com/event/6b68a627-24cf-4844-ac1d-9358b2a54227","2026년11월4일~2027년2월","08:30"],
+"2027|2027 부천국제10km로드레이스":["41958","http://bskrun.co.kr/","2026년11월10일~2027년1월6일","08:00"],
+"2027|제15회 안중근 평화 마라톤":["42016","http://ajgrun.kr/","2026년12월4일~2027년2월28일","08:00"],
+"2027|제21회 창녕부곡온천마라톤":["41990","http://www.cngmarathon.co.kr","2026년12월7일~2027년1월8일","09:30"],
+"2027|2027 금산 인삼 웰빙 마라톤대회":["41949","http://mara1080.com/event/6397382b-be8d-4aee-b724-68f9fad03f29","2026년10월29일~",""],
+"2027|제15회 산불예방 남산 우정마라톤":["42002","http://koreatrail.net","2026년11월29일~2027년2월14일","09:00"],
+"2027|2027 성주참외전국마라톤":["42005","http://sjmelon.kr","2026년12월21일~2026년12월31일","09:00"],
+"2027|2027 부산다대포마라톤":["41981","http://dadaeporun.kr","2026년11월17일~2026년12월20일","08:00"],
+"2027|제2회 청춘레이스":["42010","http://youngrace.kr/","2026년12월1일~2027년3월7일","09:00"],
+"2027|제28회 이천 도자기 마라톤":["41986","http://mara1080.com/event/2b3a03c4-4fc6-4d34-8a33-2449fafcaa23","2026년11월23일~2027년3월14일","08:30"],
+"2027|2027 제11회 포항철강마라톤":["41995","http://phsteelrun.com","2027년1월4일~2027년1월31일","09:00"],
+"2027|제17회 여의도 벚꽃 마라톤대회":["42046","http://xn--js0bk9fwvdgzcd5e88r2kcx06a.kr/","2026년12월16일~2027년2월22일","09:00"],
+"2027|2027 아산희망나눔 마라톤":["42020","http://asanhope2027.imweb.me/","2026년12월4일~2027년3월20일","09:00"],
+"2027|2027 서울마라톤":["41626","http://seoul-marathon.com","2026년6월8일~2026년6월18일","07:30"],
+"2027|제12회 김대중 평화 마라톤":["42009","http://kdjrun.kr/","2026년12월1일~2027년3월21일","08:00"],
+"2027|제24회 태화강 국제 마라톤":["42007","http://www.ulsanmaeilmara.com","2027년1월1일~2027년2월21일","08:20"],
+"2027|제2회 입춘대길 춘천소양강마라톤":["42014","http://ccpmarathon.kr/spring","2026년12월3일~2027년2월12일","오전"],
+"2027|제34회 315마라톤":["41974","http://www.masanmarathon.or.kr/","2026년12월21일~2027년2월28일","10:00"],
+"2027|제26회 합천벚꽃마라톤":["41980","http://www.hcmrt.or.kr/ko/index.html","2026년12월1일~2026년12월31일","09:00"],
+"2027|제3회 영광광풍마라톤":["41875","http://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a","2026년9월17일~2027년2월","08:30"],
+"2027|장수트레일레이스 Spring 노스페이스":["41997","http://rocknrun.kr","2026년12월2일~2027년2월","07:00"],
+"2027|버닝런 2027":["42013","http://www.burningrun.co.kr","2027년1월4일~2027년3월2일","08:30"],
+"2027|2027 영주소백산마라톤":["41984","http://www.sobaekmarathon.go.kr","2026년11월23일~2026년12월31일","09:00"],
+"2027|2027 월드런 마라톤 페스타":["42040","http://mara1080.com/event/3dfc6737-6633-40a0-bffb-0d07c69d638a","2026년12월9일~2027년3월31일","08:00"],
+"2027|제23회 청남대울트라마라톤대회":["42034","http://cndu.kr","2027년1월1일~2027년2월28일","15:00"],
+"2027|제16회 양천마라톤대회":["41977","http://ycrun.com","2027년1월16일~2027년2월1일","08:30"],
+"2027|2027 고래마라톤":["42041","","2026년12월21일~2027년4월11일",""],
+"2027|제2회 안양천 벚꽃 마라톤":["42037","http://flowerrun.kr/","2026년12월9일~2027년4월4일","09:00"],
+"2027|2027 인천k-마라톤":["41970","http://k-player.or.kr/incheon2027","2026년12월3일~2026년12월30일","08:00"],
+"2027|제6회 산악울트라 UTMB,ITRA":["41930","http://koreatrail.net","2026년10월15일~2027년3월31일","09:00"],
+"2027|제4회 무등산더블하트국제트레일런":["42021","http://www.cuk-sports.com/","2026년12월4일~2027년3월30일","06:00"],
+"2027|2027 나눔 레이스 인 용인":["42008","http://nanumrun.or.kr/main.php","2026년12월1일~2027년1월15일","08:00"],
+"2027|제9회 오션뷰 기장바다마라톤":["41627","http://www.badarun.co.kr","2027년2월2일~2027년3월20일","07:30"],
+"2027|2027 강릉 옥계헌화로11k RUN":["41946","http://www.강릉헌화로11k.com","2027년1월11일~2027년2월15일","08:30"],
+"2027|제25회 울산커플마라톤":["42043","http://run.ksilbo.co.kr","2027년1월6일~2027년2월14일","오전"],
+"2027|2027 통일기원포항마라톤":["41971","http://www.phrun.co.kr/","2026년12월17일~2027년1월31일","08:00"],
+"2027|제20회 대전한밭 울트라마라톤":["42048","http://dhultra.kr","2026년12월22일~2027년4월16일","16:00"],
+"2027|울산 런 페스타 (U-RUN)":["42047","http://www.ulsanrunfesta.com","2026년12월22일~2027년5월15일","08:00"],
+"2027|제39회 지리산 UTMB INDEX/ITRA 국제":["41964","http://koreatrail.net","2026년11월8일~2027년4월","03:00"],
+"2027|2027 선문대 희망나눔 마라톤":["42044","http://sunmoonrun2027.imweb.me/","2026년12월15일~",""],
+"2027|소아암환우돕기 제24회 서울시민마라톤":["41967","http://soaam.runningdr.co.kr/","2027년1월18일~2027년2월22일","08:00"],
+"2027|제2회 안양천 장미꽃 축제 마라톤":["42038","http://roserun.kr/","2026년12월9일~2027년5월16일","09:00"],
+"2027|2027 금강울트라마라톤":["41992","http://gultra100k.kr","2026년12월1일~2027년4월30일","17:00"],
+"2027|제4회 마스터즈 하프 마라톤":["42011","http://mastershalf.kr/","2026년12월1일~2027년5월23일","08:00"],
+"2027|희망드림 제24회 새벽강변 국제마라톤":["41968","http://amarunsb.com/","2027년1월25일~2027년2월26일","08:00"],
+"2027|2027 백양산 숲길건강달리기":["42017","http://www.bsama.co.kr/","2027년1월1일~2027년4월30일","07:00"],
+"2027|제23회 영덕해변전국마라톤":["42024","http://www.runmp.kr","2027년1월1일~2027년3월25일","08:30"],
+"2027|2027 쿨밸리트레일레이스":["42000","http://rocknrun.kr","2027년3월1일~2027년5월31일","08:00"],
+"2027|2027 장수 나이트 트레일":["42001","http://rocknrun.kr","2027년4월27일~","19:00"],
+"2027|제40회 UTMB INDEX/ITRA 지리산 종주":["42003","http://koreatrail.net","2026년11월29일~2027년7월31일","03:00"],
+"2027|장수트레일레이스 Fall with 노스페이스":["41998","http://rocknrun.kr","2027년2월10일~2027년6월10일","14:00"],
+"2027|2027 제3회 이순신트레일런":["41950","http://www.isunshintrail.com/","2027년7월1일~2027년8월31일","08:30"],
+"2027|제7회 천안삼거리 흥타령울트라마라톤":["41236","http://www.chultra.kr/","2027년2월1일~",""],
+"2027|2027 경포마라톤대회":["41955","http://www.경포마라톤.com","2027년6월14일~2027년7월21일","08:30"],
+"2026|전마협 제주 4Full 마라톤":["41131","http://www.run1080.com/new/mini/index.php?code=1520","2025년10월14일~2025년11월5일","오전"],
+"2026|챌린지 레이스":["41183","http://mcrace.co.kr/","2025년11월7일~2026년1월25일","오전"],
+"2026|구미 박정희 마라톤":["41186","http://www.gumimarathon.com","2025년11월20일~2026년2월6일","08:00"],
+"2026|김포한강마라톤":["41327","http://gimporun.com/","2026년1월26일~2026년2월13일","08:00"],
+"2026|군산새만금마라톤":["41279","http://www.gunsanmarathon.com","2026년1월5일~2026년1월27일","07:30"],
+"2026|경기마라톤대회":["41536","http://www.kgmarathon.co.kr/","2026년1월26일~2026년2월15일","08:30"],
+"2026|삼척 황영조 국제 마라톤":["41248","http://mara1080.com/event/8921cdef-67fc-4e1c-9237-763520b90c80","2025년12월16일~2026년1월12일","오전"],
+"2026|반기문마라톤":["41319","http://bankimoonmarathon.kr/marathon/code/8044/","2026년1월26일~2026년3월6일","09:00"],
+"2026|아산 이순신 백의종군길 마라톤":["41269","http://mara1080.com/event/e40f1082-eb59-40b3-9fbe-b05afe6bf741","2026년1월27일~","오전"],
+"2026|보성 녹차 마라톤":["41366","http://mara1080.com/event/6c02d9f8-cbe9-4a7b-ba9d-6e1f93a18b1a","2026년1월30일~2026년3월18일","오전"],
+"2026|전국의병 마라톤":["41359","http://www.urmarathon.com","2026년2월20일~2026년3월5일","09:00"],
+"2026|제주관광마라톤 축제":["41458","http://jejumarathon.com","2026년3월9일~","08:00"],
+"2026|울릉도전국마라톤":["41431","http://ulmarathon.co.kr/","2026년3월3일~2026년4월30일","05:00"],
+"2026|전마협 무주 풀코스 마라톤":["41612","http://mara1080.com/event/48dc9d78-292d-4851-9cc9-bbebcfad0a45","2026년6월2일~2026년6월16일","오전"],
+"2026|철원DMZ국제평화마라톤":["41365","http://dmzrun.kr","2026년2월2일~2026년4월5일","오전"],
+"2026|공주마라톤":["41588","http://www.gongjumarathon.com/","2026년5월14일~2026년5월21일","08:00"],
+"2026|안동마라톤":["41516","http://www.admarathon.kr","2026년4월13일~2026년8월31일","08:00"],
+"2026|강남국제평화마라톤":["41782","http://peacemarathon.co.kr","2026년8월10일~2026년8월13일","09:00"],
+"2026|가을철 산불조심마라톤":["41422","http://www.koreatrail.net","2026년2월23일~2026년9월13일","08:00"],
+"2026|MBN 전국 나주 마라톤대회":["41434","http://najumarathon.com","2026년5월15일~2026년7월19일","08:00"],
+"2026|청원생명쌀대청호마라톤":["41255","http://race.cjsports.or.kr/","2026년5월4일~2026년6월12일","08:40"],
+"2026|경주마라톤":["41587","http://www.gyeongjumarathon.com/home","2026년5월26일~2026년5월28일","08:00"],
+"2026|춘천마라톤":["41636","http://www.chuncheonmarathon.com","2026년6월16일~2026년7월23일","09:00"],
+"2026|JTBC 마라톤":["41259","http://marathon.jtbc.com/","2026년4월13일~2026년4월15일","08:00"],
+"2026|부여 굿뜨래 마라톤":["41662","http://mara1080.com/event/ffc023fc-7a54-4610-bdd6-2bb9a1028122","2026년6월30일~2026년10월1일","오전"],
+"2026|해남땅끝 전국마라톤":["41808","http://haenammarathon.co.kr","2026년8월13일~2026년10월19일","08:00"],
+"2026|순천 남승룡마라톤":["41725","http://sc-marathon.kr","2026년8월3일~2026년10월16일","08:20"],
+"2026|손기정평화마라톤":["41845","http://sonkeechungrun.com","2026년8월9일~2026년11월4일","10:00"],
+"2026|상주 곶감 마라톤":["41563","http://www.mara1080.com/event/c8dc2c22-a83a-4743-9e34-c884e9809dbb","2026년5월6일~2026년10월20일","오전"],
+"2026|제주감귤마라톤":["41695","http://marathon.ihalla.com","2026년7월6일~2026년9월11일","09:00"],
+"2026|남해트레일레이스(가을)":["41748","http://rocknrun.kr","2026년8월10일~2026년11월15일","07:00"],
+"2026|인천마라톤":["41832","http://incheonmarathon.or.kr","2026년9월7일~2026년9월8일","08:00"],
+"2026|남원 춘향 전국 마라톤":["41675","http://mara1080.com/event/c2cec79b-c38a-4832-bf4f-7ecb499cdcd5/guide/overview","2026년7월7일~2026년10월25일","오전"],
+"2026|부산브릿지 마라톤":["41710","http://www.busanmarathon.com","2026년8월1일~2026년8월16일","08:00"],
+"2026|진주마라톤":["41745","http://www.jinma.co.kr","2026년9월14일~","09:30"],
+"2026|금산 송년 무료 초청 마라톤 축제":["41994","http://mara1080.com/event/48ef8481-d64a-4806-85ed-27293c4ea478","2026년11월24일~2026년12월1일","09:00"]
+  },
+  "officialUrls":{"tokyo":"https://www.marathon.tokyo/","boston":"https://www.baa.org/races/boston-marathon","london":"https://www.tcslondonmarathon.com/","sydney":"https://www.sydneymarathon.com/","berlin":"https://www.bmw-berlin-marathon.com/","chicago":"https://www.chicagomarathon.com/","nyc":"https://www.nyrr.org/tcsnycmarathon","honolulu":"https://www.honolulumarathon.org/","chuncheon":"http://www.chuncheonmarathon.com","jtbc":"http://marathon.jtbc.com/"}
+}
+</script>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Derek · Race Calendar · 기준일 <span class="num" id="asof"></span></div>
+    <h1>2027 마라톤 대회 일정</h1>
+    <p class="muted">대회 하나를 고르면 그 대회 기준으로 훈련 블록, 대회 주 일정, 기후 조언이 계산돼요. 상반기 A는 <b>3/21 서울마라톤</b>, 가을 A는 <b>JTBC(추정 10/31)</b>를 추천해요.</p>
+  </header>
+  <div data-purpose></div>
+
+  <section class="sec">
+    <div class="lanes"><div class="lanes-inner" id="lanes"></div></div>
+    <p class="small muted">빗금 = 가족 여행 구간 · 속 빈 점 = 2026 일정 기반 추정(공지 대기)</p>
+  </section>
+
+  <section class="sec">
+    <div class="filters" id="filters"></div>
+    <div class="bibs" id="bibs"></div>
+  </section>
+
+  <section class="detail" id="detail" aria-live="polite"></section>
+  <section class="sec" id="all">
+    <h2>전국 대회 전체 목록 <span class="num muted" id="allCount" style="font-size:16px"></span></h2>
+    <p class="small muted">마라톤온라인 등록 2027 대회 전체 + 아직 2027 공지가 없는 2026 풀코스 대회(같은 요일 기준 추정). 행을 누르면 내 A 레이스 기준으로 기후·활용법·대회 주 일정이 계산돼요.</p>
+    <div class="lf">
+      <label>월 <select id="f-month"><option value="">전체</option></select></label>
+      <label>지역 <select id="f-region"><option value="">전체</option></select></label>
+      <label><input type="checkbox" id="f-est" checked> 2026 기준 추정 포함</label>
+      <label><input type="checkbox" id="f-fit"> 내 일정에 맞는 대회만</label>
+    </div>
+    <div class="filters" id="kinds"></div>
+    <div class="tbl listbox" id="listbox"><table id="alllist"></table></div>
+    <p class="small muted">목록 안에서만 스크롤돼요. 행을 누르면 바로 아래에 요약이 펼쳐지고, 위 상세 화면도 그 대회로 바뀌어요.</p>
+  </section>
+
+  <section class="sec" id="majors-sec">
+    <h2>세계 7대 메이저 + 호놀룰루</h2>
+    <p class="small muted">애벗 월드 마라톤 메이저는 2025년 시드니가 합류해 7개예요. 2027 날짜는 대회별 개최 관례(요일·주차)로 추정했고, 접수 시기도 예년 패턴이라 공식 사이트 확인이 필요해요. 연차는 2일 규칙 기준.</p>
+    <div class="tbl"><table id="majors"></table></div>
+  </section>
+
+  <div class="callout small"><b>대회 간 간격 규칙</b> · 풀코스 후 회복 2주(풀 재도전은 최소 8주) · 풀 3주 전~대회일은 시차 큰 해외 금지 · 하프 튠업은 풀 2~4주 전 · 32km 훈련 대회는 풀 3~7주 전.</div>
+
+  <footer>
+    <span id="src"></span>
+    <span>📌 기후는 평년 경향 — 대회 1주 전 예보·대기질 재확인. 추정 날짜는 공식 공지 후 JSON에서 교체하세요. 페이스는 목표 기록 기반 참고치.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+const D=JSON.parse(document.getElementById('race-data').textContent);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DOW=['일','월','화','수','목','금','토'];
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+const fmt=d=>(d.getMonth()+1)+'/'+d.getDate();
+const fmtW=d=>fmt(d)+'('+DOW[d.getDay()]+')';
+const today=new Date();today.setHours(0,0,0,0);
+const dday=d=>Math.round((d-today)/864e5);
+const PRI={A:'메인 A',B:'서브 B',C:'훈련 대회',F:'재미런·선택',W:'가을 후보',O:'해외',L:'전국 대회'};
+const FIT={g:'일정에 맞음',y:'조건부',r:'비추'};
+const store={get(k,f){try{const v=localStorage.getItem('mar27:'+k);return v==null?f:JSON.parse(v);}catch(e){return f;}},set(k,v){try{localStorage.setItem('mar27:'+k,JSON.stringify(v));}catch(e){}}};
+$('#asof').textContent=D.asOf; $('#src').textContent='출처: '+D.source+', races_2027.json(2026-12-14).';
+const races=D.races.map(r=>({...r,d:parse(r.date)})).sort((a,b)=>a.d-b.d);
+const byId=Object.fromEntries(races.map(r=>[r.id,r]));
+
+/* ---- 전국 대회 목록: 등록 2027 + 2026 풀코스 추정 ---- */
+const core=s=>s.replace(/\d{4}|제\s*\d+\s*회|\(.*?\)|\s|마라톤|대회|국제/g,'');
+const kindOf=(n,k)=>/트레일|UTMB|울트라|산악|JTR|백야드/.test(n+k)||/(100|90|60|50)\s*km/.test(k)?'trail':/풀/.test(k)?'full':/하프/.test(k)?'half':'short';
+const fmtD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const LK=Object.entries(D.links||{}).map(([k,v])=>{const [y,n]=k.split('|');return {y,n,c:core(n),no:v[0],hp:v[1],reg:v[2],st:v[3]};});
+function linkOf(name,year){const c=core(name);return LK.find(l=>l.y==year&&l.n===name)||LK.find(l=>l.y==year&&c&&l.c===c)||LK.find(l=>l.y==year&&c.length>=3&&l.c.length>=3&&(l.c.includes(c)||c.includes(l.c)));}
+const RR=no=>'http://www.roadrun.co.kr/schedule/view.php?no='+no;
+races.forEach(r=>{const l=r.priority==='O'?null:linkOf(r.name,2027)||(r.est?linkOf(r.name,2026):null);
+  r.hp=(D.officialUrls||{})[r.id]||(l&&l.hp)||''; if(l){r.no=l.no; if(l.y==2027&&l.reg)r.regp=l.reg; else if(l.reg)r.regPrev=l.reg; if(!r.time&&l.st)r.time=l.st;}});
+const LIST=[];
+D.all27.forEach((x,i)=>{const d=parse(x[0]);const c=core(x[1]);
+  const cur=races.find(r=>+r.d===+d&&!r.est&&(()=>{const rc=core(r.name);return rc&&(rc.includes(c)||c.includes(rc));})());
+  const l=linkOf(x[1],2027)||{};
+  LIST.push({id:cur?cur.id:'r'+i,d,name:x[1],dist:x[2],venue:x[3],region:x[4],org:x[5],est:false,kind:kindOf(x[1],x[2]),cur:!!cur,hp:l.hp||'',no:l.no,regp:l.reg,st:l.st});});
+D.full26.forEach((x,i)=>{if(x[6])return;const d=addD(parse(x[0]),364);const l=linkOf(x[1],2026)||{};
+  LIST.push({id:'e'+i,d,name:'2027 '+x[1],dist:x[2],venue:x[3],region:x[4],org:x[5],est:true,ref:x[0],kind:kindOf(x[1],x[2]),cur:false,hp:l.hp||'',no:l.no,regPrev:l.reg,st:l.st});});
+LIST.sort((a,b)=>a.d-b.d);
+
+/* 기후·활용법 자동 생성 (평년 경향 근사) */
+const LO=[-6,-4,1,7,12,18,22,23,17,9,3,-3], HI=[2,5,11,18,23,27,29,30,26,20,12,4];
+const MNOTE=['결빙·칼바람 — 레이어링, 출발 대기 보온','결빙·칼바람 — 레이어링, 출발 대기 보온','황사·미세먼지 시즌, 일교차 큼','꽃가루, 쾌적 — PB 시즌','낮 기온 빠르게 상승, 자외선','장마 시작, 습도 높음','고온다습 — 열사병 주의, 기록보다 완주','고온다습 — 열사병 주의, 기록보다 완주','늦더위·태풍 변수','연중 최적 — PB 시즌','쾌적~쌀쌀, 출발 대기 시 보온','결빙·칼바람 — 레이어링'];
+function climateOf(x){
+  const m=x.d.getMonth(), winter=[10,11,0,1,2].includes(m), reg=x.region;
+  let lo=LO[m],hi=HI[m];
+  if(/부산|울산|경남|전남|제주/.test(reg)){lo+=winter?4:1;hi+=winter?3:1;}
+  else if(/광주|대구|경북|전북/.test(reg)){lo+=winter?2:0;hi+=2;}
+  else if(/강원/.test(reg)){lo-=3;hi-=1;} else if(/충북/.test(reg)){lo-=1;}
+  const extra=[];
+  if(/해변|해안|항|바다|해수욕|다대포|새만금|기장|오시리아|송도/.test(x.venue))extra.push('해안 바람 강함');
+  else if(/한강|강변|천|강 |태화강|금강/.test(x.venue+' '))extra.push('강변 바람으로 체감온도 낮음');
+  if(/대관령|태백|평창/.test(x.venue+x.name))extra.push('고지대 — 서울보다 5℃ 이상 낮음');
+  return `📌 ${reg} ${m+1}월 평년 경향: 아침 ${lo}~${lo+4}℃, 낮 최고 ${hi}℃ 안팎. ${MNOTE[m]}${extra.length?' · '+extra.join(' · '):''}`;
+}
+const A_RACES=()=>races.filter(r=>r.priority==='A'||r.id==='jtbc');
+function adviseOf(x){
+  const As=A_RACES(), wk=t=>Math.round(t/864e5/7*10)/10;
+  const next=As.filter(a=>a.d>=x.d).sort((a,b)=>a.d-b.d)[0], prev=As.filter(a=>a.d<x.d).sort((a,b)=>b.d-a.d)[0];
+  const wb=next?wk(next.d-x.d):99, wa=prev?wk(x.d-prev.d):99, k=x.kind, has32=/3[0-2]\s*k?m/i.test(x.dist);
+  let fit='g',txt,type;
+  const nn=next?next.name.replace(/^2027 /,''):'';
+  if(next&&wb===0){fit='g';txt='내 A 레이스예요.';type='full';}
+  else if(k==='trail'){ if(wb<8||wa<3){fit='r';txt=`트레일·울트라 — ${wb<8?nn+' '+wb+'주 전':'A 레이스 회복기'}라 부상·피로 위험, 비추.`;} else {fit='y';txt='로드 시즌 사이 기분 전환용. 하산 근육 피로가 커서 회복 1~2주 필요.';} type='C';}
+  else if(wa<2){fit='r';txt=`${prev.name.replace(/^2027 /,'')} ${wa}주 후 — 회복 기간. 참가하면 5K 걷뛰 정도만.`;type='F';}
+  else if(wa<4){fit='y';txt=`A 레이스 ${wa}주 후 회복 후반 — 10K 이하 가볍게, 풀·하프 전력 비추.`;type='F';}
+  else if(wb<=1.5){fit='r';txt=`${nn} ${wb}주 전 테이퍼 — 비추.`;type='F';}
+  else if(wb<=4.5){ if(k==='half'||k==='full'){fit='g';txt=`${nn} ${wb}주 전 — 튠업 하프 적기 (HMP로 15km 후 여유 마무리).`+(k==='full'?' 풀 종목은 피하고 하프·10K로.':'');type='C';}
+    else{fit='g';txt=`${nn} ${wb}주 전 — 10K로 스피드 점검.`;type='C';} if(has32&&wb>=3){txt+=' 32km 종목이면 마지막 장거리로 활용 가능.';} }
+  else if(wb<=8.5){ if(has32){fit='g';txt=`${nn} ${wb}주 전 — 32km 장거리 훈련 대회로 적합 (앞 22km 이지 + MP 10km).`;}
+    else if(k==='full'){fit='y';txt=`${nn} ${wb}주 전 풀 — 전력 완주는 A 레이스를 망쳐요. 참가한다면 MP 25~30km 후 조깅 마무리.`;}
+    else if(k==='half'){fit='g';txt=`${nn} ${wb}주 전 — 하프로 페이스 점검 (MP+10초).`;} else {fit='g';txt=`${nn} ${wb}주 전 — 10K 스피드 점검.`;} type='C';}
+  else { if(k==='full'&&wb<16){fit='y';txt=`${nn} ${wb}주 전 풀 — 두 번 전력 풀은 무리. 참가한다면 훈련 페이스로 30km까지, 또는 하프 종목으로.`;type='C';}
+    else if(k==='full'){fit='g';txt=`A 레이스와 충분히 떨어져 있어 독립 풀 도전 가능 (16주 블록 권장).`;type='full';}
+    else if(k==='half'){fit='g';txt='하프 PB 도전·스피드 시즌 대회로 좋아요.';type='half';} else {fit='g';txt='10K PB·스피드 점검용.';type='C';} }
+  const m=x.d.getMonth();
+  if([5,6,7].includes(m)&&k!=='trail'){txt+=' 여름 대회는 기록보다 완주·더위 적응 목적으로.';if(fit==='g')fit='y';}
+  const trip=D.trips.find(t=>parse(t.start)<=x.d&&parse(t.end)>=x.d);
+  if(trip){txt+=` ⚠ ${trip.name} 기간과 겹침.`;fit=fit==='g'?'y':fit;}
+  return {fit,txt,type};
+}
+LIST.forEach(x=>{x.adv=adviseOf(x);});
+LIST.filter(x=>x.cur).forEach(x=>{const r=byId[x.id];if(r&&!r.hp&&x.hp)r.hp=x.hp;if(r&&!r.no)r.no=x.no;});
+LIST.filter(x=>!x.cur).forEach(x=>{byId[x.id]={id:x.id,name:x.name,d:x.d,date:fmtD(x.d),est:x.est,region:x.region,venue:x.venue,dist:x.dist.replace(/,/g,'·'),org:x.org,priority:'L',plan:null,raceType:x.adv.type,hp:x.hp,no:x.no,regp:x.regp,regPrev:x.regPrev,time:x.st,
+  climate:climateOf(x),strategy:x.adv.txt+(x.est?` (2026년 ${x.ref} 개최 → 2027 같은 요일로 추정, 공지 확인 필요)`:''),fit:x.adv.fit};});
+
+/* ---- season lanes ---- */
+const Y0=new Date(2027,0,1),Y1=new Date(2028,0,1);
+const pos=d=>Math.max(0,Math.min(100,(d-Y0)/(Y1-Y0)*100));
+/* 훈련 대회 후보(지방 포함)와 트레일·울트라 풀 — 전국 목록에서 자동 선별 */
+const REG_TRAIN=LIST.filter(x=>!x.cur&&x.kind!=='trail'&&x.adv.type==='C'&&x.adv.fit==='g').map(x=>{const r=byId[x.id];r.pool='train';return r;});
+const TRAIL=LIST.filter(x=>x.kind==='trail').map(x=>{const r=byId[x.id];r.pool='trail';return r;});
+const METRO=/서울|경기|인천/;
+const cls=r=>r.pool==='trail'?'p-T':r.pool==='train'?'p-C rg':'p-'+r.priority;
+const label=r=>r.pool==='trail'?'트레일·울트라':r.pool==='train'?(METRO.test(r.region)?'훈련 후보':'지방 훈련 후보'):PRI[r.priority];
+function renderLanes(sel){
+  const lanes=[['A','메인 A',races.filter(r=>['A','B'].includes(r.priority))],['W','가을 후보',races.filter(r=>r.priority==='W')],['O','해외 메이저',races.filter(r=>r.priority==='O')],
+    ['C','훈련 대회',races.filter(r=>r.priority==='C').concat(REG_TRAIN)],['T','트레일·울트라',TRAIL],['F','재미런',races.filter(r=>r.priority==='F')]];
+  const trips=D.trips.map(t=>`<div class="trip" style="left:${pos(parse(t.start))}%;width:${Math.max(.6,pos(addD(parse(t.end),1))-pos(parse(t.start)))}%" title="${esc(t.name)}"></div>`).join('');
+  const tl=(today>=Y0&&today<Y1)?`<div class="todayline" style="left:${pos(today)}%"></div>`:'';
+  let h=lanes.map(([k,label,list])=>`<div class="lane lane-${k}"><span class="ln">${label}</span><div class="bar">${trips}${tl}${
+    list.map((r,i)=>`<button type="button" class="dot ${cls(r)}${r.est?' est':''}${r.id===sel?' sel':''}" style="left:${pos(r.d)}%" data-race="${r.id}" aria-label="${esc(r.name)} ${fmt(r.d)}" title="${esc(fmt(r.d)+' '+r.name+' · '+r.region)}">${r.city?`<span class="lb${i%2?' dn':''}">${esc(r.city)}</span>`:r.id==='jtbc'?`<span class="lb dn">JTBC</span>`:(r.priority==='A'||r.priority==='B'||r.id==='jtbc'||r.id==='chuncheon')?`<span class="lb">${esc(r.name.replace(/^2027 |\s*\(.*\)$/g,'').slice(0,8))}</span>`:''}</button>`).join('')
+  }</div></div>`).join('');
+  h+=`<div class="ticks"><span></span><div class="row">${Array.from({length:12},(_,m)=>`<span style="left:${pos(new Date(2027,m,1))}%">${m+1}월</span>`).join('')}</div></div>`;
+  $('#lanes').innerHTML=h;
+}
+
+/* ---- filters & bibs ---- */
+const FILTERS=[['all','주요 대회'],['main','A·B·가을'],['C','훈련 대회 (지방 포함)'],['T','트레일·울트라'],['F','재미런'],['O','해외']];
+let filter=store.get('filter','all');
+function bibPool(){
+  if(filter==='C')return races.filter(r=>r.priority==='C').concat(REG_TRAIN).sort((a,b)=>a.d-b.d);
+  if(filter==='T')return TRAIL;
+  if(filter==='main')return races.filter(r=>['A','B','W'].includes(r.priority));
+  if(filter==='all')return races;
+  return races.filter(r=>r.priority===filter);
+}
+function renderBibs(sel){
+  $('#filters').innerHTML=FILTERS.map(([k,l])=>`<button type="button" data-filter="${k}" class="${filter===k?'on':''}">${l}${k==='C'?` <span class="num muted">${races.filter(r=>r.priority==='C').length+REG_TRAIN.length}</span>`:k==='T'?` <span class="num muted">${TRAIL.length}</span>`:''}</button>`).join('');
+  $('#bibs').innerHTML=bibPool().map(r=>{const dd=dday(r.d);return `<button type="button" class="bib ${cls(r)}${r.est?' est':''}${r.id===sel?' sel':''}" data-race="${r.id}">
+    <span class="top"><span class="dt">${fmt(r.d)}</span><span class="dd">${dd>0?'D-'+dd:dd===0?'D-DAY':'종료'}</span></span>
+    <span class="nm">${esc(r.name.replace(/^2027\s+/,''))}</span>
+    <span class="sub">${esc(r.region)} · ${esc(r.dist)}</span>
+    <span class="meta"><span class="tag pri ${cls(r)}">${label(r)}</span>${r.est?'<span class="tag warn">추정</span>':''}${r.regp?regState(r.regp):''}</span></button>`;}).join('');
+}
+
+/* ---- paces ---- */
+const toSec=s=>{const p=String(s).trim().split(':').map(Number);if(p.some(isNaN))return null;return p.length===3?p[0]*3600+p[1]*60+p[2]:p.length===2?p[0]*60+p[1]:null;};
+const pace=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+let goals=store.get('goals',{full:'4:00:00',half:'1:50:00',peak:65});
+
+/* ---- plans ---- */
+const PLANS={
+ full16:{weeks:[[16,'베이스',20,65,'이지 + 스트라이드 6회'],[15,'베이스',22,70,'언덕 8×200m'],[14,'베이스',24,75,'템포 6km'],[13,'회복',18,60,'이지만'],
+  [12,'빌드',26,80,'MP 10km'],[11,'빌드',28,85,'인터벌 5×1km'],[10,'빌드',30,90,'MP 14km'],[9,'회복',22,65,'이지 + 스트라이드'],
+  [8,'피크',30,90,'MP 16km'],[7,'피크',32,95,'인터벌 6×1km'],[6,'피크',26,80,'템포 10km'],[5,'피크',34,100,'MP 18~20km'],
+  [4,'피크',30,95,'인터벌 5×1.2km'],[3,'피크',32,90,'마지막 장거리 (MP 25km 포함)'],[2,'테이퍼',21,65,'MP 8km'],[1,'테이퍼',0,40,'D-5 MP 5km → 대회']],
+  race:[['D-7','마지막 중거리 16~18km 이지'],['D-5','MP 5km + 이지'],['D-3','탄수화물 로딩 시작 (체중 kg × 8~10g/일)'],['D-2','휴식 또는 20분 조깅'],['D-1','배번 수령·이동, 15분 조깅 + 스트라이드 4회, 일찍 취침'],['D-DAY','출발 3시간 전 식사, 1시간 전 도착, 10분 워밍업'],['D+1~3','걷기·마사지·수면'],['D+4~14','이지 30~40분, 강도 금지 → D+15 정상 복귀']]},
+ half10:{weeks:[[10,'베이스',14,70,'이지 + 스트라이드'],[9,'빌드',16,80,'템포 6km'],[8,'빌드',18,85,'인터벌 6×1km'],[7,'회복',12,65,'이지만'],
+  [6,'피크',18,90,'HMP 8km'],[5,'피크',20,100,'인터벌 5×1.2km'],[4,'피크',18,95,'HMP 10km'],[3,'피크',20,90,'템포 10km'],[2,'테이퍼',15,70,'HMP 5km'],[1,'테이퍼',0,45,'D-4 HMP 3km → 대회']],
+  race:[['D-4','HMP 3km + 이지'],['D-2','휴식'],['D-1','조깅 20분 + 스트라이드 4회'],['D-DAY','출발 2.5시간 전 식사, 15분 워밍업'],['D+1~5','이지 회복런 → D+7 정상 훈련']]},
+ C:{race:[['D-3','주중 강도 훈련 1회만, 나머지 이지'],['D-1','휴식 또는 20분 조깅'],['D-DAY','지정한 페이스 지키기 (기록 욕심 금지)'],['D+1~2','회복 조깅 30분 → 다음 주 정상 블록']]},
+ F:{race:[['D-DAY','훈련 블록 그대로, 대회는 즐기기'],['D+1','이지']]}
+};
+
+function overlaps(ws,we){
+  const tr=D.trips.filter(t=>parse(t.start)<=we&&parse(t.end)>=ws).map(t=>t.name);
+  const rc=races.filter(r=>r.d>=ws&&r.d<=we).map(r=>r);
+  return {tr,rc};
+}
+
+function renderDetail(id){
+  const r=byId[id]; if(!r) return;
+  const dd=dday(r.d);
+  const fullS=toSec(goals.full)||14400, halfS=toSec(goals.half)||6600;
+  let html=`<div class="dhead p-${r.priority}">
+    <div class="bigdate"><b>${fmt(r.d)}</b><span>${DOW[r.d.getDay()]}요일 · ${dd>0?'D-'+dd:dd===0?'D-DAY':'종료'}</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+      <h2>${esc(r.name)}</h2>
+      <div class="meta"><span class="tag pri p-${r.priority}">${PRI[r.priority]}</span>${r.est?'<span class="tag warn">날짜 추정 · 공지 대기</span>':'<span class="tag">공식 등록</span>'}<span class="tag">${esc(r.region)}</span><span class="tag">${esc(r.dist)}</span>${r.label?`<span class="tag">${esc(r.label)}</span>`:''}${r.fit?`<span class="tag"><i class="fit ${r.fit}"></i>${FIT[r.fit]}</span>`:''}</div>
+      <p class="small muted">${[r.venue,r.time&&('출발 '+r.time),r.fee,r.reg,r.org&&('주최 '+r.org)].filter(Boolean).map(esc).join(' · ')}</p>
+      ${r.regp?`<p class="small"><b>접수기간</b> ${esc(r.regp)} <span class="muted">(주최 등록 정보)</span>${regState(r.regp)}</p>`:''}
+      ${r.regPrev?`<p class="small"><b>2026 접수기간</b> ${esc(r.regPrev)} <span class="muted">→ 2027도 비슷한 시기 예상</span></p>`:''}
+      ${linkBtns(r)}
+    </div></div>`;
+
+  if(r.target&&byId[r.target]){const t=byId[r.target];const w=Math.round((t.d-r.d)/864e5/7*10)/10;html+=`<p class="small">이 대회는 <b>${esc(t.name)}</b> ${w}주 전 훈련 대회예요.</p>`;}
+
+  html+=`<div class="cols">
+    <div class="box clim"><h4>기후·컨디션</h4><p>${esc(r.climate)}</p></div>
+    <div class="box"><h4>레이스 전략</h4><p>${esc(r.strategy)}</p></div>
+    ${r.gear||r.logistics?`<div class="box"><h4>준비물·이동</h4><p>${esc([r.gear,r.logistics].filter(Boolean).join(' / '))}</p></div>`:''}
+  </div>`;
+
+  const P=r.plan?PLANS[r.plan]:r.raceType==='full'?PLANS.full16:r.raceType==='half'?PLANS.half10:(r.priority==='C'||r.raceType==='C')?PLANS.C:PLANS.F;
+  html+=`<div class="cols p-${r.priority}"><div class="box"><h4>대회 주 일정</h4><ul class="rw">${P.race.map(([k,v])=>{
+    const m=/^D([+-])(\d+)/.exec(k); const dt=m?addD(r.d,(m[1]==='+'?1:-1)*+m[2]):r.d;
+    return `<li><span class="k">${k}</span><span>${k.includes('~')?'':`<span class="muted num small">${fmtW(dt)}</span> `}${esc(v)}</span></li>`;}).join('')}</ul></div>`;
+
+  if(r.plan){
+    const isFull=r.plan==='full16';
+    const mp=isFull?fullS/42.195:(halfS/21.0975)*1.06, hmp=isFull?mp*0.955:halfS/21.0975;
+    html+=`<div class="box"><h4>목표 기록과 페이스 (참고치)</h4>
+      <div class="inputs"><label>풀 <input type="text" id="g-full" value="${esc(goals.full)}" inputmode="numeric"></label><label>하프 <input type="text" id="g-half" value="${esc(goals.half)}" inputmode="numeric"></label><label>피크 주간 <input type="number" id="g-peak" min="20" max="160" value="${goals.peak}"> km</label></div>
+      <div class="paces">
+        <div class="pace"><b>${pace(mp*1.18)}~${pace(mp*1.28)}</b><span>이지 /km</span></div>
+        <div class="pace"><b>${pace(mp)}</b><span>MP /km</span></div>
+        <div class="pace"><b>${pace(hmp)}</b><span>HMP·템포 /km</span></div>
+        <div class="pace"><b>${pace(mp*0.9)}</b><span>인터벌 /km</span></div>
+      </div><p class="small muted">${isFull?'풀 목표 기준':'하프 목표 기준'}. 형식 h:mm:ss.</p></div>`;
+  }
+  html+='</div>';
+
+  if(r.plan){
+    const P2=PLANS[r.plan];
+    const rows=P2.weeks.map(([n,ph,lr,pct,key])=>{
+      const we=addD(r.d,-(n-1)*7), ws=addD(we,-6);
+      const st=we<today?'past':(ws<=today&&today<=we?'now':'');
+      const o=overlaps(ws,we);
+      const others=o.rc.filter(x=>x.id!==r.id);
+      const notes=[...o.tr.map(t=>`<span class="tag warn">${esc(t)}</span>`),...others.map(x=>`<span class="tag pri p-${x.priority}">${esc(x.name.replace(/^2027 /,''))} ${fmt(x.d)}</span>`)];
+      const tripTip=o.tr.length?' 여행 주간: 이지 4회 + 장거리 1회만 유지':'';
+      return `<tr class="${st}${n===1?' raceweek':''}"><td class="num">${n===1?'대회 주':n+'주 전'}</td><td class="num">${fmt(ws)}~${fmt(we)}</td><td><span class="ph ${ph}">${ph}</span></td><td class="num">${Math.round(goals.peak*pct/100)}km</td><td>${n===1?esc(r.name):lr+'km'}</td><td>${esc(key)}<span class="muted small">${tripTip}</span></td><td>${notes.join(' ')}</td></tr>`;
+    }).join('');
+    const startW=addD(r.d,-(P2.weeks.length-1)*7-6);
+    html+=`<div class="sec"><h3>${P2.weeks.length}주 훈련 블록 <span class="small muted" style="font-family:var(--f-body)">${fmt(startW)} 시작${startW<today?' · 이미 진행 중':''}</span></h3>
+      <div class="tbl"><table><thead><tr><th>주차</th><th>기간</th><th>단계</th><th>주간 거리</th><th>장거리</th><th>핵심 훈련</th><th>겹치는 일정</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  }
+  $('#detail').innerHTML=html;
+  $('#detail').className='detail p-'+r.priority;
+}
+
+let expanded=null;
+function planFor(r){return r.plan?PLANS[r.plan]:r.raceType==='full'?PLANS.full16:r.raceType==='half'?PLANS.half10:(r.priority==='C'||r.raceType==='C')?PLANS.C:PLANS.F;}
+function quick(r){ if(!r)return '';
+  const P=planFor(r);
+  const wk=P.race.map(([k,v])=>{const m=/^D([+-])(\d+)/.exec(k);const dt=m?addD(r.d,(m[1]==='+'?1:-1)*+m[2]):r.d;
+    return `<li><span class="k">${k}</span><span>${k.includes('~')?'':`<span class="muted num">${fmtW(dt)}</span> `}${esc(v)}</span></li>`;}).join('');
+  return `<div class="qd p-${r.priority}">
+    <div><h4>기후·컨디션</h4><p>${esc(r.climate)}</p></div>
+    <div><h4>내 일정 기준 활용법</h4><p>${esc(r.strategy)}</p>${r.time?`<p class="small muted">출발 ${esc(r.time)}</p>`:''}</div>
+    <div><h4>대회 주 일정</h4><ul class="rw">${wk}</ul></div>
+    <div class="full">${r.regp?`<span class="small"><b>접수</b> ${esc(r.regp)}${regState(r.regp)}</span>`:''}${r.regPrev?`<span class="small"><b>2026 접수</b> ${esc(r.regPrev)}</span>`:''}${linkBtns(r)}${r.plan?'<button type="button" data-goto="detail">훈련 블록 보기 ↑</button>':''}</div>
+  </div>`;}
+function safeUrl(u){return /^https?:\/\//i.test(u||'')?u:'';}
+function linkBtns(r){const a=[];
+  if(safeUrl(r.hp))a.push(`<a class="lk" href="${esc(r.hp)}" target="_blank" rel="noopener noreferrer">공식 홈페이지·접수 ↗</a>`);
+  if(r.no)a.push(`<a class="lk sub" href="${RR(r.no)}" target="_blank" rel="noopener noreferrer">대회 상세(마라톤온라인) ↗</a>`);
+  return a.length?`<div class="links">${a.join('')}</div>`:'';}
+function regState(s){const m=[...String(s).matchAll(/(\d{4})년\s*(\d+)월\s*(\d+)일/g)];if(m.length<2)return '';
+  const st=new Date(+m[0][1],m[0][2]-1,+m[0][3]),en=new Date(+m[1][1],m[1][2]-1,+m[1][3]);
+  if(en<st)return '';
+  return today<st?' <span class="tag">접수 예정</span>':today<=en?' <span class="tag pri p-C">접수 중</span>':' <span class="tag">접수 마감</span>';}
+function renderMajors(sel){
+  const As=[byId.seoul,byId.jtbc].filter(Boolean);
+  const rel=r=>{const a=As.map(a=>({a,w:Math.round((r.d-a.d)/864e5/7*10)/10})).sort((x,y)=>Math.abs(x.w)-Math.abs(y.w))[0];
+    const nm=a.a.id==='seoul'?'서울':'JTBC';return a.w<0?`${nm} ${-a.w}주 전`:`${nm} ${a.w}주 후`;};
+  $('#majors').innerHTML='<thead><tr><th>날짜(추정)</th><th>대회</th><th>기후·코스</th><th>참가 방식</th><th>내 A 레이스와</th><th>연차</th></tr></thead><tbody>'+
+    races.filter(r=>r.priority==='O').map(r=>`<tr class="row${r.id===sel?' sel':''}" data-race="${r.id}" tabindex="0" style="cursor:pointer"><td class="num" style="white-space:nowrap">${fmtW(r.d)}</td><td><b>${esc(r.name)}</b><br>${r.major?'<span class="tag pri p-A">메이저</span>':'<span class="tag">비메이저</span>'}${safeUrl(r.hp)?` <a class="ext" href="${esc(r.hp)}" target="_blank" rel="noopener noreferrer">공식 ↗</a>`:''}</td><td class="small">${esc(r.climate.replace(/^📌\s*/,''))}</td><td class="small">${esc(r.reg)}</td><td class="small">${rel(r)}</td><td class="num${r.leave>2?'" style="color:var(--a)':''}">${r.leave}일</td></tr>`).join('')+'</tbody>';
+}
+const KINDS=[['all','전체'],['full','풀코스'],['half','하프'],['short','10K 이하'],['trail','트레일·울트라']];
+let lf=store.get('lf',{m:'',reg:'',est:true,fit:false,k:'all'});
+function initFilters(){
+  $('#f-month').innerHTML='<option value="">전체</option>'+Array.from({length:12},(_,i)=>`<option value="${i}">${i+1}월</option>`).join('');
+  const regs=[...new Set(LIST.map(x=>x.region))].sort((a,b)=>a.localeCompare(b,'ko'));
+  $('#f-region').innerHTML='<option value="">전체</option>'+regs.map(r=>`<option>${esc(r)}</option>`).join('');
+  $('#f-month').value=lf.m; $('#f-region').value=lf.reg; $('#f-est').checked=lf.est; $('#f-fit').checked=lf.fit;
+}
+function distTags(s){return s.split(',').map(t=>t.trim()).filter(Boolean).map(t=>`<span class="dk ${/^풀/.test(t)?'full':/^하프/.test(t)?'half':''}">${esc(t)}</span>`).join('');}
+function renderList(sel){
+  $('#kinds').innerHTML=KINDS.map(([k,l])=>`<button type="button" data-kind="${k}" class="${lf.k===k?'on':''}">${l} <span class="num muted">${k==='all'?LIST.length:LIST.filter(x=>x.kind===k).length}</span></button>`).join('');
+  const rows=LIST.filter(x=>(lf.m===''||x.d.getMonth()==+lf.m)&&(!lf.reg||x.region===lf.reg)&&(lf.est||!x.est)&&(lf.k==='all'||x.kind===lf.k)&&(!lf.fit||x.adv.fit==='g'));
+  $('#allCount').textContent=`${rows.length} / ${LIST.length}`;
+  let cm=-1,h='<thead><tr><th>날짜</th><th>대회</th><th>종목</th><th>지역·장소</th><th>내 일정 기준</th></tr></thead><tbody>';
+  rows.forEach(x=>{const m=x.d.getMonth(); if(m!==cm){cm=m;h+=`<tr class="mh"><td colspan="5">${m+1}월</td></tr>`;}
+    const short=x.adv.txt.split(/ — |\. /)[0];
+    const expRow=x.id===expanded?`<tr class="exp"><td colspan="5">${quick(byId[x.id])}</td></tr>`:'';
+    h+=`<tr class="row${x.id===sel?' sel':''}" data-race="${x.id}" data-list="1" tabindex="0" aria-expanded="${x.id===expanded}"><td class="num" style="white-space:nowrap">${fmtW(x.d)}${x.est?'<br><span class="tag warn">추정</span>':''}</td><td><b>${esc(x.name.replace(/^2027\s*/,''))}</b>${x.cur?' <span class="tag pri p-A">주요</span>':''}${x.regp?regState(x.regp):''}<br>${safeUrl(x.hp)?`<a class="ext" href="${esc(x.hp)}" target="_blank" rel="noopener noreferrer">홈페이지·접수 ↗</a> `:''}${x.no?`<a class="ext sub" href="${RR(x.no)}" target="_blank" rel="noopener noreferrer">상세 ↗</a>`:''}</td><td>${distTags(x.dist)}</td><td class="small">${esc(x.region)}<br><span class="muted">${esc(x.venue)}</span></td><td class="small"><i class="fit ${x.adv.fit}"></i>${esc(short)}</td></tr>`+expRow;});
+  if(!rows.length)h+='<tr><td colspan="5" class="muted">조건에 맞는 대회가 없어요. 필터를 줄여 보세요.</td></tr>';
+  $('#alllist').innerHTML=h+'</tbody>';
+}
+
+/* ---- state & events ---- */
+let sel=(location.hash||'').slice(1);
+if(!byId[sel]) sel=store.get('sel','seoul');
+if(!byId[sel]) sel='seoul';
+function renderAll(){renderLanes(sel);renderBibs(sel);renderDetail(sel);renderMajors(sel);renderList(sel);}
+function choose(id,scroll){sel=id;store.set('sel',id);if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);renderAll();if(scroll)$('#detail').scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('click',e=>{
+  if(e.target.closest('a'))return;
+  if(e.target.closest('[data-goto]')){$('#detail').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(e.target.closest('tr.exp'))return;
+  const r=e.target.closest('[data-race]'); if(r){ if(r.dataset.list)pickFromList(r.dataset.race); else choose(r.dataset.race,true); return;}
+  const f=e.target.closest('[data-filter]'); if(f){filter=f.dataset.filter;store.set('filter',filter);renderBibs(sel);}
+  const k=e.target.closest('[data-kind]'); if(k){lf.k=k.dataset.kind;store.set('lf',lf);renderList(sel);}
+});
+document.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('tr[data-race]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.dataset.list?pickFromList(r.dataset.race):choose(r.dataset.race,true);}});
+function pickFromList(id){
+  expanded = expanded===id ? null : id;
+  choose(id,false);
+  const box=$('#listbox'), row=box.querySelector(`tr.row[data-race="${CSS.escape(id)}"]`);
+  if(row){const th=box.querySelector('thead');box.scrollTop=Math.max(0,row.offsetTop-(th?th.offsetHeight:0)-6);row.focus({preventScroll:true});}
+}
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(['f-month','f-region','f-est','f-fit'].includes(t.id)){lf={...lf,m:$('#f-month').value,reg:$('#f-region').value,est:$('#f-est').checked,fit:$('#f-fit').checked};store.set('lf',lf);renderList(sel);return;}
+  if(!t.id||!t.id.startsWith('g-'))return;
+  const k=t.id.slice(2); goals[k]=k==='peak'?Math.max(20,parseInt(t.value)||65):t.value;
+  store.set('goals',goals); renderDetail(sel);
+});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h]&&h!==sel){sel=h;renderAll();}});
+initFilters(); renderAll();
+})();
+</script>
+<footer class="site-foot">
+  <p>© 2026 Derek's Platform. All rights reserved.</p>
+  <p class="notice">이 사이트의 글·자료·디자인은 저작권법의 보호를 받습니다. 운영자의 사전 동의 없이 복제·배포·전재하거나 상업적으로 이용할 수 없으며, 출처를 밝힌 짧은 인용만 허용됩니다. AI 학습·데이터 수집(크롤링·스크래핑) 목적의 자동화된 접근과 이용을 금지합니다.</p>
+  <nav class="site-legal" aria-label="사이트 정보" style="max-width:760px;margin:4px 0 0;padding:0;font-size:12px;line-height:1.8;opacity:.75;"><a href="/about/" style="color:inherit">사이트 소개</a> · <a href="/privacy/" style="color:inherit"><b>개인정보처리방침</b></a> · <a href="/contact/" style="color:inherit">문의하기</a></nav>
+</footer><script src="../../assets/catalog.js?v=20261219a"></script><script src="../../assets/sitebar.js?v=20261219b"></script><script src="../../assets/related.js?v=20261219a"></script><script src="../../assets/purpose.js?v=20261219a"></script>
+</body>
+</html>
