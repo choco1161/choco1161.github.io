@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noai, noimageai">
+<title>우리나라 맛집 여행 — 지역 맛집 가게를 여는 입체 보드게임 · Derek's Platform</title>
+<meta name="description" content="주사위를 굴려 서울·부산·경남·제주·울릉도 등 우리나라 18개 지역을 여행하며 땅을 사고, 그 지역 맛집 메뉴로 가게를 열어 통행료를 받는 입체 보드게임. 행운의 열쇠·퀴즈·자유여행·무인도 칸, 컴퓨터와 2~4명 대전.">
+<meta name="keywords" content="보드게임,부루마블,모두의마블,우리나라 여행 게임,맛집 게임,어린이 게임,지역 공부,탑골게임">
+<link rel="canonical" href="https://derekhub.kr/games/korea-food-travel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Derek's Platform">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="우리나라 맛집 여행 — 지역 맛집 가게를 여는 입체 보드게임">
+<meta property="og:description" content="땅을 사고 그 지역 맛집 가게를 열면, 친구 말이 와서 사 먹고 돈을 내요. 놀면서 배우는 우리나라 여행 보드게임.">
+<meta property="og:url" content="https://derekhub.kr/games/korea-food-travel/">
+<meta name="twitter:card" content="summary">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3485743771802527" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d2b3a;--deep:#123b5c;--sun:#ffcf4a;--cream:#fffaf0;--red:#ef4b4b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 "Noto Sans KR",sans-serif;background:linear-gradient(#8fd3f4,#d6f0fb 55%,#fff1c9);overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid #ff6b00;outline-offset:2px}
+h1,h2,h3,.j{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--deep);color:#fff;flex-wrap:wrap}
+header h1{margin:0;font-size:clamp(24px,4vw,36px);line-height:1.05;flex:1}
+header h1 span{color:var(--sun)}
+.hb{background:#ffffff1f;border:0;border-radius:12px;padding:8px 14px;min-height:44px;color:#fff}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:12px;max-width:1400px;margin:0 auto;padding:8px 12px 24px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+#stage{position:relative;overflow:hidden}
+#board{position:absolute;left:50%;transform:translateX(-50%) rotateX(55deg) rotateZ(45deg);transform-style:preserve-3d}
+.slab{position:absolute;inset:-2%;border-radius:4%;background:#4f9d5b;box-shadow:calc(var(--u)*.12) calc(var(--u)*.12) 0 #2f6d3a,calc(var(--u)*.3) calc(var(--u)*.3) calc(var(--u)*.4) #0003}
+.mid{position:absolute;left:12.5%;top:12.5%;width:75%;height:75%;border-radius:5%;background:radial-gradient(circle at 40% 40%,#a8e1f7,#59b6e3 70%);box-shadow:inset 0 0 0 calc(var(--u)*.08) #ffffff80}
+.t{position:absolute;width:12.5%;height:12.5%;transform-style:preserve-3d}
+.fl{position:absolute;inset:4%;border-radius:12%;background:var(--bgc,var(--cream));border:calc(var(--u)*.07) solid var(--g);box-shadow:calc(var(--u)*.06) calc(var(--u)*.06) 0 #00000040;cursor:pointer}
+.bb{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotateZ(-45deg) rotateX(-55deg);transform-style:preserve-3d;pointer-events:none}
+.in{position:absolute;bottom:0;left:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.1em;font-size:max(7px,calc(var(--u)*.15));white-space:nowrap;line-height:1.15}
+.nm{font-family:Jua,sans-serif;background:#fff;border:.14em solid var(--g);border-radius:.6em;padding:.05em .45em;box-shadow:0 .12em 0 #0002;text-align:center}
+.nm i{display:block;font-style:normal;font-size:.75em;color:#555}
+.nm.o{background:var(--g);color:#fff;text-shadow:0 1px 0 #0005}
+.sp b{font-size:2.2em;line-height:1;filter:drop-shadow(0 .1em 0 #0003)}
+.sg{font-family:Jua,sans-serif;background:#fff8dc;border-radius:.4em;padding:0 .35em;font-size:.9em;box-shadow:0 .1em 0 #0002}
+.hs{width:1.5em;height:1.5em;filter:drop-shadow(0 .1em 0 #0004)}
+.lmk{width:3em;height:4em;filter:drop-shadow(0 .15em 0 #0004)}
+.hsr{display:flex;align-items:flex-end}
+.ctr{font-size:calc(var(--u)*.3);text-align:center;color:#fff;text-shadow:0 .06em 0 #0b4e74,0 0 .3em #0006}
+.ctr b{font-family:Jua,sans-serif;font-weight:400;font-size:1.3em;line-height:1.05;display:block}
+.ctr span{font-family:Jua,sans-serif;font-size:.55em;background:#ffcf4a;color:#5a3b00;text-shadow:none;border-radius:1em;padding:.1em .7em;display:inline-block;margin-top:.3em}
+.dec{font-size:calc(var(--u)*.4)}
+.tok{position:absolute;width:0;height:0;transition:left .18s ease,top .18s ease;transform-style:preserve-3d}
+.tok.far{transition:left .6s ease,top .6s ease}
+.tok .sh{position:absolute;width:calc(var(--u)*.36);height:calc(var(--u)*.36);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#0007,#0000 70%)}
+.tok .bb{left:0;top:0}
+.pawn{font-size:max(8px,calc(var(--u)*.17));display:flex;flex-direction:column;align-items:center}
+.pawn b{width:2.3em;height:2.3em;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#fffb,var(--c) 48%);border:.16em solid #fff;box-shadow:0 .2em 0 #0004;display:grid;place-items:center;font-size:1em}
+.pawn u{text-decoration:none;font-family:Jua,sans-serif;font-size:.6em;background:var(--c);color:#fff;border-radius:.5em;padding:0 .4em;margin-top:-.2em;text-shadow:0 1px 0 #0006}
+.tok.on .pawn{animation:bob .9s ease-in-out infinite}
+.tok.hop .pawn{animation:hop .18s ease-out}
+.tok.out{display:none}
+@keyframes bob{50%{transform:translateY(-.35em)}}
+@keyframes hop{50%{transform:translateY(-1em)}}
+#toasts{position:absolute;left:0;right:0;top:8px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:5}
+.toast{font-family:Jua,sans-serif;background:#fff;border-radius:14px;padding:6px 14px;box-shadow:0 4px 14px #0003;font-size:16px;max-width:92%;text-align:center;animation:tin .25s}
+@keyframes tin{from{transform:translateY(-10px);opacity:0}}
+aside{display:flex;flex-direction:column;gap:10px}
+.box{background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 4px 0 #0000001a}
+#turn{font-family:Jua,sans-serif;font-size:20px;text-align:center}
+#turn small{display:block;font-size:14px;color:#666}
+.dice{display:flex;gap:26px;justify-content:center;perspective:700px;padding:14px 0 10px}
+.dw{transform:rotateX(-22deg) rotateY(-28deg);transform-style:preserve-3d}
+.die{width:54px;height:54px;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.3,1)}
+.face{position:absolute;inset:0;background:#fff;border:2px solid #ddd;border-radius:11px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:6px}
+.face i{width:10px;height:10px;border-radius:50%;background:#222;place-self:center;visibility:hidden}
+.face i.v{visibility:visible}.f1 i{background:var(--red);width:14px;height:14px}
+.f1{transform:translateZ(27px)}.f6{transform:rotateY(180deg) translateZ(27px)}.f2{transform:rotateY(90deg) translateZ(27px)}.f5{transform:rotateY(-90deg) translateZ(27px)}.f3{transform:rotateX(90deg) translateZ(27px)}.f4{transform:rotateX(-90deg) translateZ(27px)}
+#roll{width:100%;min-height:54px;border:0;border-radius:16px;background:#ff7a29;color:#fff;font:22px Jua,sans-serif;box-shadow:0 5px 0 #c4520f}
+#roll:disabled{background:#c9c9c9;box-shadow:0 5px 0 #a5a5a5;cursor:default}
+#roll:not(:disabled){animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.03)}}
+.pc{display:flex;gap:10px;align-items:center;padding:8px;border-radius:14px;border:3px solid transparent}
+.pc.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
+.pc.bk{opacity:.4;filter:grayscale(1)}
+.av{width:44px;height:44px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffb,var(--c) 50%);display:grid;place-items:center;font-size:22px;border:3px solid #fff;box-shadow:0 2px 0 #0003}
+.pc b{font-family:Jua,sans-serif;font-weight:400;font-size:18px}
+.pc .cash{font-family:Jua,sans-serif;font-size:20px;color:#0a7b4a;line-height:1.1}
+.pc small{color:#666;font-size:13px}
+.tag{font-size:12px;background:#eef;border-radius:8px;padding:0 6px;margin-left:4px;vertical-align:2px}
+#log{max-height:220px;overflow:auto;font-size:14px;margin:0;padding:0 0 0 2px;list-style:none}
+#log li{padding:4px 0;border-bottom:1px dashed #e4e4e4}
+#fund{font-family:Jua,sans-serif;display:flex;justify-content:space-between;align-items:center;font-size:17px}
+.ov{position:fixed;inset:0;display:none;z-index:2000;background:#0b2a4299;padding:16px;overflow:auto}
+.ov.show{display:grid;place-items:center}
+.card{background:#fff;border-radius:22px;padding:20px;width:min(520px,100%);box-shadow:0 10px 40px #0005;animation:pop .22s}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.card h2{margin:0 0 8px;font-size:28px;line-height:1.1}
+.mb p{margin:6px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btns button{flex:1 1 140px;min-height:48px;border:0;border-radius:14px;background:#2d7ff9;color:#fff;font:18px Jua,sans-serif;padding:8px 12px;box-shadow:0 4px 0 #1b5cc0}
+.btns button small{display:block;font-size:13px;opacity:.9}
+.btns button.ghost{background:#eceff3;color:#333;box-shadow:0 4px 0 #c5cbd3}
+.btns button:disabled{opacity:.4;cursor:default}
+.btns.grid button{flex:1 1 100px;font-size:15px;min-height:44px;background:var(--bc,#2d7ff9);box-shadow:0 3px 0 #0003}
+.fact{background:#eef8ff;border-radius:12px;padding:8px 12px}
+.menus{display:flex;gap:6px;flex-wrap:wrap}
+.menus span{background:#fff4d6;border-radius:10px;padding:2px 8px;font-size:15px}
+.mut{color:#666;font-size:14px}
+.lk{text-align:center;background:linear-gradient(#fff7d1,#ffe08a);border-radius:16px;padding:14px}
+.lk b{font-size:56px;display:block;line-height:1.1}
+.lk h3{margin:4px 0;font-size:26px}
+#setup .card{width:min(760px,100%)}
+.rules{margin:6px 0 10px;padding-left:20px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.seg button{min-height:44px;min-width:56px;border:2px solid #cfd6df;background:#fff;border-radius:12px;font:18px Jua,sans-serif}
+.seg button.sel{background:var(--deep);color:#fff;border-color:var(--deep)}
+.slot{border:2px solid #e6eaf0;border-radius:16px;padding:10px;margin:8px 0}
+.slh{display:flex;justify-content:space-between;align-items:center;font-family:Jua,sans-serif;font-size:18px}
+.tg{border:0;border-radius:10px;background:#eef3ff;min-height:40px;padding:4px 12px;font:16px Jua,sans-serif}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;margin-top:6px}
+.ch{border:3px solid transparent;background:color-mix(in srgb,var(--c) 18%,#fff);border-radius:14px;min-height:64px;font:15px Jua,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ch b{font-size:24px;font-weight:400}
+.ch.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 40%,#fff)}
+.ch:disabled{opacity:.3;cursor:default}
+#go{width:100%;min-height:56px;border:0;border-radius:16px;background:#ff7a29;color:#fff;font:24px Jua,sans-serif;box-shadow:0 5px 0 #c4520f;margin-top:8px}
+.rank{display:flex;align-items:center;gap:10px;padding:6px 0;font-family:Jua,sans-serif;font-size:19px}
+.rank .av{width:40px;height:40px}
+.pz{max-width:1400px;margin:0 auto;padding:8px 12px 0}
+.site-foot{text-align:center;font-size:12px;color:#456;padding:8px 16px 28px}.site-foot p{margin:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>우리나라 <span>맛집 여행</span></h1>
+  <button class="hb" id="snd" aria-label="소리 켜고 끄기">🔊 소리</button>
+  <button class="hb" id="new">새 게임</button>
+</header>
+<div class="pz"><div data-purpose="compact"></div></div>
+<main>
+  <section id="stage"><div id="toasts"></div><div id="board"></div></section>
+  <aside>
+    <div class="box">
+      <div id="turn">게임을 준비해요</div>
+      <div class="dice"><div class="dw"><div class="die" id="d0"></div></div><div class="dw"><div class="die" id="d1"></div></div></div>
+      <button id="roll" disabled>🎲 주사위 굴리기</button>
+    </div>
+    <div class="box" id="fund"><span>💰 관광기금</span><span id="fundv">0원</span></div>
+    <div class="box" id="plist"></div>
+    <div class="box"><h3 style="margin:0 0 4px">여행 일지</h3><ul id="log"></ul></div>
+  </aside>
+</main>
+<footer class="site-foot">
+  <p>캐릭터 이름은 어린이 놀이용으로만 빌려 썼어요. 지역 정보와 음식값은 놀이를 위한 대략적인 값이에요.</p>
+  <p>© 2026 Derek's Platform. All rights reserved.</p>
+  <nav class="site-legal" aria-label="사이트 정보" style="max-width:760px;margin:12px auto 0;padding:0;font-size:12px;line-height:1.8;opacity:.75;text-align:center"><a href="/about/" style="color:inherit">사이트 소개</a> · <a href="/privacy/" style="color:inherit"><b>개인정보처리방침</b></a> · <a href="/contact/" style="color:inherit">문의하기</a></nav>
+</footer>
+<div class="ov" id="modal"></div>
+<div class="ov" id="setup"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const SAL=50000, START=300000, LMC=50000, SHOP=10000;
+const won=n=>{n=Math.round(n);if(n===0)return'0원';if(n>=10000){const m=n/10000;return(Number.isInteger(m)?m:m.toFixed(1))+'만원'}return(n/1000)+'천원'};
+const bat=s=>{const c=s.charCodeAt(s.length-1)-0xAC00;return c>=0&&c<=11171&&c%28!==0};
+const ig=s=>s+(bat(s)?'이':'가'), eul=s=>s+(bat(s)?'을':'를'), eun=s=>s+(bat(s)?'은':'는');
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const CH=[
+ {name:'피카츄',emo:'⚡',col:'#f2b705'},
+ {name:'파이리',emo:'🔥',col:'#ff7a29'},
+ {name:'꼬부기',emo:'🐢',col:'#3fa7f5'},
+ {name:'루카리오',emo:'🐺',col:'#3d4fd1'},
+ {name:'개굴닌자',emo:'🐸',col:'#14808f'},
+ {name:'리자몽',emo:'🐉',col:'#d9372b'}];
+
+const L=(name,price,lm,fact,menu)=>({t:'land',name,price:price*1e4,lm,fact,menu:menu.map(([e,n,p])=>({e,n,p}))});
+const SP=(t,name,e)=>({t,name,e});
+const TILES=[
+ SP('start','출발','🚩'),
+ L('인천',2,'인천대교','인천국제공항이 있는 대한민국의 하늘 관문이에요. 차이나타운에서 짜장면이 처음 생겼다고 알려져 있어요.',[['🍜','짜장면',8000],['🍗','닭강정',10000],['🍝','쫄면',8000]]),
+ L('수원',2,'수원화성','정조 임금 때 쌓은 수원화성은 유네스코 세계유산이에요.',[['🍖','왕갈비',15000],['🍗','통닭',12000],['🥟','만두',7000]]),
+ SP('luck','행운의 열쇠','🔑'),
+ L('춘천',3,'남이섬','호수가 많아서 "호반의 도시"라고 불려요.',[['🥘','닭갈비',12000],['🍜','막국수',9000],['🥔','감자떡',6000]]),
+ L('강릉',3,'경포대','동해 바다와 커피거리로 유명해요. 초당두부는 바닷물로 굳혀서 만들어요.',[['🍲','초당순두부',10000],['☕','바다 커피',6000],['🥣','감자옹심이',10000]]),
+ L('안동',3,'하회마을','하회마을과 하회탈로 유명한 선비의 고장이에요.',[['🥘','안동찜닭',14000],['🐟','간고등어',12000],['🍚','헛제사밥',10000]]),
+ SP('island','무인도','🏝️'),
+ L('대전',4,'한빛탑','과학의 도시! 1993년에 대전 엑스포가 열렸어요.',[['🥐','튀김소보로',5000],['🍜','칼국수',9000],['🌶️','두부두루치기',12000]]),
+ L('전주',4,'한옥마을','한옥 수백 채가 모인 한옥마을과 비빔밥의 고장이에요.',[['🍚','전주비빔밥',12000],['🍲','콩나물국밥',9000],['🍱','한정식',20000]]),
+ SP('quiz','퀴즈','❓'),
+ L('광주',4,'무등산','"빛고을"이라는 뜻의 도시예요. 무등산은 국립공원이에요.',[['🍖','떡갈비',15000],['🦆','오리탕',15000],['🍙','주먹밥',5000]]),
+ L('목포',5,'유달산','서해와 남해가 만나는 항구 도시예요.',[['🐙','세발낙지',18000],['🐟','민어회',20000],['🦀','꽃게무침',15000]]),
+ L('여수',5,'오동도','"여수 밤바다"로 유명하고 2012년 세계박람회가 열렸어요.',[['🥬','갓김치',8000],['🦀','게장백반',15000],['🐟','서대회',14000]]),
+ SP('fest','지역 축제','🎉'),
+ L('대구',5,'팔공산','여름에 아주 더운 분지 도시예요. 옛날부터 사과로 유명했어요.',[['🥟','납작만두',6000],['🍖','찜갈비',18000],['🍲','따로국밥',10000]]),
+ SP('luck','행운의 열쇠','🔑'),
+ L('경주',6,'불국사','신라 천 년의 수도! 불국사와 석굴암은 세계유산이에요.',[['🥮','경주빵',6000],['🥬','쌈밥',12000],['🍞','찰보리빵',5000]]),
+ L('포항',6,'호미곶','해돋이 명소 호미곶에는 바다 위 "상생의 손" 조각이 있어요.',[['🐟','과메기',15000],['🥗','물회',15000],['🦀','대게',20000]]),
+ L('경남',6,'한려수도','통영은 충무김밥, 진주는 촉석루로 유명해요. 이순신 장군의 한산도 대첩도 경남 바다에서 있었어요.',[['🍙','충무김밥',9000],['🍩','통영 꿀빵',5000],['🦪','굴국밥',10000]]),
+ L('부산',7,'해운대','대한민국 제2의 도시이자 가장 큰 항구 도시예요.',[['🍲','돼지국밥',10000],['🍜','밀면',9000],['🥞','씨앗호떡',4000]]),
+ SP('free','자유여행','✈️'),
+ L('울릉도',7,'독도','울릉도 동쪽 바다에 우리 땅 독도가 있어요. 오징어와 호박엿이 유명해요.',[['🦑','오징어',15000],['🍬','호박엿',5000],['🍚','따개비밥',13000]]),
+ SP('quiz','퀴즈','❓'),
+ L('제주',8,'성산일출봉','화산섬 제주! 한라산은 남한에서 가장 높은 산(1,947m)이에요.',[['🥩','흑돼지구이',20000],['🍜','고기국수',10000],['🍊','감귤',5000]]),
+ SP('luck','행운의 열쇠','🔑'),
+ SP('tax','관광세','💸'),
+ L('서울',9,'경복궁','대한민국의 수도예요. 조선의 궁궐 경복궁이 있어요.',[['🍢','떡볶이',6000],['🥞','빈대떡',10000],['🥩','불고기',20000]])];
+const GC=['#ff8a3d','#19a7a0','#e84a6f','#5b5ff0'];
+const side=i=>i<7?0:i<14?1:i<21?2:3;
+const rc=i=>i<=7?[7,7-i]:i<=14?[7-(i-7),0]:i<=21?[0,i-14]:[i-21,7];
+
+const QUIZ=[
+ ['대한민국의 수도는?','서울',['부산','대전']],
+ ['남한에서 가장 높은 산은?','한라산',['설악산','지리산']],
+ ['독도는 어느 섬 동쪽에 있을까요?','울릉도',['제주도','강화도']],
+ ['불국사와 석굴암이 있는 도시는?','경주',['안동','전주']],
+ ['한글을 만든 임금님은?','세종대왕',['정조','태조']],
+ ['대한민국의 나라꽃(국화)은?','무궁화',['진달래','개나리']],
+ ['비빔밥으로 유명한 도시는?','전주',['인천','포항']],
+ ['우리나라에서 가장 큰 섬은?','제주도',['울릉도','거제도']],
+ ['해운대 해수욕장이 있는 도시는?','부산',['강릉','여수']],
+ ['닭갈비로 유명한 "호반의 도시"는?','춘천',['대구','목포']],
+ ['하회마을과 하회탈로 유명한 도시는?','안동',['수원','광주']],
+ ['2018년 겨울 올림픽이 열린 곳은?','평창',['제주','부산']],
+ ['우리나라 국기의 이름은?','태극기',['무궁화기','한강기']],
+ ['남한에서 가장 긴 강은?','낙동강',['한강','금강']],
+ ['이순신 장군이 만든 철갑 배는?','거북선',['돛단배','유람선']],
+ ['우리나라 돈의 단위는?','원',['엔','달러']],
+ ['성산일출봉이 있는 곳은?','제주도',['울릉도','강원도']],
+ ['2012년 여수에서 열린 큰 행사는?','세계박람회',['올림픽','월드컵']],
+ ['1993년 엑스포가 열린 과학의 도시는?','대전',['대구','광주']],
+ ['서해안에 넓게 펼쳐진 진흙 땅을 뭐라고 할까요?','갯벌',['사막','빙하']],
+ ['우리나라 동쪽 바다의 이름은?','동해',['서해','남해']],
+ ['수원화성을 쌓도록 한 임금님은?','정조',['세종','광해군']],
+ ['인천 차이나타운에서 처음 생겼다고 알려진 음식은?','짜장면',['떡볶이','김밥']],
+ ['"빛고을"이라는 뜻을 가진 도시는?','광주',['대전','울산']]];
+
+/* ---------- state ---------- */
+let S={screen:'setup'};
+let GEN=0; const ABORT={abort:1};
+const chk=g=>{if(g!==GEN)throw ABORT};
+const sleep=ms=>{const g=GEN;return new Promise(r=>setTimeout(r,ms)).then(()=>chk(g))};
+const cur=()=>S.players[S.turn];
+const others=p=>S.players.filter(q=>q!==p&&!q.bankrupt);
+const toll=i=>{const st=S.tiles[i];if(!st||!st.shops||st.menu==null)return 0;return TILES[i].menu[st.menu].p*st.shops*(st.lm?2:1)};
+const tileVal=i=>{const st=S.tiles[i];return TILES[i].price+st.shops*SHOP+(st.lm?LMC:0)};
+const owned=p=>Object.keys(S.tiles).map(Number).filter(i=>S.tiles[i].owner===p.id);
+const assets=p=>p.cash+owned(p).reduce((a,i)=>a+tileVal(i),0);
+
+/* ---------- sound ---------- */
+let ac,mute=false;
+function beep(f=660,d=.09,type='sine',v=.07){if(mute)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const coin=()=>{beep(988,.08,'square',.04);setTimeout(()=>beep(1319,.15,'square',.04),80)};
+const sad=()=>{beep(330,.15,'triangle');setTimeout(()=>beep(247,.25,'triangle'),140)};
+
+/* ---------- ui helpers ---------- */
+const board=$('#board'),stage=$('#stage'),M=$('#modal');
+function toast(h,ms=2600){const d=document.createElement('div');d.className='toast';d.innerHTML=h;$('#toasts').prepend(d);const ts=$('#toasts').children;while(ts.length>3)ts[ts.length-1].remove();setTimeout(()=>d.remove(),ms)}
+function log(s){S.log.unshift(s);S.log.length=Math.min(S.log.length,40);$('#log').innerHTML=S.log.map(x=>`<li>${x}</li>`).join('')}
+let modalOpen=false;
+function ask({title,body='',btns,grid=false}){
+  const g=GEN;
+  return new Promise(res=>{
+    modalOpen=true;M.classList.add('show');
+    M.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h2>${title}</h2><div class="mb">${body}</div><div class="btns ${grid?'grid':''}">${btns.map((b,k)=>`<button data-k="${k}" class="${b.cls||''}" ${b.dis?'disabled':''} ${b.style?`style="${b.style}"`:''}>${b.label}</button>`).join('')}</div></div>`;
+    setTimeout(()=>M.querySelector('.btns button:not([disabled])')?.focus(),30);
+    M.onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;closeModal();beep(784,.06);res(btns[+b.dataset.k].v)};
+  }).then(v=>{chk(g);return v});
+}
+function closeModal(){M.classList.remove('show');M.innerHTML='';M.onclick=null;modalOpen=false}
+
+/* ---------- dice ---------- */
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const ROT={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};
+const spins=[0,0];
+for(const k of[0,1])$('#d'+k).innerHTML=[1,2,3,4,5,6].map(v=>`<div class="face f${v}">${Array.from({length:9},(_,j)=>`<i class="${PIPS[v].includes(j)?'v':''}"></i>`).join('')}</div>`).join('');
+function showDie(k,v){spins[k]+=2;const[x,y]=ROT[v];$('#d'+k).style.transform=`rotateX(${x+360*spins[k]}deg) rotateY(${y+360*spins[k]+(k?0:0)}deg)`}
+async function rollDice(){
+  const a=1+rnd(6),b=1+rnd(6);
+  showDie(0,a);showDie(1,b);
+  for(let i=0;i<5;i++)setTimeout(()=>beep(300+rnd(300),.03,'square',.03),i*120);
+  await sleep(950);
+  beep(a===b?1046:660,.12);
+  return[a,b];
+}
+let rollRes=null;
+const rollBtn=$('#roll');
+rollBtn.onclick=()=>{if(rollRes){const r=rollRes;rollRes=null;rollBtn.disabled=true;r()}};
+addEventListener('keydown',e=>{if(e.code==='Space'&&rollRes&&!modalOpen&&!$('#setup').classList.contains('show')){e.preventDefault();rollBtn.click()}});
+function waitRoll(label){const g=GEN;rollBtn.textContent=label||'🎲 주사위 굴리기';rollBtn.disabled=false;return new Promise(r=>rollRes=r).then(()=>chk(g))}
+
+/* ---------- board ---------- */
+const house=c=>`<svg class="hs" viewBox="0 0 20 20"><path d="M1 10 10 2l9 8z" fill="#8a3324"/><rect x="4" y="9.5" width="12" height="9" fill="${c}" stroke="#0004"/><rect x="8.5" y="12.5" width="3" height="6" fill="#fffa"/></svg>`;
+const tower=c=>`<svg class="lmk" viewBox="0 0 40 54"><rect x="7" y="20" width="26" height="33" rx="2" fill="${c}" stroke="#0004"/><path d="M2 22 20 5l18 17z" fill="#c0392b"/><path d="M20 5V0" stroke="#333" stroke-width="1.5"/><path d="M20 0h9l-3 2.5 3 2.5h-9z" fill="#ffcf4a"/>${[0,1,2].map(r=>[0,1].map(c2=>`<rect x="${11+c2*12}" y="${25+r*8}" width="6" height="5" fill="#fff9"/>`).join('')).join('')}<rect x="17" y="44" width="6" height="9" fill="#5b3a1a"/></svg>`;
+const DECO=[['⛰️',30,35],['🌲',38,30],['⛵',62,40],['🐳',55,66],['🌲',33,60],['🏔️',66,58]];
+function buildBoard(){
+  board.innerHTML=`<div class="slab"></div><div class="mid"></div>`+
+   TILES.map((T,i)=>{const[r,c]=rc(i);return`<div class="t" id="t${i}" data-i="${i}" style="left:${c*12.5}%;top:${r*12.5}%;--g:${T.t==='land'?GC[side(i)]:'#9aa5b1'}"><div class="fl"></div><div class="bb"><div class="in"></div></div></div>`}).join('')+
+   DECO.map(([e,x,y])=>`<div class="bb" style="left:${x}%;top:${y}%"><div class="in dec">${e}</div></div>`).join('')+
+   `<div class="bb" style="left:50%;top:50%"><div class="in ctr"><b>대한민국<br>맛집 여행</b><span id="cfund">관광기금 0원</span></div></div>`+
+   S.players.map(p=>`<div class="tok" id="k${p.id}"><div class="sh"></div><div class="bb"><div class="in"><div class="pawn" style="--c:${p.col}"><b>${p.emo}</b><u>${p.name}</u></div></div></div></div>`).join('');
+  TILES.forEach((_,i)=>updTile(i));
+}
+function updTile(i){
+  const T=TILES[i],el=$('#t'+i);if(!el)return;
+  const fl=el.querySelector('.fl'),inn=el.querySelector('.in');
+  if(T.t!=='land'){fl.style.setProperty('--bgc','#f1f4f8');inn.innerHTML=`<div class="sp" style="display:flex;flex-direction:column;align-items:center"><b>${T.e}</b><span class="nm">${T.name}</span></div>`;return}
+  const st=S.tiles[i];
+  if(!st){fl.style.removeProperty('--bgc');inn.innerHTML=`<span class="nm">${T.name}<i>${won(T.price)}</i></span>`;return}
+  const o=S.players[st.owner];
+  fl.style.setProperty('--bgc',`color-mix(in srgb,${o.col} 40%,#fff)`);
+  const m=st.menu!=null?T.menu[st.menu]:null;
+  const bld=st.lm?tower(o.col):st.shops?`<div class="hsr">${house(o.col).repeat(st.shops)}</div>`:'';
+  const sign=st.lm?`<span class="sg">🏛️ ${T.lm}</span>`:'';
+  const msign=m?`<span class="sg">${m.e} ${m.n}</span>`:'';
+  inn.innerHTML=`${bld}${sign}${msign}<span class="nm o" style="--g:${o.col}">${T.name}${st.shops?`<i style="color:#fff">통행료 ${won(toll(i))}</i>`:''}</span>`;
+}
+const OFF=[[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]];
+function posTok(p){const el=$('#k'+p.id);if(!el)return;const[r,c]=rc(p.pos);const[ox,oy]=OFF[p.id];el.style.left=(c+.5+ox)*12.5+'%';el.style.top=(r+.5+oy)*12.5+'%';el.classList.toggle('out',p.bankrupt)}
+function hop(p){const el=$('#k'+p.id);el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop')}
+function fit(){
+  const w=stage.clientWidth,narrow=innerWidth<=900;
+  let s=Math.min(w/1.5,narrow?9999:(innerHeight-90)/1.02);s=Math.max(220,s);
+  board.style.width=board.style.height=s+'px';board.style.top=(s*.07)+'px';
+  board.style.setProperty('--u',s/8+'px');stage.style.height=s*1.0+'px';
+}
+const ro=new ResizeObserver(fit);ro.observe(stage);addEventListener('resize',fit);
+
+function render(){
+  if(!S.players)return;
+  const p=cur();
+  $('#turn').innerHTML=`${p.emo} ${p.name} 차례<small>${Math.min(S.round,S.maxRound)} / ${S.maxRound} 라운드</small>`;
+  $('#fundv').textContent=won(S.fund);const cf=$('#cfund');if(cf)cf.textContent='관광기금 '+won(S.fund);
+  $('#plist').innerHTML=S.players.map(q=>`<div class="pc ${q===p?'on':''} ${q.bankrupt?'bk':''}" style="--c:${q.col}"><div class="av">${q.emo}</div><div><b>${q.name}</b><span class="tag">${q.ai?'컴퓨터':'사람'}</span>${q.island?' 🏝️':''}${q.angel?' 😇':''}<div class="cash">${q.bankrupt?'파산':won(q.cash)}</div><small>총자산 ${won(assets(q))} · 땅 ${owned(q).length}곳</small></div></div>`).join('');
+  S.players.forEach(q=>{posTok(q);$('#k'+q.id)?.classList.toggle('on',q===p)});
+}
+
+/* ---------- money ---------- */
+function gain(p,n,why){p.cash+=n;coin();toast(`${p.emo} ${why}! +${won(n)}`);log(`${p.emo} ${p.name}: ${why} +${won(n)}`);render()}
+function sellOff(p,need){
+  const list=owned(p).sort((a,b)=>tileVal(a)-tileVal(b));
+  while(p.cash<need&&list.length){const i=list.shift();const v=Math.floor(tileVal(i)/2/1000)*1000;p.cash+=v;delete S.tiles[i];updTile(i);log(`${p.emo} ${p.name}: 돈이 모자라 ${eul(TILES[i].name)} ${won(v)}에 팔았어요`);toast(`${p.emo} ${TILES[i].name} 땅을 팔았어요 (+${won(v)})`)}
+}
+async function charge(p,amt,to){
+  if(p.bankrupt)return;
+  if(p.cash<amt)sellOff(p,amt);
+  const paid=Math.min(p.cash,amt);p.cash-=paid;
+  if(to==='fund')S.fund+=paid;else if(to)to.cash+=paid;
+  if(paid<amt){p.bankrupt=true;owned(p).forEach(i=>{delete S.tiles[i];updTile(i)});sad();log(`💥 ${p.emo} ${ig(p.name)} 파산했어요`);toast(`💥 ${p.emo} ${ig(p.name)} 파산했어요!`,3500);await sleep(900)}
+  render();
+}
+
+/* ---------- moving ---------- */
+async function move(p,n){
+  const fast=n>12;
+  for(let k=0;k<n;k++){p.pos=(p.pos+1)%28;posTok(p);hop(p);beep(520+k*30,.04,'triangle',.04);if(p.pos===0)gain(p,SAL,'출발 통과 월급');await sleep(fast?110:210)}
+}
+async function moveBack(p,n){for(let k=0;k<n;k++){p.pos=(p.pos+27)%28;posTok(p);hop(p);await sleep(220)}}
+async function jump(p,dest){const el=$('#k'+p.id);el.classList.add('far');p.pos=dest;posTok(p);hop(p);await sleep(700);el.classList.remove('far')}
+
+/* ---------- tile info ---------- */
+function info(i){
+  const T=TILES[i],st=S.tiles[i];
+  const own=st?`<p>주인: <b>${S.players[st.owner].emo} ${S.players[st.owner].name}</b> · 건물 ${st.shops}채${st.lm?' · 🏛️ 랜드마크':''}${st.menu!=null?` · 메뉴 ${T.menu[st.menu].e} ${T.menu[st.menu].n}`:''}</p>`:'';
+  return`<p class="fact">📚 ${T.fact}</p><p>🏛️ 랜드마크: <b>${T.lm}</b></p><p class="mut">이 지역 맛집 메뉴</p><div class="menus">${T.menu.map(m=>`<span>${m.e} ${m.n} ${won(m.p)}</span>`).join('')}</div>${own}<p class="mut">땅값 ${won(T.price)} · 건물 1채 1만원 · 통행료 = 음식값 × 건물 수 (랜드마크는 2배)</p>`;
+}
+const SPINFO={start:'여기를 지나가면 월급 5만원을 받아요.',luck:'행운의 열쇠를 뽑아요. 좋은 일도, 깜짝 놀랄 일도 있어요!',quiz:'우리나라 퀴즈를 맞히면 3만원을 받아요.',island:'2턴 동안 쉬어요. 주사위 두 개가 같은 숫자면 탈출!',fest:'관광기금에 모인 돈을 모두 받아요.',free:'가고 싶은 칸을 골라 바로 이동해요.',tax:'관광세 2만원을 관광기금에 내요.'};
+board.addEventListener('click',e=>{
+  const t=e.target.closest('.t');if(!t||modalOpen||!S.players)return;
+  const i=+t.dataset.i,T=TILES[i];
+  ask({title:`${T.t==='land'?'📍':T.e} ${T.name}`,body:T.t==='land'?info(i):`<p>${SPINFO[T.t]}</p>`,btns:[{label:'닫기',v:0,cls:'ghost'}]}).catch(()=>{});
+});
+
+/* ---------- land ---------- */
+function buy(p,i){const T=TILES[i];p.cash-=T.price;S.tiles[i]={owner:p.id,menu:null,shops:0,lm:false};updTile(i);coin();log(`${p.emo} ${p.name}: ${T.name} 땅 구입 (${won(T.price)})`);render()}
+async function build(p,i){
+  const T=TILES[i],st=S.tiles[i],had3=st.shops===3;
+  if(p.ai){
+    if(st.menu==null)st.menu=T.menu.reduce((b,m,k)=>m.p>T.menu[b].p?k:b,0);
+    let n=0;while(st.shops<3&&p.cash-SHOP>=100000){st.shops++;p.cash-=SHOP;n++}
+    if(n){coin();toast(`${p.emo} ${T.name}에 ${T.menu[st.menu].e} ${T.menu[st.menu].n} 가게 ${n}채 지었어요`);log(`${p.emo} ${p.name}: ${T.name} ${T.menu[st.menu].n} 가게 +${n}채`)}
+    if(had3&&!st.lm&&p.cash-LMC>=120000){st.lm=true;p.cash-=LMC;coin();toast(`🏛️ ${p.emo} ${ig(p.name)} ${eul(T.lm)} 세웠어요!`);log(`${p.emo} ${p.name}: 랜드마크 ${T.lm}`)}
+    updTile(i);render();await sleep(500);return;
+  }
+  if(st.menu==null){
+    const k=await ask({title:`${T.name}에 맛집 가게 열기`,body:`<p>어떤 음식을 팔까요? 친구 말이 여기에 오면 이 음식을 사 먹고 돈을 내요.</p><p class="mut">비싼 음식일수록 통행료가 많아요. 메뉴만 고르면 아직 손님은 없어요 — 건물을 지어야 장사가 시작돼요!</p>`,btns:T.menu.map((m,k)=>({label:`${m.e} ${m.n}<small>${won(m.p)}</small>`,v:k})).concat({label:'나중에',v:-1,cls:'ghost'})});
+    if(k<0)return;st.menu=k;updTile(i);
+  }
+  const m=T.menu[st.menu];
+  if(st.shops<3){
+    const left=3-st.shops;
+    const v=await ask({title:`${m.e} ${m.n} 가게 짓기`,body:`<p>${T.name} ${m.n} 가게에 건물을 지어요. 건물이 많을수록 손님이 더 많이 내요!</p><p class="mut">지금 건물 ${st.shops}채 · 내 돈 ${won(p.cash)}</p>`,
+      btns:Array.from({length:left},(_,k)=>k+1).map(n=>({label:`🏠 ${n}채 짓기 · ${won(n*SHOP)}<small>통행료 ${won(m.p*(st.shops+n)*(st.lm?2:1))}</small>`,v:n,dis:p.cash<n*SHOP})).concat({label:'안 지을래요',v:0,cls:'ghost'})});
+    if(v>0){st.shops+=v;p.cash-=v*SHOP;coin();updTile(i);log(`${p.emo} ${p.name}: ${T.name} ${m.n} 가게 +${v}채`);render()}
+  }else if(had3&&!st.lm){
+    const v=await ask({title:`🏛️ 랜드마크 ${T.lm}`,body:`<p>건물 3채가 다 지어졌어요! 랜드마크 <b>${eul(T.lm)}</b> 세우면 통행료가 2배가 돼요.</p>`,btns:[{label:`세우기 · ${won(LMC)}<small>통행료 ${won(m.p*3*2)}</small>`,v:1,dis:p.cash<LMC},{label:'다음에',v:0,cls:'ghost'}]});
+    if(v){st.lm=true;p.cash-=LMC;coin();updTile(i);toast(`🏛️ ${T.lm} 완성!`);log(`${p.emo} ${p.name}: 랜드마크 ${T.lm}`);render()}
+  }
+}
+async function onLand(p,i){
+  const T=TILES[i],st=S.tiles[i];
+  if(!st){
+    if(p.ai){
+      if(p.cash-T.price>=80000){buy(p,i);toast(`${p.emo} ${ig(p.name)} ${T.name} 땅을 샀어요`);await sleep(500);await build(p,i)}
+      else{toast(`${p.emo} ${T.name} 구경 중… 📚 ${T.lm}`);await sleep(700)}
+      return;
+    }
+    const v=await ask({title:`📍 ${T.name}에 도착!`,body:info(i),btns:[{label:`🏠 땅 사기<small>${won(T.price)}</small>`,v:1,dis:p.cash<T.price},{label:'구경만 할래요',v:0,cls:'ghost'}]});
+    if(v){buy(p,i);await build(p,i)}
+    return;
+  }
+  if(st.owner===p.id){if(p.ai||st.shops<3||!st.lm)await build(p,i);return}
+  const o=S.players[st.owner];
+  if(!st.shops){toast(`${T.name}: ${o.emo} ${o.name}의 땅이지만 가게가 없어서 무료!`);log(`${p.emo} ${p.name}: ${T.name} (가게 없음, 무료)`);await sleep(800);return}
+  const m=T.menu[st.menu],fee=toll(i);
+  if(p.angel){p.angel=false;toast(`😇 천사 카드! ${m.e} ${eul(m.n)} 공짜로 먹었어요`);log(`${p.emo} ${p.name}: 천사 카드로 ${T.name} 통행료 면제`);render();await sleep(800);return}
+  if(!p.ai)await ask({title:`${m.e} ${o.name}의 ${m.n} 가게`,body:`<p>${T.name}에 있는 ${o.emo} <b>${o.name}</b>의 맛집이에요.</p><p>${eul(m.n)} 사 먹고 <b>${won(fee)}</b>을 내요. 냠냠!</p>`,btns:[{label:`${won(fee)} 내기`,v:1}]});
+  else{toast(`${m.e} ${ig(p.name)} ${o.name}의 ${eul(m.n)} 먹고 ${won(fee)} 냈어요`);await sleep(700)}
+  await charge(p,fee,o);coin();
+  log(`${p.emo} ${p.name} → ${o.emo} ${o.name}: ${T.name} ${m.n} ${won(fee)}`);
+}
+
+/* ---------- luck ---------- */
+const LUCK=[
+ {e:'🎰',t:'행운의 룰렛',d:'주사위 두 개의 합이 짝수면 5만원을 받고, 홀수면 모든 친구에게 1만원씩 나눠줘요!',f:async p=>{
+   if(!p.ai)await ask({title:'🎰 행운의 룰렛',body:'<p>두근두근… 짝수가 나와라!</p>',btns:[{label:'🎲 굴리기',v:1}]});else await sleep(300);
+   const[a,b]=await rollDice();
+   if((a+b)%2===0)gain(p,5e4,`룰렛 ${a+b} 짝수 당첨`);
+   else{toast(`🎰 ${a+b} 홀수! 친구들에게 1만원씩 나눠줘요`);for(const q of others(p))await charge(p,1e4,q);log(`${p.emo} ${p.name}: 룰렛 꽝, 친구들에게 1만원씩`)}}},
+ {e:'🎁',t:'한턱 쏘기',d:'기분 좋은 날! 모든 친구에게 2만원씩 나눠줘요.',f:async p=>{for(const q of others(p))await charge(p,2e4,q)}},
+ {e:'🎂',t:'생일 축하해!',d:'모든 친구가 1만원씩 선물해요.',f:async p=>{for(const q of others(p))await charge(q,1e4,p);coin()}},
+ {e:'🏝️',t:'무인도로 표류',d:'배가 고장 났어요! 무인도로 가서 2턴 쉬어요.',f:async p=>{await jump(p,7);p.island=2;sad()}},
+ {e:'🔙',t:'출발로 되돌아가기',d:'출발칸으로 돌아가요. 하지만 월급은 못 받아요!',f:async p=>{await jump(p,0)}},
+ {e:'🚀',t:'출발로 슝!',d:'출발칸으로 날아가서 월급 5만원을 받아요.',f:async p=>{await jump(p,0);gain(p,SAL,'월급')}},
+ {e:'✈️',t:'자유여행 티켓',d:'가고 싶은 곳 어디든 갈 수 있어요!',f:async p=>{await freeTravel(p)}},
+ {e:'🍀',t:'복권 당첨',d:'5만원을 받아요!',f:async p=>gain(p,5e4,'복권 당첨')},
+ {e:'😇',t:'천사 카드',d:'다음에 친구 가게에 가면 한 번은 공짜로 먹어요.',f:async p=>{p.angel=true;render()}},
+ {e:'🚗',t:'과속 딱지',d:'안전운전! 벌금 2만원은 관광기금으로 가요.',f:async p=>charge(p,2e4,'fund')},
+ {e:'👟',t:'앞으로 3칸',d:'신나게 달려서 3칸 앞으로!',f:async p=>{await move(p,3);await resolve(p)}},
+ {e:'🐢',t:'뒤로 2칸',d:'앗, 길을 잘못 들었어요. 2칸 뒤로!',f:async p=>{await moveBack(p,2);await resolve(p)}},
+ {e:'🌀',t:'태풍 주의보',d:'내 가게 건물 1채가 바람에 날아가요. 랜드마크는 튼튼해서 괜찮아요.',f:async p=>{
+   const c=owned(p).filter(i=>S.tiles[i].shops>0&&!S.tiles[i].lm);
+   if(!c.length){toast('휴, 날아갈 건물이 없어서 다행이에요!');return}
+   const i=c[rnd(c.length)];S.tiles[i].shops--;updTile(i);sad();toast(`🌀 ${TILES[i].name} 건물 1채가 날아갔어요`);log(`${p.emo} ${p.name}: 태풍으로 ${TILES[i].name} 건물 -1`);render()}}];
+async function drawLuck(p){
+  if(!S.deck||!S.deck.length)S.deck=shuffle(LUCK.map((_,k)=>k));
+  const c=LUCK[S.deck.pop()];
+  log(`🔑 ${p.emo} ${p.name}: ${c.e} ${c.t}`);
+  if(!p.ai)await ask({title:'🔑 행운의 열쇠',body:`<div class="lk"><b>${c.e}</b><h3>${c.t}</h3><p>${c.d}</p></div>`,btns:[{label:'확인',v:1}]});
+  else{toast(`🔑 ${p.emo} ${c.e} ${c.t}`,3000);await sleep(1000)}
+  await c.f(p);
+}
+
+/* ---------- other tiles ---------- */
+async function quiz(p){
+  if(!S.qdeck||!S.qdeck.length)S.qdeck=shuffle(QUIZ.map((_,k)=>k));
+  const[q,a,w]=QUIZ[S.qdeck.pop()];
+  let ok;
+  if(p.ai){ok=Math.random()<.65;toast(`❓ ${q} → ${p.emo} ${ok?'정답! 🎉':'아쉬워요'} (정답: ${a})`,3200);await sleep(1300)}
+  else{
+    const opts=shuffle([a,...w]);
+    const v=await ask({title:'❓ 우리나라 퀴즈',body:`<p style="font-size:20px"><b>${q}</b></p><p class="mut">맞히면 3만원!</p>`,btns:opts.map(o=>({label:o,v:o}))});
+    ok=v===a;
+    await ask({title:ok?'🎉 정답이에요!':'😢 아쉬워요',body:`<p>정답은 <b>${a}</b>예요.</p>`,btns:[{label:'확인',v:1}]});
+  }
+  if(ok)gain(p,3e4,'퀴즈 정답');else log(`${p.emo} ${p.name}: 퀴즈 오답 (정답 ${a})`);
+}
+async function freeTravel(p){
+  let dest;
+  if(p.ai){
+    const land=TILES.map((T,i)=>i).filter(i=>TILES[i].t==='land');
+    const mine=land.filter(i=>S.tiles[i]&&S.tiles[i].owner===p.id&&(S.tiles[i].shops<3||!S.tiles[i].lm));
+    const free=land.filter(i=>!S.tiles[i]&&TILES[i].price<=p.cash-80000).sort((a,b)=>TILES[b].price-TILES[a].price);
+    dest=S.fund>=50000?14:free[0]??mine[0]??0;
+    toast(`✈️ ${ig(p.name)} ${TILES[dest].name}(으)로 날아가요!`);await sleep(700);
+  }else{
+    dest=await ask({title:'✈️ 자유여행',body:'<p>어디로 갈까요? 출발칸을 지나가면 월급도 받아요.</p>',grid:true,
+      btns:TILES.map((T,i)=>({T,i})).filter(o=>o.T.t!=='free').map(({T,i})=>{const st=S.tiles[i];return{label:`${T.t==='land'?'':T.e+' '}${T.name}${st?` <small>${S.players[st.owner].emo}${st.shops?'🏠'+st.shops:''}</small>`:''}`,v:i,style:`--bc:${st?S.players[st.owner].col:T.t==='land'?GC[side(i)]:'#7b8794'}`}})});
+  }
+  const steps=(dest-p.pos+28)%28;
+  if(!steps)return;
+  log(`✈️ ${p.emo} ${p.name}: ${TILES[dest].name}(으)로 자유여행`);
+  await move(p,steps);
+  if(TILES[dest].t!=='free')await resolve(p);
+}
+async function resolve(p){
+  const i=p.pos,T=TILES[i];
+  if(p.bankrupt)return;
+  switch(T.t){
+    case'land':await onLand(p,i);break;
+    case'luck':await drawLuck(p);break;
+    case'quiz':await quiz(p);break;
+    case'tax':toast(`💸 관광세 2만원을 냈어요`);log(`${p.emo} ${p.name}: 관광세 2만원`);await charge(p,2e4,'fund');await sleep(500);break;
+    case'fest':if(S.fund>0){const f=S.fund;S.fund=0;gain(p,f,'🎉 지역 축제 관광기금')}else{toast('🎉 축제는 즐거웠지만 관광기금이 비어 있어요');await sleep(600)}break;
+    case'island':p.island=2;sad();toast(`🏝️ ${ig(p.name)} 무인도에 갇혔어요! 2턴 쉬어요`);log(`${p.emo} ${p.name}: 무인도 도착`);render();await sleep(700);break;
+    case'free':await freeTravel(p);break;
+  }
+  render();
+}
+
+/* ---------- turns ---------- */
+async function rollPhase(p,label){
+  if(p.ai)await sleep(700);else await waitRoll(label);
+  return rollDice();
+}
+async function doTurn(p){
+  render();
+  if(p.island>0){
+    toast(`🏝️ ${p.emo} 무인도 탈출 도전! 같은 숫자가 나와야 해요`);
+    const[a,b]=await rollPhase(p,'🏝️ 탈출 주사위 굴리기');
+    if(a===b){p.island=0;toast('🎉 탈출 성공!');log(`${p.emo} ${p.name}: 무인도 탈출`);await move(p,a+b);await resolve(p)}
+    else{p.island--;toast(p.island?`아직 무인도… (남은 ${p.island}턴)`:'다음 턴에는 떠날 수 있어요');log(`${p.emo} ${p.name}: 무인도에서 쉬는 중`);render();await sleep(900)}
+    return;
+  }
+  for(let n=0;;n++){
+    const[a,b]=await rollPhase(p);
+    log(`🎲 ${p.emo} ${p.name}: ${a}+${b}=${a+b}${a===b?' 더블!':''}`);
+    await move(p,a+b);
+    await resolve(p);
+    if(p.bankrupt||p.island>0)return;
+    if(a===b&&n<2){toast(`🎲 더블! ${p.emo} 한 번 더!`);await sleep(600);continue}
+    return;
+  }
+}
+function advance(){
+  const n=S.players.length;let t=S.turn;
+  do{t=(t+1)%n;if(t===0)S.round++}while(S.players[t].bankrupt);
+  S.turn=t;
+}
+async function loop(){
+  const g=GEN;
+  try{
+    while(true){
+      chk(g);
+      await doTurn(cur());
+      chk(g);
+      const alive=S.players.filter(q=>!q.bankrupt);
+      if(alive.length<=1){return showEnd()}
+      advance();
+      if(S.round>S.maxRound)return showEnd();
+      render();await sleep(300);
+    }
+  }catch(e){if(e!==ABORT)console.error(e)}
+}
+async function showEnd(){
+  S.screen='end';rollBtn.disabled=true;
+  const r=S.players.slice().sort((a,b)=>(a.bankrupt-b.bankrupt)||assets(b)-assets(a));
+  [523,659,784,1046].forEach((f,k)=>setTimeout(()=>beep(f,.2,'triangle'),k*150));
+  try{
+    await ask({title:`🏆 ${r[0].emo} ${r[0].name} 우승!`,body:`<p>여행이 끝났어요. 돈을 잘 아끼고 가게를 잘 키운 순서예요.</p>`+r.map((q,k)=>`<div class="rank"><span>${['🥇','🥈','🥉','4️⃣'][k]}</span><div class="av" style="--c:${q.col}">${q.emo}</div><span style="flex:1">${q.name}</span><span>${q.bankrupt?'파산':won(assets(q))}</span></div>`).join(''),btns:[{label:'새 게임 하기',v:1}]});
+    showSetup();
+  }catch(e){}
+}
+
+/* ---------- setup ---------- */
+const setup={n:2,rounds:12,slots:[{ch:0,ai:false},{ch:1,ai:true},{ch:2,ai:true},{ch:3,ai:true}]};
+const SU=$('#setup');
+function showSetup(){GEN++;closeModal();rollRes=null;rollBtn.disabled=true;S={screen:'setup'};renderSetup();SU.classList.add('show')}
+function fixSlots(){for(let i=0;i<setup.n;i++){const used=setup.slots.slice(0,i).map(s=>s.ch);if(used.includes(setup.slots[i].ch))setup.slots[i].ch=CH.findIndex((_,k)=>!used.includes(k))}}
+function renderSetup(){
+  fixSlots();
+  SU.innerHTML=`<div class="card"><h2>🗺️ 우리나라 맛집 여행</h2>
+  <ul class="rules">
+   <li>주사위를 굴려 우리나라 곳곳을 여행해요. 출발을 지나면 월급 5만원!</li>
+   <li>도착한 땅을 사고, 그 지역 <b>맛집 메뉴</b>를 골라 가게를 열어요. 건물 1채는 1만원.</li>
+   <li>친구 말이 내 가게에 오면 음식을 사 먹고 <b>음식값 × 건물 수</b>를 내요. <b>건물이 없는 땅은 무료!</b></li>
+   <li>건물 3채를 지은 땅에 다시 오면 랜드마크를 세울 수 있어요 (통행료 2배).</li>
+   <li>🔑 행운의 열쇠, ❓ 퀴즈, ✈️ 자유여행, 🏝️ 무인도, 🎉 축제 칸도 있어요.</li>
+   <li>정해진 라운드가 끝났을 때 <b>총자산</b>이 가장 많은 사람이 우승!</li>
+  </ul>
+  <div class="row"><span class="j" style="font-size:18px">인원</span><div class="seg row" style="margin:0">${[2,3,4].map(n=>`<button data-n="${n}" class="${setup.n===n?'sel':''}">${n}명</button>`).join('')}</div>
+  <span class="j" style="font-size:18px;margin-left:8px">라운드</span><div class="seg row" style="margin:0">${[8,12,16].map(n=>`<button data-r="${n}" class="${setup.rounds===n?'sel':''}">${n}</button>`).join('')}</div></div>
+  ${setup.slots.slice(0,setup.n).map((s,i)=>`<div class="slot"><div class="slh"><span>플레이어 ${i+1} · ${CH[s.ch].emo} ${CH[s.ch].name}</span><button class="tg" data-ai="${i}">${s.ai?'🤖 컴퓨터':'🙂 사람'}</button></div>
+   <div class="chs">${CH.map((c,k)=>{const tk=setup.slots.slice(0,setup.n).some((o,j)=>j!==i&&o.ch===k);return`<button class="ch ${s.ch===k?'sel':''}" data-s="${i}" data-c="${k}" ${tk?'disabled':''} style="--c:${c.col}"><b>${c.emo}</b>${c.name}</button>`}).join('')}</div></div>`).join('')}
+  <button id="go">여행 출발! 🚩</button></div>`;
+}
+SU.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;beep(700,.05);
+  if(b.dataset.n){setup.n=+b.dataset.n;renderSetup()}
+  else if(b.dataset.r){setup.rounds=+b.dataset.r;renderSetup()}
+  else if(b.dataset.ai){const s=setup.slots[+b.dataset.ai];s.ai=!s.ai;renderSetup()}
+  else if(b.dataset.c){setup.slots[+b.dataset.s].ch=+b.dataset.c;renderSetup()}
+  else if(b.id==='go')startGame();
+});
+function startGame(){
+  GEN++;
+  S={screen:'game',v:2,turn:0,round:1,maxRound:setup.rounds,fund:0,tiles:{},log:[],deck:[],qdeck:[],
+     players:setup.slots.slice(0,setup.n).map((s,i)=>({id:i,...CH[s.ch],ai:s.ai,cash:START,pos:0,island:0,angel:false,bankrupt:false}))};
+  SU.classList.remove('show');
+  enterGame();
+  log('🚩 여행을 시작해요! 모두 30만원을 받았어요.');
+}
+function enterGame(){buildBoard();fit();render();$('#log').innerHTML=S.log.map(x=>`<li>${x}</li>`).join('');loop()}
+
+$('#new').onclick=()=>{if(S.screen==='game'&&!modalOpen){ask({title:'새 게임을 할까요?',body:'<p>지금 게임은 사라져요.</p>',btns:[{label:'새 게임',v:1},{label:'계속하기',v:0,cls:'ghost'}]}).then(v=>{if(v)showSetup()}).catch(()=>{})}else showSetup()};
+$('#snd').onclick=()=>{mute=!mute;$('#snd').textContent=mute?'🔇 소리':'🔊 소리'};
+
+/* ---------- boot ---------- */
+const H=window.claude?.hot;
+H?.snapshot?.(()=>S);
+function boot(d){
+  if(d&&d.screen==='game'&&d.players){
+    if(!d.v){const t=d.tiles||{};if(t[26]){t[27]=t[26];delete t[26]}d.players.forEach(q=>{if(q.pos===25||q.pos===26)q.pos++});d.v=2}
+    S=d;GEN++;enterGame()}
+  else{S={screen:'setup',players:[{id:0,...CH[0],ai:false,cash:START,pos:0,island:0,angel:false,bankrupt:false},{id:1,...CH[1],ai:true,cash:START,pos:0,island:0,angel:false,bankrupt:false}],tiles:{},turn:0,round:1,maxRound:12,fund:0,log:[]};buildBoard();fit();render();S.screen='setup';renderSetup();SU.classList.add('show')}
+}
+H?.ready?H.ready(boot):boot(H?.data??{});
+}
+</script>
+<script src="../../assets/catalog.js?v=20261220a"></script><script src="../../assets/sitebar.js?v=20261219b"></script><script src="../../assets/related.js?v=20261219a"></script><script src="../../assets/purpose.js?v=20261219a"></script>
+</body>
+</html>
