@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow, noai, noimageai">
+<title>강철전선: 한반도 점령전 — 1인칭 전차 게임 · Derek's Platform</title>
+<meta name="description" content="K2 흑표부터 천마-2까지 여섯 전차로 강변 거점을 두고 싸우는 1인칭 3D 전차전. 무너지는 건물, 끊긴 다리, 네 가지 시간대. 설치 없이 브라우저에서 바로.">
+<meta name="keywords" content="강철전선,탱크게임,전차게임,K2 흑표,웹게임,탑골게임">
+<link rel="canonical" href="https://derekhub.kr/games/steel-front/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Derek's Platform">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="강철전선: 한반도 점령전 — 1인칭 전차 게임">
+<meta property="og:description" content="K2 흑표부터 천마-2까지 여섯 전차로 강변 거점을 두고 싸우는 1인칭 3D 전차전. 무너지는 건물, 끊긴 다리, 네 가지 시간대. 설치 없이 브라우저에서 바로.">
+<meta property="og:url" content="https://derekhub.kr/games/steel-front/">
+<meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f1f2e8;--my:#6fb1ff;--en:#ff6f5c;--ye:#ffd76a;--pan:#1a1d13d9}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#23261a;color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Malgun Gothic",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+#stage,#stage canvas,.full{position:fixed;inset:0;width:100%;height:100%}#stage canvas{touch-action:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+ul{list-style:none;margin:0;padding:0}h1,h2,p{margin:0}h1,h2{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.05}
+kbd{font:700 13px/1 "IBM Plex Sans KR",sans-serif;border:1px solid #f1f2e880;border-radius:3px;padding:2px 5px}
+#load{display:grid;place-content:center;gap:16px;background:#23261a;z-index:9;text-align:center;padding:24px}#load i{display:block;width:min(420px,80vw);height:6px;background:#474b36}#loadB{display:block;height:100%;width:0;background:var(--ye)}
+#menu{overflow:auto;display:grid;grid-template:auto 1fr auto/minmax(0,300px) minmax(0,1fr) minmax(0,340px);gap:18px;padding:28px 32px;background:linear-gradient(90deg,#14170ce0,#14170c00 36%,#14170c00 62%,#14170ce0)}
+#menu header{grid-column:1/-1}#menu h1{font-size:clamp(34px,4.6vw,52px)}#menu header p{max-width:34em;text-shadow:0 1px 4px #000}
+.list h2{font-size:19px;margin:12px 0 6px}.list ul,.list div{display:grid;gap:5px}.list button{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:6px 14px;background:#2b2f1fd0;text-align:left}.list button b{font-size:18px}.list button span{font-size:14px;color:#cfd2bd}.list button:hover{background:#3d422d}.list button[aria-pressed=true]{background:var(--ink);color:#191c11}.list button[aria-pressed=true] span{color:#474b36}
+#spec{grid-column:3}#spec h2{font-size:34px}#spec>p{font-size:15px;color:#dcdecb;margin:6px 0 12px}#stats li{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:10px;font-size:15px}#stats i{height:7px;background:#f1f2e82e}#stats b{display:block;height:100%;background:var(--ye)}
+#sk{margin-top:12px;display:grid;gap:9px}#sk b,#sk span{display:block}#sk span{font-size:14px;line-height:1.4;color:#dcdecb}
+#menu footer{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end}.seg{display:flex;gap:2px}.seg button{min-height:44px;padding:0 13px;background:#2b2f1fd0;font-size:15px}.seg button[aria-pressed=true]{background:var(--ink);color:#191c11;font-weight:700}footer label{font-size:14px;display:grid;gap:4px}
+#go{margin-left:auto;font:400 30px/1 "Black Han Sans","IBM Plex Sans KR",sans-serif;background:var(--ye);color:#1c1a08;min-height:62px;padding:0 46px}#go:hover{background:#fff0b4}.ghost{min-height:44px;padding:0 14px;text-decoration:underline;text-underline-offset:4px}
+#hud{pointer-events:none;text-shadow:0 1px 3px #000c}#hud button{pointer-events:auto;text-shadow:none}#ov{position:absolute;inset:0;width:100%;height:100%}
+#top{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:7px;width:min(560px,94vw)}.tk{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;width:100%;font-size:24px;font-weight:700;line-height:1}.tk div{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:center}.tk div:last-child{grid-template-columns:1fr auto}.tk i{display:block;height:9px;background:#0007;overflow:hidden}.tk i b{display:block;height:100%;transform-origin:right;background:var(--my)}.tk div:last-child i b{transform-origin:left;background:var(--en)}#clock{font-size:18px}
+#pts{display:flex;gap:6px}#pts i{position:relative;width:32px;height:32px;background:#14170cb0;border:2px solid #d8d6c4;font-style:normal;font-weight:700;display:grid;place-items:center;overflow:hidden}#pts b{position:absolute;left:0;right:0;bottom:0;opacity:.55}#pts span{position:relative}#pts .my{border-color:var(--my)}#pts .en{border-color:var(--en)}#pts .cont{animation:bl .5s infinite alternate}@keyframes bl{to{background:var(--ye)}}
+#feed{position:absolute;top:16px;right:18px;text-align:right;font-size:14px}.my{color:var(--my)}.en{color:var(--en)}
+#notes{position:absolute;top:19%;left:50%;transform:translateX(-50%);text-align:center;font-size:19px;font-weight:700;width:min(640px,92vw)}#notes .bad{color:#ffb0a2}
+#cap{position:absolute;top:104px;left:50%;transform:translateX(-50%);width:280px;text-align:center;font-weight:700;font-size:15px}#cap i{display:block;height:8px;background:#0008;margin-top:3px}#capB{display:block;height:100%}
+#veh{position:absolute;left:22px;bottom:20px;width:230px}#veh .n{display:flex;justify-content:space-between;align-items:baseline}#hp{font-size:36px;font-weight:700;line-height:1}#veh i{display:block;height:10px;background:#0008;margin:6px 0}#hpB{display:block;height:100%;transform-origin:left}#stat{color:var(--ye);font-weight:700;min-height:1.5em}
+#act{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:20px}#act div{display:flex;gap:4px}#act button{width:88px;min-height:66px;padding:6px 4px;background:var(--pan);display:grid;justify-items:center;align-content:space-between;font-size:13px;line-height:1.15;position:relative}#act button b{font-size:19px;line-height:1.2}#act kbd{position:absolute;left:4px;top:4px;border:0;padding:0;opacity:.75}#act .on{background:var(--ink);color:#191c11}#act .cd{opacity:.6}
+#mini{position:absolute;right:20px;bottom:18px;width:216px;height:216px;border-radius:50%;border:2px solid #f1f2e8a0}
+#dep{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);text-align:center;background:var(--pan);padding:16px 20px;width:min(620px,94vw)}#depT{font-size:22px;font-weight:700}#depB{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}#depB button{background:#3d422d;min-height:46px;padding:0 14px;display:flex;gap:8px;align-items:center}#depB .on{background:var(--ye);color:#1c1a08}
+.modal{display:grid;place-content:center;justify-items:center;gap:18px;background:#14170ccc;padding:24px;text-align:center;z-index:5;overflow:auto}.modal h2{font-size:44px}.modal .main{background:var(--ye);color:#1c1a08;font-weight:700;min-height:52px;padding:0 30px;font-size:19px}#endL{display:flex;flex-wrap:wrap;gap:12px 34px;justify-content:center}#endL b{display:block;font-size:38px;line-height:1.1}
+#help dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;text-align:left;margin:0;max-width:620px}#help dt{font-weight:700;color:var(--ye)}#help dd{margin:0}
+#touch{position:absolute;inset:0}#touch button{position:absolute;width:74px;height:74px;border-radius:50%;background:#1a1d13b0;border:2px solid #f1f2e8a0;font-weight:700;touch-action:none}#tF{right:22px;bottom:214px;background:#b43a28c0!important}#tZ{right:108px;bottom:196px}#tG{right:22px;bottom:300px}
+@media(max-width:900px){#menu{grid-template:auto/minmax(0,1fr);padding:18px 16px;gap:12px;background:linear-gradient(#14170ccc,#14170c22 30%,#14170ce8 62%)}#spec{grid-column:1}.list{margin-top:26vh}.list>div{grid-template-columns:repeat(3,1fr)}.list button{display:grid;padding:6px 8px}.list button span{font-size:13px}#go{margin:0;width:100%}#mini{width:120px;height:120px;right:10px;bottom:84px}#veh{left:12px;bottom:88px;width:140px}#act{gap:4px;bottom:8px;width:98vw;justify-content:center}#act button{width:auto;flex:1;min-height:60px;font-size:13px;overflow:hidden}#act button span{white-space:nowrap}#act div{flex:1}#feed{top:150px;right:8px}#notes{font-size:16px;top:24%}.tk{font-size:19px}}
+@media(prefers-reduced-motion:reduce){#pts .cont{animation:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main id="stage"></main>
+<div id="load" class="full"><h1 style="font-size:40px">강철전선</h1><i><b id="loadB"></b></i><p id="loadT">불러오는 중</p></div>
+
+<div id="menu" class="full" hidden>
+  <header><nav aria-label="사이트" style="display:flex;gap:18px;font-size:14px;margin-bottom:8px"><a href="../" style="color:inherit">← 탑골게임</a><a href="../../" style="color:inherit">Derek's Platform</a></nav><h1>강철전선: 한반도 점령전</h1><p>가상의 강변 전장에서 벌이는 5 대 5 전차전. 거점을 빼앗고, 끊긴 다리를 잇고, 적 시설을 무너뜨리십시오.</p></header>
+  <section class="list"><h2>국산 전차</h2><div id="lsS"></div><h2>북한 전차</h2><div id="lsN"></div></section>
+  <section id="spec"><h2 id="nm"></h2><p id="rl"></p><ul id="stats"></ul><ul id="sk"></ul></section>
+  <footer><label>시간대<span id="oTime" class="seg"></span></label><label>상대 수준<span id="oDiff" class="seg"></span></label><label>그래픽<span id="oQ" class="seg"></span></label><label>시작 음악<span id="oMus" class="seg"></span></label><button id="how" class="ghost">조작법</button><button id="go">출격</button></footer>
+</div>
+
+<div id="hud" class="full" hidden>
+  <canvas id="ov"></canvas>
+  <div id="top"><div class="tk"><div><span id="tMy"></span><i><b id="bMy"></b></i></div><span id="clock"></span><div><i><b id="bEn"></b></i><span id="tEn"></span></div></div><div id="pts"></div></div>
+  <div id="cap" hidden><span id="capT"></span><i><b id="capB"></b></i></div>
+  <div id="notes" role="status"></div><div id="feed"></div>
+  <div id="veh"><p id="stat"></p><div class="n"><span id="hp"></span><span><b id="spd"></b> km/h</span></div><i><b id="hpB"></b></i></div>
+  <div id="act"><div id="ammo"></div><div id="skills"></div></div>
+  <canvas id="mini" width="432" height="432"></canvas>
+  <div id="touch" hidden><button id="tG">기관총</button><button id="tF">발사</button><button id="tZ">조준</button></div>
+  <div id="dep" hidden><p id="depT"></p><div id="depB"></div></div>
+</div>
+
+<div id="pause" class="full modal" hidden><h2>일시 정지</h2><button id="resume" class="main">계속하기</button><button id="quit" class="ghost">메뉴로 나가기</button></div>
+<div id="end" class="full modal" hidden><h2 id="endT"></h2><ul id="endL"></ul><button id="again" class="main">다시 하기</button></div>
+<div id="help" class="full modal" hidden><h2>조작법</h2><dl>
+<dt>W A S D</dt><dd>전진, 좌회전, 후진, 우회전</dd><dt>마우스</dt><dd>조준. 포탑은 실제처럼 조금 늦게 따라옵니다. 작은 원이 포신 방향입니다</dd><dt>왼쪽 버튼</dt><dd>주포 사격</dd><dt>오른쪽 버튼, X</dt><dd>조준경. 휠로 배율을 바꿉니다</dd><dt>Space</dt><dd>기관총. 드론을 떨어뜨립니다</dd><dt>1 2 3</dt><dd>날탄(전차용), 고폭탄(건물용), 특수탄</dd><dt>Q E F</dt><dd>연막탄, 전차별 스킬</dd><dt>G</dt><dd>화력지원. 피해를 주거나 점령하면 채워집니다</dd><dt>T, V</dt><dd>열상 조준경, 3인칭 시점</dd><dt>M, N, P</dt><dd>소리, 승무원 음성, 일시 정지</dd><dt>끊긴 다리</dt><dd>끊긴 곳 앞에 9초 멈추면 전술교량을 놓습니다. K2는 강바닥으로도 건넙니다</dd></dl><button id="helpX" class="main">닫기</button></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
