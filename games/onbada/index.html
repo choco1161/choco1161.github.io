@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow, noai, noimageai">
+<title>온바다호: 일곱 바다 속으로 — 3D 바다 탐험 게임 · Derek's Platform</title>
+<meta name="description" content="잠수정을 몰고 제주 문섬에서 대보초, 남극, 2,500 m 심해 열수구까지 여덟 해역을 누비는 3D 바다 탐험 게임. 실제 습성대로 헤엄치는 고래와 상어, 바다거북을 관찰하고 구조하며 도감과 퀴즈를 채웁니다. 설치 없이 브라우저에서 바로.">
+<link rel="canonical" href="https://derekhub.kr/games/onbada/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Derek's Platform">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="온바다호: 일곱 바다 속으로 — 3D 바다 탐험 게임">
+<meta property="og:description" content="잠수정을 몰고 제주 문섬에서 대보초, 남극, 2,500 m 심해 열수구까지 여덟 해역을 누비는 3D 바다 탐험 게임. 실제 습성대로 헤엄치는 고래와 상어, 바다거북을 관찰하고 구조하며 도감과 퀴즈를 채웁니다. 설치 없이 브라우저에서 바로.">
+<meta property="og:url" content="https://derekhub.kr/games/onbada/">
+<meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="게임 화면"></canvas>
+<canvas id="ov"></canvas>
+<div id="load"><h1>온바다호</h1><i><b id="lb"></b></i><p id="lt">불러오는 중</p></div>
+
+<section id="title" hidden>
+  <h1>온바다호<span>일곱 바다 속으로</span></h1>
+  <p>잠수정을 몰고 제주 문섬에서 남극과 심해까지, 여덟 해역의 생물을 만나고 지키는 모험입니다.</p>
+  <nav><button class="pri" id="bNew">잠수 시작</button><button id="bCont" hidden>이어하기</button><button id="bHow">조작 보기</button></nav>
+  <div class="opt"><label>그래픽 <span id="oQ"></span></label><label>음악 <span id="oM"></span></label><label>항해사 음성 <span id="oV"></span></label></div>
+  <small>멸종위기 등급과 산호 조사 같은 최근 소식은 2026년 12월에 확인했습니다. 야생 고래와 물개에게 다가가는 일은 나라마다 허가와 거리 규칙이 있습니다. 게임에서는 구조 허가를 받은 잠수정으로 그렸습니다.</small>
+</section>
+
+<div id="hud" hidden>
+  <div id="goal"><b id="gT"></b><span id="gS"></span></div>
+  <div id="stat"><div id="stars"></div><div id="where"></div><div id="clock"></div></div>
+  <div id="notes" role="status"></div>
+  <article id="card"><button id="cx" aria-label="닫기">×</button><h2 id="cT"></h2><p id="cG"></p><dl id="cD"></dl><p id="cB"></p></article>
+  <div id="gauge"><div class="sp"><b id="dep">0</b><span>m</span><b id="spd">0</b><span>노트</span></div><div class="br"><span>전지</span><i><b id="gBa"></b></i></div><div class="br"><span>선체</span><i><b id="gHu"></b></i></div><div class="br"><span>생태</span><i><b id="gEc"></b></i></div></div>
+  <div id="tools"><button data-t="0"><kbd>1</kbd>작살</button><button data-t="1"><kbd>2</kbd>공기포</button><button data-t="2"><kbd>3</kbd>유인등</button></div>
+  <canvas id="mini" width="320" height="320"></canvas>
+  <div id="prey" hidden><span id="pT"></span><i><b id="pB"></b></i></div>
+  <div id="tip"></div>
+  <div id="sub"></div>
+  <div id="keys"></div>
+  <div id="pad" hidden><div id="stick"><i id="knob"></i></div><div id="btns"></div><div id="pm"><button data-k="KeyM">해역</button><button data-k="Tab">도감</button><button data-k="KeyV">시점</button><button data-k="KeyP">메뉴</button></div></div>
+</div>
+<div id="big"><b></b><span></span></div>
+<div id="modal" role="dialog" aria-modal="true"><div id="mb"></div></div>
+<script>function loadFail(t){if(window.NF)return;window.NF=1;var l=document.getElementById('load');l.hidden=false;l.innerHTML='<h1>온바다호</h1><p></p><button class="pri" onclick="location.reload()">다시 불러오기</button>';l.querySelector('p').textContent=t}addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT')loadFail('게임 파일을 다 받지 못했습니다. 통신 상태를 확인해 주세요.')},true);addEventListener('unhandledrejection',function(e){if(!window.READY)loadFail('게임을 시작하지 못했습니다. '+((e.reason&&e.reason.message)||''))})</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

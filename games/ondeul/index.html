@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow, noai, noimageai">
+<title>온들호: 세렝게티를 달리다 — 3D 사파리 게임 · Derek's Platform</title>
+<meta name="description" content="지프를 몰고 세렝게티를 본뜬 초원을 달리며 기린, 코끼리, 사자, 치타를 관찰하는 3D 사파리 게임. 덫 제거, 목걸이 달기, 밀렵꾼 추격까지 여덟 번의 순찰과 자유 탐험, 도감과 퀴즈 수록. 설치 없이 브라우저에서 바로.">
+<link rel="canonical" href="https://derekhub.kr/games/ondeul/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Derek's Platform">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="온들호: 세렝게티를 달리다 — 3D 사파리 게임">
+<meta property="og:description" content="지프를 몰고 세렝게티를 본뜬 초원을 달리며 기린, 코끼리, 사자, 치타를 관찰하는 3D 사파리 게임. 덫 제거, 목걸이 달기, 밀렵꾼 추격까지 여덟 번의 순찰과 자유 탐험, 도감과 퀴즈 수록. 설치 없이 브라우저에서 바로.">
+<meta property="og:url" content="https://derekhub.kr/games/ondeul/">
+<meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="게임 화면"></canvas>
+<canvas id="ov"></canvas>
+<div id="load"><h1>온들호</h1><i><b id="lb"></b></i><p id="lt">불러오는 중</p></div>
+
+<section id="title" hidden>
+  <h1>온들호<span>세렝게티를 달리다</span></h1>
+  <p>지프를 몰고 초원을 달리고, 망원경으로 동물을 찾고, 때로는 차에서 내려 걷습니다. 야생은 우리를 봐주지 않습니다.</p>
+  <nav><button class="pri" id="bNew">순찰 시작</button><button id="bCont" hidden>이어하기</button><button id="bHow">조작 보기</button></nav>
+  <div class="opt"><label>그래픽 <span id="oQ"></span></label><label>음악 <span id="oM"></span></label><label>안내 음성 <span id="oV"></span></label></div>
+  <small>온들 보호구는 세렝게티와 응고롱고로를 본떠 줄여 그린 상상의 땅입니다. 누, 코뿔소, 기린의 개체 수 소식은 2026년 12월에 확인했습니다. 실제 국립공원에서는 허가 없이 차에서 내리거나 총을 지닐 수 없습니다.</small>
+</section>
+
+<div id="hud" hidden>
+  <div id="goal"><b id="gT"></b><span id="gS"></span></div>
+  <div id="stat"><div id="stars"></div><div id="where"></div><div id="clock"></div></div>
+  <div id="notes" role="status"></div>
+  <article id="card"><button id="cx" aria-label="닫기">×</button><h2 id="cT"></h2><p id="cG"></p><dl id="cD"></dl><p id="cB"></p></article>
+  <div id="gauge"><div class="sp"><b id="spd">0</b><span id="spu">km/h</span></div><div class="br" id="rF"><span>연료</span><i><b id="gF"></b></i></div><div class="br" id="rJ"><span>지프</span><i><b id="gJ"></b></i></div><div class="br"><span>체력</span><i><b id="gH"></b></i></div><div class="br" id="rS"><span>숨</span><i><b id="gS2"></b></i></div><div class="br"><span>신뢰</span><i><b id="gR"></b></i></div></div>
+  <div id="tools"><button data-t="1"><kbd>1</kbd>망원경</button><button data-t="2"><kbd>2</kbd>소총 <em id="aR">8</em></button><button data-t="3"><kbd>3</kbd>마취총 <em id="aD">4</em></button></div>
+  <canvas id="mini" width="320" height="320"></canvas>
+  <div id="prey" hidden><span id="pT"></span><i><b id="pB"></b></i></div>
+  <div id="tip"></div>
+  <div id="sub"></div>
+  <div id="keys"></div>
+  <div id="pad" hidden><div id="stick"><i id="knob"></i></div><div id="btns"></div><div id="pm"><button data-k="KeyM">지도</button><button data-k="Tab">도감</button><button data-k="KeyV">시점</button><button data-k="KeyP">메뉴</button></div></div>
+</div>
+<div id="big"><b></b><span></span></div>
+<div id="modal" role="dialog" aria-modal="true"><div id="mb"></div></div>
+<script>function loadFail(t){if(window.NF)return;window.NF=1;var l=document.getElementById('load');l.hidden=false;l.innerHTML='<h1>온들호</h1><p></p><button class="pri" onclick="location.reload()">다시 불러오기</button>';l.querySelector('p').textContent=t}addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT')loadFail('게임 파일을 다 받지 못했습니다. 통신 상태를 확인해 주세요.')},true);addEventListener('unhandledrejection',function(e){if(!window.READY)loadFail('게임을 시작하지 못했습니다. '+((e.reason&&e.reason.message)||''))})</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

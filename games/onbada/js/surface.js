@@ -1,0 +1,35 @@
+// 물 밖 풍경: 너울, 먼 땅, 바닷새
+import * as THREE from 'three';
+import { V, clamp, smooth, rng, fbm, E, WATER } from './gl.js';
+export const swell = (x, z) => { const t = E.uT.value, w = E.uWave.value; return w * (.20 * Math.sin(x * .13 + z * .05 + t * .85) + .13 * Math.sin(z * .21 - x * .08 - t * 1.1) + .05 * Math.sin((x + z) * .37 + t * 1.7)); };
+// 해역마다 둘레에 보이는 땅. a 각도, r 거리 → 높이(m)
+const pk = (a, c, w) => { let d = Math.abs(a - c) % 6.2832; if (d > 3.1416) d = 6.2832 - d; return smooth(w, w * .25, d); };
+const LANDS = {
+  jeju: { f: (a, r, n) => 90 * pk(a, 0, 1.3) * smooth(330, 760, r) * (.7 + n * .5) + 190 * pk(a, .1, .5) * smooth(560, 1000, r) - 8, c: [[.10, .15, .055], [.17, .17, .15], [.19, .23, .12]] },
+  reef: { f: (a, r, n) => 230 * pk(a, 3.9, 1.0) * smooth(700, 1000, r) * n - 10, c: [[.05, .10, .035], [.1, .12, .06], [.08, .13, .05]] },
+  africa: { f: (a, r, n) => 120 * pk(a, 5.6, 1.25) * smooth(360, 620, r) * (.35 + n) - 9, c: [[.13, .16, .05], [.27, .21, .14], [.19, .19, .08]] },
+  tonga: { f: (a, r, n) => 58 * Math.max(pk(a, 4.6, .7) * smooth(230, 270, r) * smooth(560, 470, r), pk(a, 1.2, .35) * smooth(420, 450, r) * smooth(620, 560, r)) * (.75 + n * .5) - 8, c: [[.05, .11, .03], [.36, .33, .27], [.08, .14, .045]] },
+  norway: { f: (a, r, n) => { const x = Math.abs(Math.sin(a) * r); return 430 * smooth(135, 700, x) * (.25 + 1.15 * n) - 8 + 150 * smooth(700, 1000, r) * n; }, c: [[.13, .13, .11], [.15, .15, .16], [.75, .79, .86]], sn: 25 },
+  antarctica: { f: (a, r, n) => 420 * Math.max(pk(a, 3.0, 1.9), .0) * smooth(230, 700, r) * (.2 + 1.2 * n) - 7, c: [[.62, .68, .74], [.17, .16, .17], [.86, .9, .95]], sn: 0 }
+};
+const VS = 'attribute vec3 col;varying vec3 vP,vN,vC;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=normal;vC=col;gl_Position=projectionMatrix*viewMatrix*w;}';
+const FS = `precision highp float;varying vec3 vP,vN,vC;${WATER}void main(){vec4 t=texture2D(tD,vP.xz*.013+vP.y*.009),u=texture2D(tD,vec2(vP.x+vP.z,vP.y*1.4)*.004);vec3 N=normalize(normalize(vN)+vec3(t.b-.5,0.,t.a-.5)*.9);vec3 a=vC*(.30+.55*t.r+.45*u.r);a=mix(a,vec3(.07,.065,.055),smoothstep(1.7,.5,vP.y));vec3 c=a*(uSunC*max(dot(N,uSunD),0.)*.75+vec3(.36,.45,.56)*(.5+.5*N.y));gl_FragColor=vec4(fogIt(c,vP),1.);}`;
+const mat = () => new THREE.ShaderMaterial({ uniforms: { ...E }, vertexShader: VS, fragmentShader: FS });
+function grid(n, m, at, L) { // n 바깥쪽, m 둘레
+  const p = [], c = [], ix = []; for (let j = 0; j <= n; j++) for (let i = 0; i <= m; i++) p.push(...at(j / n, i / m)); for (let j = 0; j < n; j++) for (let i = 0; i < m; i++) { const a = j * (m + 1) + i, b = a + m + 1; if (Math.max(p[a * 3 + 1], p[b * 3 + 1], p[a * 3 + 4], p[b * 3 + 4]) > -4) ix.push(a, b, a + 1, a + 1, b, b + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals(); const N = g.attributes.normal; for (let i = 0; i < N.count; i++) { const y = p[i * 3 + 1], s = 1 - Math.abs(N.getY(i)), C = L.c, k = smooth(.12, .42, s), q = L.sn !== undefined ? smooth(L.sn, L.sn + 60, y + 30 * fbm(p[i * 3] * .02 + 40, p[i * 3 + 2] * .02 + 40, 3)) : smooth(20, 90, y); for (let h = 0; h < 3; h++) c.push((C[0][h] * (1 - q) + C[2][h] * q) * (1 - k) + C[1][h] * k); } g.setAttribute('col', new THREE.Float32BufferAttribute(c, 3)); return g;
+}
+export class Air {
+  constructor(world) {
+    this.w = world; const g = this.g = new THREE.Group(), id = world.id, L = LANDS[id]; g.visible = false; world.scene.add(g); if (!L) return;
+    const M = mat(); g.add(new THREE.Mesh(grid(56, 320, (j, i) => { const a = i * 6.2832, r = 165 + 900 * j ** 1.4, x = Math.sin(a) * r, z = Math.cos(a) * r, n = 1 - Math.abs(fbm(x * .0065 + 60, z * .0065 + 60, 5) * 2 - 1), q = clamp(n * 1.5 - .55, 0, 1.2); return [x, L.f(a, r, q), z]; }, L), M));
+    if (id === 'jeju') g.add(new THREE.Mesh(grid(36, 110, (j, i) => { const a = i * 6.2832, n = fbm(Math.cos(a) * 1.7 + 9, Math.sin(a) * 1.7 + 9, 4), r = j * (30 + n * 12), x = -82 + Math.sin(a) * r, z = -30 + Math.cos(a) * r * 1.15; return [x, 27 * (1 - smooth(.72, .93, j)) * (.72 + .5 * fbm(x * .07 + 30, z * .07 + 30, 4)) + 6 * (1 - j) - 4 * smooth(.9, 1, j), z]; }, L), M));
+    // 바닷새: 날개를 접었다 폈다 하며 돈다
+    const n = this.n = id === 'africa' ? 70 : 34, b = new THREE.InstancedBufferGeometry(), P = [], F = [], C = [], q = (a, b, c, col) => { for (const v of [a, b, c]) { P.push(v[0], v[1], v[2]); F.push(Math.abs(v[0])); C.push(...col); } }, wh = [.88, .89, .9], gr = id === 'africa' ? [.88, .88, .86] : [.42, .45, .5], bk = [.05, .05, .06], ye = [.85, .55, .12];
+    for (const s of [1, -1]) { q([s * .05, 0, .13], [s * .05, 0, -.10], [s * .34, .02, .16], gr); q([s * .05, 0, -.10], [s * .34, .02, -.03], [s * .34, .02, .16], gr); q([s * .34, .02, .16], [s * .34, .02, -.03], [s * .60, .01, .02], gr); q([s * .60, .01, .02], [s * .34, .02, -.03], [s * .74, 0, -.13], bk); q([0, .06, .20], [s * .065, 0, .02], [0, -.06, .05], wh); q([0, .06, .20], [0, .06, -.12], [s * .065, 0, .02], wh); q([0, .06, -.12], [0, -.04, -.12], [s * .065, 0, .02], wh); q([0, -.06, .05], [s * .065, 0, .02], [0, -.04, -.12], wh); q([0, .02, -.12], [s * .07, .01, -.30], [0, .01, -.32], wh); q([0, .06, .20], [s * .035, .03, .27], [0, 0, .20], wh); q([0, .045, .28], [s * .02, .03, .24], [0, .015, .37], ye); }
+    b.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); b.setAttribute('fl', new THREE.Float32BufferAttribute(F, 1)); b.setAttribute('col', new THREE.Float32BufferAttribute(C, 3)); const r = rng(8), A = []; for (let i = 0; i < n; i++) A.push(r(), r(), r(), r()); b.setAttribute('iA', new THREE.InstancedBufferAttribute(new Float32Array(A), 4)); b.instanceCount = n;
+    this.b = new THREE.Mesh(b, new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { ...E, uC: { value: V() } }, vertexShader: 'attribute vec3 col;attribute vec4 iA;attribute float fl;uniform float uT;uniform vec3 uC;varying vec3 vP,vC;void main(){float s=(iA.z<.5?1.:-1.),R=18.+iA.x*46.,w=s*(6.5+iA.w*3.)/R,a=iA.y*6.283+uT*w;vec3 p=position;float g=smoothstep(-.2,.5,sin(uT*.5+iA.w*30.));float f=sin(uT*8.5+iA.x*40.)*g;p.y+=fl*fl*(f*1.1+.22)*.9;p.x*=1.-.12*abs(f);float ro=-s*.35;p.xy=mat2(cos(ro),sin(ro),-sin(ro),cos(ro))*p.xy;p*=1.5;float y=a+(s>0.?1.5708:-1.5708);y=atan(-sin(a)*s,cos(a)*s);p.xz=vec2(p.x*cos(y)+p.z*sin(y),p.z*cos(y)-p.x*sin(y));vec3 c=uC+vec3(cos(a)*R,6.+iA.w*15.+sin(uT*.37+iA.y*20.)*2.5,sin(a)*R);vP=c+p;vC=col;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}', fragmentShader: `precision highp float;varying vec3 vP,vC;${WATER}void main(){vec3 N=normalize(cross(dFdx(vP),dFdy(vP)));if(N.y<0.)N=-N;gl_FragColor=vec4(fogIt(vC*(uSunC*(.12+.35*max(dot(N,uSunD),0.))+vec3(.34,.4,.46)),vP),1.);}` })); this.b.frustumCulled = false; g.add(this.b);
+  }
+  update(p, on, dt) { this.g.visible = on; if (this.b && on) { const c = this.b.material.uniforms.uC.value; if (!this.i) { this.i = 1; c.set(p.x + 20, 0, p.z + 20); } c.x += (p.x - c.x) * dt * .05; c.z += (p.z - c.z) * dt * .05; } }
+  dispose() { this.g.traverse(o => o.geometry?.dispose()); }
+}
