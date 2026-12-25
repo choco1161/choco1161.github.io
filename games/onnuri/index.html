@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow, noai, noimageai">
+<title>온누리호: 태양계 너머 — 3D 우주여행 게임 · Derek's Platform</title>
+<meta name="description" content="남해의 섬 발사대에서 로켓을 쏘아 올려 수성부터 명왕성까지 돌고, 태양계를 벗어나 워프로 블랙홀과 성운, 은하를 만나는 3D 우주여행 게임. 천체 설명과 퀴즈 수록. 설치 없이 브라우저에서 바로.">
+<link rel="canonical" href="https://derekhub.kr/games/onnuri/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Derek's Platform">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="온누리호: 태양계 너머 — 3D 우주여행 게임">
+<meta property="og:description" content="남해의 섬 발사대에서 로켓을 쏘아 올려 수성부터 명왕성까지 돌고, 태양계를 벗어나 워프로 블랙홀과 성운, 은하를 만나는 3D 우주여행 게임. 천체 설명과 퀴즈 수록. 설치 없이 브라우저에서 바로.">
+<meta property="og:url" content="https://derekhub.kr/games/onnuri/">
+<meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="게임 화면"></canvas>
+<canvas id="ov"></canvas>
+<div id="load"><h1>온누리호</h1><i><b id="lb"></b></i><p id="lt">불러오는 중</p></div>
+
+<section id="title" hidden>
+  <h1>온누리호<span>태양계 너머</span></h1>
+  <p>남해의 섬 발사장을 떠나 수성부터 명왕성까지 돌고, 태양계를 벗어나 블랙홀과 은하를 만나는 여행입니다.</p>
+  <nav><button class="pri" id="bNew">발사대로</button><button id="bCont" hidden>이어하기</button><button id="bSkip">바로 우주로</button><button id="bHow">조작 보기</button></nav>
+  <div class="opt"><label>그래픽 <span id="oQ"></span></label><label>음악 <span id="oM"></span></label><label>항해사 음성 <span id="oV"></span></label></div>
+  <small>천체 수치는 2026년 12월에 확인한 자료입니다. 한눈에 보이도록 크기와 거리는 줄였고, 화면의 거리 표시는 실제 값입니다. 워프는 아직 상상 속 기술입니다.</small>
+</section>
+
+<div id="hud" hidden>
+  <div id="goal"><b id="gT"></b><span id="gS"></span></div>
+  <div id="stat"><div id="stars"></div><div id="where"></div><div id="clock"></div></div>
+  <div id="notes" role="status"></div>
+  <article id="card"><button id="cx" aria-label="닫기">×</button><h2 id="cT"></h2><p id="cG"></p><dl id="cD"></dl><p id="cB"></p></article>
+  <div id="gauge"><div class="sp"><b id="spd">0</b><span id="spu">km/s</span></div><div class="br"><span>추력</span><i><b id="gTh"></b></i></div><div class="br"><span>부스트</span><i><b id="gBo"></b></i></div><div class="br"><span>보호막</span><i><b id="gSh"></b></i></div><div class="br" id="heatR"><span>선체 열</span><i><b id="gHe"></b></i></div></div>
+  <canvas id="mini" width="320" height="320"></canvas>
+  <div id="tip"></div>
+  <div id="sub"></div>
+  <div id="keys"></div>
+  <div id="pad" hidden><div id="stick"><i id="knob"></i></div><div id="btns"></div><div id="pm"><button data-k="KeyM">지도</button><button data-k="Tab">수첩</button><button data-k="KeyV">시점</button><button data-k="KeyP">메뉴</button></div></div>
+</div>
+<div id="big"><b></b><span></span></div>
+<div id="modal" role="dialog" aria-modal="true"><div id="mb"></div></div>
+<script>function loadFail(t){if(window.NF)return;window.NF=1;var l=document.getElementById('load');l.hidden=false;l.innerHTML='<h1>온누리호</h1><p></p><button class="pri" onclick="location.reload()">다시 불러오기</button>';l.querySelector('p').textContent=t}addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT')loadFail('게임 파일을 다 받지 못했습니다. 통신 상태를 확인해 주세요.')},true);addEventListener('unhandledrejection',function(e){if(!window.READY)loadFail('게임을 시작하지 못했습니다. '+((e.reason&&e.reason.message)||''))})</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
