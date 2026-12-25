@@ -248,7 +248,7 @@ const Env = {
   t: 7.5, storm: .15, stormT: .15, night: 0, sepia: 0,
   init(scene) {
     this.sc = scene; scene.fog = new THREE.Fog(0xb8c8d6, 120, 1500);
-    this.sun = new THREE.DirectionalLight(0xffffff, 2); this.sun.castShadow = true; const s = this.sun.shadow; s.mapSize.set(Q.hi ? 2048 : 1024, Q.hi ? 2048 : 1024); const c = s.camera, sr = Q.hi ? 58 : 40; c.left = c.bottom = -sr; c.right = c.top = sr; c.near = 10; c.far = 420; s.bias = -.0006; s.normalBias = .06; scene.add(this.sun, this.sun.target);
+    this.sun = new THREE.DirectionalLight(0xffffff, 2); this.sun.castShadow = true; const s = this.sun.shadow; s.mapSize.set(Q.hi ? 2048 : 1024, Q.hi ? 2048 : 1024); const c = s.camera, sr = Q.hi ? 58 : 40; c.left = c.bottom = -sr; c.right = c.top = sr; c.near = 10; c.far = 420; s.bias = -.0004; s.normalBias = .02; scene.add(this.sun, this.sun.target);
     this.hemi = new THREE.HemisphereLight(0xbfd4ea, 0x8a8480, .7); scene.add(this.hemi);
     this.u = { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, sun: { value: V3(0, 1, 0) }, sc: { value: new THREE.Color() }, n: { value: 0 }, hdr: HDR };
     this.dome = new THREE.Mesh(new THREE.SphereGeometry(2600, 32, 20), new THREE.ShaderMaterial({

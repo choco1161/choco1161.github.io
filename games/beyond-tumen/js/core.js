@@ -159,7 +159,7 @@ const Snd = {
   update(dt, veh, siren) {
     if (!this.ac) return; const t = this.ac.currentTime;
     this.wind.v.gain.setTargetAtTime(.03 + Env.storm * .16 + (veh && veh.s.kind === 'plane' ? .08 : 0), t, .5); this.wind.q.frequency.setTargetAtTime(300 + Math.sin(t * .4) * 120 + Env.storm * 300, t, .4);
-    let g = 0, f = 40; if (veh && veh.s.eng) { const r = clamp(Math.abs(veh.speed) / veh.s.max, 0, 1.2); f = veh.s.eng * (1 + r * 1.9) * (1 + .03 * Math.sin(t * 31)); g = .055 + r * .06; }
+    let g = 0, f = 40; if (veh && veh.s.eng) { const car = veh.rpm !== undefined, r = car ? veh.rpm : clamp(Math.abs(veh.speed) / veh.s.max, 0, 1.2); f = veh.s.eng * (car ? .72 + r * 1.5 : 1 + r * 1.9) * (1 + .03 * Math.sin(t * 31)); g = .055 + r * .05 + (car ? Math.abs(veh.thr || 0) * .035 : 0); }
     this.eng.frequency.setTargetAtTime(f, t, .06); this.eng2.frequency.setTargetAtTime(f * .5, t, .06); this.engF.frequency.setTargetAtTime(180 + f * 5, t, .1); this.engG.gain.setTargetAtTime(g, t, .1);
     this.sir.frequency.setTargetAtTime(620 + 260 * Math.sin(t * 5), t, .02); this.sirG.gain.setTargetAtTime(siren * .07, t, .1);
     this.music(t);
