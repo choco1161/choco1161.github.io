@@ -33,7 +33,7 @@ export function detailTex() { const n = 512, H = new Float32Array(n * n), d = ne
 // 모든 재질이 함께 쓰는 환경값
 const v3 = (x, y, z) => ({ value: V(x, y, z) }), f1 = v => ({ value: v });
 const SHAFT_F = `precision highp float;varying vec2 vUv;uniform sampler2D t;uniform vec3 uS;uniform float uAs;void main(){vec3 c=vec3(0.);if(uS.z>0.){vec2 d=(uS.xy-vUv)/14.;float j=fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.5);vec2 p=vUv+d*j;float w=1.;for(int i=0;i<12;i++){c+=texture2D(t,p).rgb*w;p+=d;w*=.9;}vec2 q=(uS.xy-vUv)*vec2(uAs,1.);c*=uS.z*exp(-dot(q,q)*1.6)/8.;}gl_FragColor=vec4(c,1.);}`;
-export const E = { tG: { value: (() => { const t = new THREE.DataTexture(new Float32Array(512 * 32), 8, 512, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t; })() }, uT: f1(0), uSunD: v3(.4, .6, .3), uSunC: v3(3, 2.8, 2.4), uSky: v3(.4, .5, .7), uGnd: v3(.2, .16, .1), uHz: v3(.8, .85, .9), uZn: v3(.15, .3, .7), uGl: v3(1, .8, .5), uFog: f1(.0011), uNt: f1(0), uCl: f1(.45), tD: f1(null), tH: f1(null), tN: f1(null), tM: f1(null), tS: f1(null), uSM: { value: new THREE.Matrix4() }, tS2: f1(null), uSM2: { value: new THREE.Matrix4() }, uLP: v3(), uLD: v3(0, 0, 1), uLC: v3(), uFl: { value: new THREE.Vector4(0, 0, 0, 0) }, uFoc: { value: new THREE.Vector4() }, uFlat: { value: Array.from({ length: 3 }, () => new THREE.Vector4(0, 0, 0, 0)) }, uWind: f1(1) };
+export const E = { tG: { value: (() => { const t = new THREE.DataTexture(new Float32Array(512 * 36), 9, 512, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t; })() }, uT: f1(0), uSunD: v3(.4, .6, .3), uSunC: v3(3, 2.8, 2.4), uSky: v3(.4, .5, .7), uGnd: v3(.2, .16, .1), uHz: v3(.8, .85, .9), uZn: v3(.15, .3, .7), uGl: v3(1, .8, .5), uFog: f1(.0011), uNt: f1(0), uCl: f1(.45), tD: f1(null), tH: f1(null), tN: f1(null), tM: f1(null), tS: f1(null), uSM: { value: new THREE.Matrix4() }, tS2: f1(null), uSM2: { value: new THREE.Matrix4() }, uLP: v3(), uLD: v3(0, 0, 1), uLC: v3(), uFl: { value: new THREE.Vector4(0, 0, 0, 0) }, uFoc: { value: new THREE.Vector4() }, uFlat: { value: Array.from({ length: 3 }, () => new THREE.Vector4(0, 0, 0, 0)) }, uWind: f1(1) };
 export const COM = /* glsl */`
 uniform float uT,uFog,uNt,uCl,uWind;uniform vec3 uSunD,uSunC,uSky,uGnd,uHz,uZn,uGl,uLP,uLD,uLC;uniform vec4 uFl;uniform sampler2D tD;
 vec3 skyc(vec3 d){float h=max(d.y,0.),s=max(dot(d,uSunD),0.);vec3 c=mix(uHz,uZn,1.-exp(-h*3.4));c+=uGl*(pow(s,4.)*.20*exp(-h*3.)+pow(s,18.)*.22+pow(s,160.)*.5);return c;}
@@ -51,12 +51,13 @@ float hgt(vec2 p){p=(p+1024.)*.5;p=clamp(p,vec2(0.),vec2(1022.99));ivec2 i=ivec2
 `;
 // 관절 움직임: 뼈 대신 꼭짓점마다 적어 둔 무게로 다리·목·꼬리를 돌린다
 const RIG = /* glsl */`
-attribute vec4 rL,rN,iC;uniform highp sampler2D tG;uniform vec3 uBz;uniform vec2 uF[3],uB[3],uNk,uHd,uTl;uniform vec3 uEr;uniform vec4 uG,uG2;attribute vec4 iP,iQ;
+attribute vec4 rL,rN,iC;uniform highp sampler2D tG;uniform vec3 uBz;uniform vec2 uF[3],uB[3],uNk,uHd,uTl;uniform vec3 uEr,uFt;uniform vec4 uG,uG2;attribute vec4 iP,iQ;
 void yz(inout vec3 p,inout vec3 n,vec2 c,float a){float s=sin(a),k=cos(a);vec2 d=vec2(p.z-c.y,p.y-c.x);p.z=c.y+d.x*k-d.y*s;p.y=c.x+d.y*k+d.x*s;d=vec2(n.z,n.y);n.z=d.x*k-d.y*s;n.y=d.y*k+d.x*s;}
 void rig(inout vec3 p,inout vec3 n){
  float run=iP.z,lie=iP.w,ph=iP.x*6.28318;int R=int(iC.y+.5);vec4 gz=texelFetch(tG,ivec2(4,R),0),gb=texelFetch(tG,ivec2(5,R),0),gm=texelFetch(tG,ivec2(6,R),0);float bz=p.z,lw=0.,az=0.,sh=0.;
  if(rL.y>0.){int i=int(rL.x+.5);bool fr=i<2;vec4 A=texelFetch(tG,ivec2(i,R),0);vec2 a=fr?uF[0]:uB[0],b=fr?uF[1]:uB[1],c=fr?uF[2]:uB[2];lw=min(1.,rL.y*1.15);az=a.y;sh=(fr?(i==0?gz.x:gz.y):(i==2?gz.z:gz.w))*rL.y;
-  yz(p,n,c,A.z*rL.w);yz(p,n,b,A.y*rL.z);yz(p,n,a,A.x*rL.y);p.x+=A.w*max(a.x-p.y,0.)*rL.y;}
+  vec4 dy=texelFetch(tG,ivec2(7,R),0),ho=texelFetch(tG,ivec2(8,R),0);if(!fr&&uFt.z>0.)yz(p,n,uFt.xy,(i==2?ho.x:ho.y)*smoothstep(uFt.z,-uFt.z,p.y-uFt.x)*rL.w);
+  yz(p,n,c,A.z*rL.w);yz(p,n,b,A.y*rL.z);yz(p,n,a,A.x*rL.y);p.y+=(i==0?dy.x:i==1?dy.y:i==2?dy.z:dy.w)*rL.y;p.x+=A.w*max(a.x-p.y,0.)*rL.y;}
  if(rN.z>0.){float t=rN.z;p.x+=sin(uT*2.1+iP.x*9.+t*2.)*.10*t*uG2.w*(1.+run*.5);yz(p,n,uTl,-t*(run*.55+max(iQ.w,0.)));}
  if(rN.w>.5){float s=rN.w-1.;float an=iQ.z*s*1.5+sin(uT*.9+iP.x*7.+s*2.5)*.13*s;yz(p,n,vec2(uEr.y,uEr.z),an);p.x+=sin(uT*.7+iP.x*5.+s*3.)*.07*s*uG2.w;}
  else if(rN.w<-.5)yz(p,n,uHd,-iQ.z*.55);
