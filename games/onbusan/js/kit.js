@@ -1,7 +1,7 @@
 // 모형 만들기 도구: 재질별로 조각을 모아 한 번에 합친다
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { mat, glow } from './mats.js';
+import { mat, glow, cloth } from './mats.js';
 export const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler();
 export class Kit {
@@ -23,4 +23,4 @@ export function loft(st, n = 28) { const p = [], ix = []; for (const [z, w, y0, 
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals(); return g; }
 export function textTex(lines, w, h, bg, fg, font = 900) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); if (bg) { g.fillStyle = bg; g.fillRect(0, 0, w, h); } g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; const n = lines.length; lines.forEach((t, i) => { let f = h / n * .8; const F = () => g.font = `${font} ${f}px "Black Han Sans","IBM Plex Sans KR","Malgun Gothic",sans-serif`; F(); while (g.measureText(t).width > w * .92) { f *= .94; F(); } g.fillText(t, w / 2, h * (i + .54) / n); }); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 export function sign(lines, w, h, bg, fg, k = 1.5) { const m = new THREE.MeshBasicMaterial({ map: textTex(lines, 1024, Math.round(1024 * h / w), bg, fg), transparent: !bg, side: THREE.DoubleSide }); m.color.setScalar(k); m.fog = false; const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); o.layers.enable(1); return o; }
-export { mat, glow };
+export { mat, glow, cloth };
