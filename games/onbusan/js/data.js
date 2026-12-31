@@ -55,6 +55,8 @@ const hit = { d: 0, t: 0, y: 0, r: null, j: 0 };
 function toSeg(r, j, x, z) { const p = r.p, o = j * 3, ax = p[o], az = p[o + 2], dx = p[o + 3] - ax, dz = p[o + 5] - az, l = dx * dx + dz * dz || 1, t = clamp(((x - ax) * dx + (z - az) * dz) / l, 0, 1); hit.t = t; hit.d = Math.hypot(x - ax - dx * t, z - az - dz * t); hit.y = p[o + 1] + (p[o + 4] - p[o + 1]) * t; return hit.d; }
 // 다리·터널 바닥까지 살펴 지금 높이에서 딛고 설 바닥을 찾는다
 export const sup = { y: 0, deck: 0, road: null, j: 0, tunnel: false };
+// 그 자리가 (램프와 다리를 포함해) 어느 길 위인지
+export function onRoad(x, y, z, m) { const L = W.seg.get(Math.floor(x / 100) * 4096 + Math.floor(z / 100)); if (L) for (const v of L) { const r = W.roads[Math.floor(v / 1024)]; if (r.ty === 2) continue; if (toSeg(r, v % 1024, x, z) < r.w / 2 + m && (!r.ty || hit.y > y - 5 && hit.y < y + 11)) return true; } return false; }
 export function ground(x, z, y) {
   const g = H(x, z); sup.y = g; sup.deck = 0; sup.road = null; sup.tunnel = false; let best = -1e9, ty = -1e9, tun = null, brg = null, tj = 0, bj = 0, bd = 1e9; const L = W.seg.get(Math.floor(x / 100) * 4096 + Math.floor(z / 100)); if (!L) return g;
   for (const v of L) { const r = W.roads[Math.floor(v / 1024)], j = v % 1024, d = toSeg(r, j, x, z); if (d > r.w / 2 + 1.2) continue;
