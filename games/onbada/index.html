@@ -49,5 +49,6 @@
 <div id="modal" role="dialog" aria-modal="true"><div id="mb"></div></div>
 <script>function loadFail(t){if(window.NF)return;window.NF=1;var l=document.getElementById('load');l.hidden=false;l.innerHTML='<h1>온바다호</h1><p></p><button class="pri" onclick="location.reload()">다시 불러오기</button>';l.querySelector('p').textContent=t}addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT')loadFail('게임 파일을 다 받지 못했습니다. 통신 상태를 확인해 주세요.')},true);addEventListener('unhandledrejection',function(e){if(!window.READY)loadFail('게임을 시작하지 못했습니다. '+((e.reason&&e.reason.message)||''))})</script>
 <script type="module" src="js/main.js"></script>
+<script src="/assets/visits.js?v=20261231" defer></script>
 </body>
 </html>
