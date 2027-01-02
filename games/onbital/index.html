@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow, noai, noimageai">
+<title>온비탈: 눈 덮인 산복도로 — 3D 스노보드 게임 · Derek's Platform</title>
+<meta name="description" content="폭설이 내린 부산 산복도로와 우리나라 스키장을 보드 한 장으로 내려가는 3D 스노보드 게임. 망양로·감천문화마을·흰여울길·황령산로와 용평·무주·하이원·휘닉스·비발디파크까지 아홉 코스에서 장애물을 피하고 점프 기술을 겨룹니다. 설치 없이 브라우저에서 바로.">
+<link rel="canonical" href="https://derekhub.kr/games/onbital/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Derek's Platform">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="온비탈: 눈 덮인 산복도로 — 3D 스노보드 게임">
+<meta property="og:description" content="폭설이 내린 부산 산복도로와 우리나라 스키장을 보드 한 장으로 내려가는 3D 스노보드 게임. 망양로·감천문화마을·흰여울길·황령산로와 용평·무주·하이원·휘닉스·비발디파크까지 아홉 코스에서 장애물을 피하고 점프 기술을 겨룹니다. 설치 없이 브라우저에서 바로.">
+<meta property="og:url" content="https://derekhub.kr/games/onbital/">
+<meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Derek's Platform" href="/rss.xml">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="게임 화면"></canvas>
+<div id="load"><h1>온비탈</h1><i><b id="lb"></b></i><p id="lt">불러오는 중</p></div>
+
+<section id="title" hidden>
+  <header><h1>온비탈</h1><p>폭설이 내린 부산 산복도로와 우리나라 스키장을 보드 한 장으로 내려갑니다.</p></header>
+  <nav aria-label="코스 고르기">
+    <h2>부산 산복도로</h2><div class="cl" id="Lbusan"></div>
+    <h2>스키장</h2><div class="cl" id="Lski"></div>
+  </nav>
+  <article id="info"><h2 id="iN"></h2><p id="iP"></p><p id="iT"></p><p id="iF"></p><div id="iB"></div>
+    <div class="row"><button class="pri" id="bGo">출발</button><button id="bHow">조작 보기</button></div>
+    <div class="opt"><label>속도 <span id="oS"></span></label><label>옷 <span id="oL"></span></label><label>장애물 <span id="oD"></span></label><label>그래픽 <span id="oQ"></span></label><label>음악 <span id="oM"></span></label></div>
+    <small>실제 동네와 스키장의 모습을 따라 새로 이은 길입니다. 길이를 줄이고 비탈은 더 가파르게 했습니다. 진짜 도로에서는 보드를 타면 안 됩니다.</small>
+  </article>
+</section>
+
+<div id="hud" hidden>
+  <div id="tl"><b id="hT">0.00</b><span id="hG"></span><em id="hN"></em></div>
+  <div id="tr"><b id="hS">0</b><span id="hX"></span><em><i class="fl"></i><span id="hC">0</span></em></div>
+  <canvas id="mini" width="148" height="500"></canvas>
+  <div id="toasts" role="status"></div>
+  <div id="gauge"><b id="spd">0</b><span>km/h</span><i></i><u id="chg"></u></div>
+  <div id="tools"><button id="bV"><kbd>V</kbd>시점</button><button id="bP"><kbd>P</kbd>메뉴</button></div>
+  <div id="pad" hidden><div id="stick"><i id="knob"></i></div><button id="tG">잡기</button><button id="tJ">점프</button></div>
+</div>
+<div id="big"><b></b><span></span></div>
+<div id="modal" role="dialog" aria-modal="true"><div id="mb"></div></div>
+<script>function loadFail(t){if(window.NF)return;window.NF=1;var l=document.getElementById('load');l.hidden=false;l.innerHTML='<h1>온비탈</h1><p></p><button class="pri" onclick="location.reload()">다시 불러오기</button>';l.querySelector('p').textContent=t}addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT')loadFail('게임 파일을 다 받지 못했습니다. 통신 상태를 확인해 주세요.')},true);addEventListener('unhandledrejection',function(e){if(document.getElementById('title').hidden&&document.getElementById('hud').hidden)loadFail('게임을 시작하지 못했습니다. '+((e.reason&&e.reason.message)||''))})</script>
+<script type="module" src="js/main.js"></script>
+<script src="/assets/visits.js?v=20261231" defer></script>
+</body>
+</html>
