@@ -1,6 +1,209 @@
 {
  "days": [
   {
+   "date": "2027-01-02",
+   "dow": "토",
+   "headline": "흐림 -9.7~-3.8℃ — 오늘은 <b>대구탕</b> 어때요?",
+   "pick": {
+    "id": "daegu-tang",
+    "name": "대구탕",
+    "emoji": "🐟",
+    "cat": "한식",
+    "kind": "국물",
+    "score": 7.5,
+    "reasons": [
+     {
+      "type": "season",
+      "tpl": 0,
+      "text": "1월은 대구가 제철, 지금 먹는 대구탕이 1년 중 가장 맛있어요",
+      "pts": 4.0
+     },
+     {
+      "type": "cold",
+      "tpl": 0,
+      "text": "최고 -3.8℃, 최저 -9.7℃의 추운 날엔 뜨끈한 대구탕",
+      "pts": 2.5
+     },
+     {
+      "type": "fresh",
+      "tpl": 1,
+      "text": "요 며칠 추천과 겹치지 않는 메뉴로 골랐어요",
+      "pts": 0
+     }
+    ]
+   },
+   "alts": [
+    {
+     "id": "agwi-jjim",
+     "name": "아귀찜",
+     "emoji": "🌶️",
+     "cat": "한식",
+     "kind": "해산물",
+     "score": 6.3,
+     "reason": {
+      "type": "season",
+      "tpl": 3,
+      "text": "1월 장바구니 단골 아귀, 오늘은 아귀찜으로 즐겨 보세요",
+      "pts": 4.0
+     }
+    },
+    {
+     "id": "garaetteok",
+     "name": "가래떡구이",
+     "emoji": "🍡",
+     "cat": "간식",
+     "kind": "간식",
+     "score": 4.5,
+     "reason": {
+      "type": "season",
+      "tpl": 1,
+      "text": "햅쌀 맛이 오르는 1월, 이맘때 아니면 아쉬운 가래떡구이",
+      "pts": 2.5
+     }
+    },
+    {
+     "id": "guljeon",
+     "name": "굴전",
+     "emoji": "🦪",
+     "cat": "한식",
+     "kind": "전",
+     "score": 4.3,
+     "reason": {
+      "type": "season",
+      "tpl": 0,
+      "text": "1월은 굴이 제철, 지금 먹는 굴전이 1년 중 가장 맛있어요",
+      "pts": 2.5
+     }
+    },
+    {
+     "id": "gul-bossam",
+     "name": "굴보쌈",
+     "emoji": "🦪",
+     "cat": "한식",
+     "kind": "고기",
+     "score": 4.2,
+     "reason": {
+      "type": "season",
+      "tpl": 0,
+      "text": "1월은 굴·햇배추가 제철, 지금 먹는 굴보쌈이 1년 중 가장 맛있어요",
+      "pts": 2.5
+     }
+    }
+   ],
+   "signals": {
+    "weather": {
+     "tmax": -3.8,
+     "tmin": -9.7,
+     "rain": 0,
+     "pop": 0,
+     "snow": 0,
+     "code": 3,
+     "desc": "흐림"
+    },
+    "season": [
+     "굴",
+     "꼬막",
+     "꽁치",
+     "대게",
+     "대구",
+     "매생이",
+     "명태",
+     "방어",
+     "아귀",
+     "청어",
+     "햅쌀",
+     "햇고구마",
+     "햇배추"
+    ],
+    "special": [
+     "겨울 별미철"
+    ],
+    "buzz": [
+     {
+      "word": "훠궈",
+      "menu": "훠궈",
+      "src": "news",
+      "count": 1
+     },
+     {
+      "word": "과메기",
+      "menu": "과메기",
+      "src": "news",
+      "count": 2
+     },
+     {
+      "word": "순대국",
+      "menu": "순대국",
+      "src": "news",
+      "count": 3
+     },
+     {
+      "word": "방어",
+      "menu": "방어회",
+      "src": "news",
+      "count": 1
+     },
+     {
+      "word": "대게",
+      "menu": "대게찜",
+      "src": "news",
+      "count": 1
+     },
+     {
+      "word": "피자",
+      "menu": "피자",
+      "src": "news",
+      "count": 2
+     },
+     {
+      "word": "버거",
+      "menu": "수제버거",
+      "src": "news",
+      "count": 2
+     },
+     {
+      "word": "장어",
+      "menu": "장어구이",
+      "src": "news",
+      "count": 1
+     },
+     {
+      "word": "김밥",
+      "menu": "김밥",
+      "src": "news",
+      "count": 7
+     },
+     {
+      "word": "스시",
+      "menu": "초밥",
+      "src": "news",
+      "count": 1
+     },
+     {
+      "word": "떡국",
+      "menu": "떡국",
+      "src": "news",
+      "count": 1
+     },
+     {
+      "word": "국밥",
+      "menu": "돼지국밥",
+      "src": "news",
+      "count": 1
+     }
+    ],
+    "hot": [],
+    "trends_food": [],
+    "sources": {
+     "weather": true,
+     "trends": 10,
+     "news": 117,
+     "datalab": 0,
+     "manual": 0
+    }
+   }
+  },
+  {
    "date": "2027-01-01",
    "dow": "금",
    "headline": "새해 첫날 · 구름 조금 -12.5~-6.4℃ — 오늘은 <b>떡국</b> 어때요?",
@@ -8013,5 +8216,5 @@
    }
   }
  ],
- "updated": "2027-01-01 09:42"
+ "updated": "2027-01-02 11:17"
 }
